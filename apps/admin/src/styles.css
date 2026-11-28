@@ -1,0 +1,98 @@
+/*
+ * Admin screens layout. Colours, type and radii only from the generated tokens (apps/ui); no hex values here.
+ * Staff touch targets come from the shared components (`btn--staff` 56px where a screen needs it).
+ */
+.lwdispatch-admin {
+  box-sizing: border-box;
+  max-width: 1400px;
+  margin-block-start: 16px;
+  color: var(--lwdispatch-ink);
+}
+.lwdispatch-admin *,
+.lwdispatch-admin *::before,
+.lwdispatch-admin *::after {
+  box-sizing: border-box;
+}
+.lwdispatch-admin__screen,
+.lwdispatch-admin__stack {
+  display: grid;
+  gap: 16px;
+}
+.lwdispatch-admin__muted {
+  color: var(--lwdispatch-ink-muted);
+  margin: 0;
+}
+.lwdispatch-admin__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.lwdispatch-admin__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.lwdispatch-admin__toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.lwdispatch-admin__panel {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  padding: 16px;
+  background: var(--lwdispatch-surface-raised);
+  border: 1px solid var(--lwdispatch-line-strong);
+  border-radius: var(--lwdispatch-radius-lg, 12px);
+  box-shadow: var(--lwdispatch-shadow-md);
+}
+.lwdispatch-admin__panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.lwdispatch-admin__h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.lwdispatch-admin__form {
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+}
+.lwdispatch-admin__form--wide {
+  max-width: 720px;
+}
+.lwdispatch-admin__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lwdispatch-admin__check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  min-height: 44px;
+}
+.lwdispatch-admin__check > span {
+  display: grid;
+  gap: 2px;
+}
+.lwdispatch-admin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.lwdispatch-admin__danger-zone {
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--lwdispatch-line);
+}

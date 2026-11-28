@@ -1,0 +1,92 @@
+{
+  "../../node_modules/.pnpm/qr@0.7.2/node_modules/qr/decode.js": {
+    "file": "assets/decode-ZcJOJDXI.js",
+    "name": "decode",
+    "src": "../../node_modules/.pnpm/qr@0.7.2/node_modules/qr/decode.js",
+    "isDynamicEntry": true
+  },
+  "src/main.tsx": {
+    "file": "assets/main-kFPHbNhG.js",
+    "name": "main",
+    "src": "src/main.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/screens/Order.tsx",
+      "src/screens/PickList.tsx",
+      "src/screens/Handover.tsx",
+      "src/screens/Deliveries.tsx",
+      "src/screens/Slots.tsx",
+      "src/screens/DayClose.tsx",
+      "src/screens/More.tsx"
+    ],
+    "css": [
+      "assets/main-I7lbaSTA.css"
+    ]
+  },
+  "src/screens/DayClose.tsx": {
+    "file": "assets/DayClose-DiAGUQab.js",
+    "name": "DayClose",
+    "src": "src/screens/DayClose.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "src/screens/Deliveries.tsx": {
+    "file": "assets/Deliveries-B9J4yqrZ.js",
+    "name": "Deliveries",
+    "src": "src/screens/Deliveries.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "src/screens/Handover.tsx": {
+    "file": "assets/Handover-B-VOWl0l.js",
+    "name": "Handover",
+    "src": "src/screens/Handover.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx"
+    ],
+    "dynamicImports": [
+      "../../node_modules/.pnpm/qr@0.7.2/node_modules/qr/decode.js"
+    ]
+  },
+  "src/screens/More.tsx": {
+    "file": "assets/More-C4d2qpLw.js",
+    "name": "More",
+    "src": "src/screens/More.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "src/screens/Order.tsx": {
+    "file": "assets/Order-CI57u-uZ.js",
+    "name": "Order",
+    "src": "src/screens/Order.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "src/screens/PickList.tsx": {
+    "file": "assets/PickList-BOa8OzTo.js",
+    "name": "PickList",
+    "src": "src/screens/PickList.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "src/screens/Slots.tsx": {
+    "file": "assets/Slots-BjJTzRWl.js",
+    "name": "Slots",
+    "src": "src/screens/Slots.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx"
+    ]
+  }
+}

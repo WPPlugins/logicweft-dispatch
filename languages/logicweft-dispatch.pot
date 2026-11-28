@@ -1,0 +1,2946 @@
+# Copyright (C) 2026 LogicWeft
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: LogicWeft Dispatch – Delivery Slots, Click & Collect and Drivers for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/logicweft-dispatch\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-18T19:29:10+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: logicweft-dispatch\n"
+
+#. Plugin Name of the plugin
+#: logicweft-dispatch.php
+msgid "LogicWeft Dispatch – Delivery Slots, Click & Collect and Drivers for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: logicweft-dispatch.php
+msgid "https://logicweft.com/plugins"
+msgstr ""
+
+#. Description of the plugin
+#: logicweft-dispatch.php
+msgid "Delivery and pickup time slots at checkout with capacity, a packing board, QR pickup handover, a driver view and day close for local stores on WooCommerce."
+msgstr ""
+
+#. Author of the plugin
+#: logicweft-dispatch.php
+msgid "LogicWeft"
+msgstr ""
+
+#. Author URI of the plugin
+#: logicweft-dispatch.php
+msgid "https://logicweft.com"
+msgstr ""
+
+#: src/Admin/ActivationNotice.php:46
+msgid "LogicWeft Dispatch is active. Set your delivery and pickup slots to start taking orders for a time."
+msgstr ""
+
+#: src/Admin/ActivationNotice.php:48
+#: src/Setup/SetupPage.php:54
+#: src/Setup/SetupPage.php:224
+#: src/Setup/SetupPage.php:301
+msgid "Set up delivery and pickup"
+msgstr ""
+
+#: src/Admin/ActivationNotice.php:50
+msgid "Dismiss"
+msgstr ""
+
+#: src/Admin/Menu.php:34
+#: src/Admin/Menu.php:52
+#: src/Privacy/PolicyText.php:24
+msgid "LogicWeft Dispatch"
+msgstr ""
+
+#: src/Admin/Menu.php:35
+#: src/Operator/App.php:216
+#: src/Operator/App.php:217
+#: src/Operator/App.php:241
+msgid "Dispatch"
+msgstr ""
+
+#: src/Admin/Menu.php:42
+msgid "Overview"
+msgstr ""
+
+#: src/Admin/Menu.php:53
+msgid "Delivery and pickup slots at checkout, packing, handover, deliveries and day close, on WooCommerce."
+msgstr ""
+
+#: src/Admin/ProPage.php:57
+#: src/Admin/ProPage.php:87
+msgid "LogicWeft Dispatch Pro"
+msgstr ""
+
+#: src/Admin/ProPage.php:58
+msgid "Dispatch Pro"
+msgstr ""
+
+#: src/Admin/ProPage.php:72
+msgid "Paid and express slots"
+msgstr ""
+
+#: src/Admin/ProPage.php:72
+msgid "Charge for evening, same-day or one-hour slots, with higher prices on busy days."
+msgstr ""
+
+#: src/Admin/ProPage.php:73
+msgid "Delivery zones and fees"
+msgstr ""
+
+#: src/Admin/ProPage.php:73
+msgid "Zones drawn on a map, by radius or by postcode, each with its own fee, free-delivery threshold, minimum order and slots."
+msgstr ""
+
+#: src/Admin/ProPage.php:74
+msgid "Driver app"
+msgstr ""
+
+#: src/Admin/ProPage.php:74
+msgid "Assign deliveries to drivers, plan the stop order, take proof of delivery and balance cash per driver."
+msgstr ""
+
+#: src/Admin/ProPage.php:75
+msgid "Product rules"
+msgstr ""
+
+#: src/Admin/ProPage.php:75
+msgid "Lead times and daily limits per product or category, and products that are pickup-only or delivery-only."
+msgstr ""
+
+#: src/Admin/ProPage.php:88
+msgid "LogicWeft Dispatch is complete on its own. Pro is a separate, paid plugin for stores that want to charge for slots or run several drivers. It adds:"
+msgstr ""
+
+#: src/Admin/ProPage.php:94
+msgid "Your slots, orders and settings stay where they are: Pro adds to them, and if you remove it, everything in LogicWeft Dispatch keeps working."
+msgstr ""
+
+#: src/Admin/ProPage.php:98
+msgid "Read about Pro on logicweft.com"
+msgstr ""
+
+#. translators: accessibility text for a link that opens in a new tab.
+#: src/Admin/ProPage.php:100
+msgid "(opens in a new tab)"
+msgstr ""
+
+#. translators: 1: date, 2: time range
+#: src/Capacity/SlotLabel.php:41
+#, php-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#: src/Checkout/Selection.php:66
+#: src/Rest/Permissions.php:70
+msgid "Your session expired. Reload the page and try again."
+msgstr ""
+
+#: src/Checkout/Selection.php:120
+msgid "Choose a pickup time."
+msgstr ""
+
+#: src/Checkout/Selection.php:120
+msgid "Choose a delivery time."
+msgstr ""
+
+#: src/Checkout/Selection.php:129
+msgid "The time you chose is for another delivery method. Choose a time again."
+msgstr ""
+
+#: src/Checkout/Selection.php:134
+msgid "We do not deliver to this address. Choose pickup or another address."
+msgstr ""
+
+#: src/Checkout/Selection.php:137
+msgid "Tap \"Use my location\" so we can check that we deliver to you."
+msgstr ""
+
+#: src/Checkout/Selection.php:166
+msgid "That time is not valid. Choose another time."
+msgstr ""
+
+#: src/Checkout/Selection.php:169
+msgid "That delivery method is not available for this order."
+msgstr ""
+
+#: src/Checkout/Selection.php:173
+msgid "That time is no longer available. Please choose another time."
+msgstr ""
+
+#: src/Checkout/SlotFee.php:88
+msgid "Time slot"
+msgstr ""
+
+#: src/Checkout/StoreApi.php:140
+msgid "Chosen slot reference, e.g. delivery:2026-12-08T10:00:00Z."
+msgstr ""
+
+#: src/Checkout/StoreApi.php:164
+#: src/Rest/PublicSlotsController.php:144
+msgid "Your location could not be read. Try again."
+msgstr ""
+
+#: src/Checkout/StoreApi.php:169
+msgid "Unknown action."
+msgstr ""
+
+#: src/DayClose/MoneySource.php:60
+#: src/Domain/Method.php:28
+#: src/Operator/Words.php:86
+#: src/Settings/Settings.php:85
+#: src/Slots/Admin/AdminStrings.php:32
+#: src/Woo/DeliveryMethod.php:44
+#: src/Woo/DeliveryMethod.php:47
+msgid "Delivery"
+msgstr ""
+
+#: src/Demo/DemoData.php:27
+msgid "Bananas (bunch)"
+msgstr ""
+
+#: src/Demo/DemoData.php:28
+msgid "Free-range eggs (12)"
+msgstr ""
+
+#: src/Demo/DemoData.php:29
+msgid "Whole milk (2 l)"
+msgstr ""
+
+#: src/Demo/DemoData.php:30
+#: src/Demo/DemoData.php:35
+msgid "Sourdough loaf"
+msgstr ""
+
+#: src/Demo/DemoData.php:31
+msgid "Seasonal vegetable box"
+msgstr ""
+
+#: src/Demo/DemoData.php:32
+msgid "Ground coffee (250 g)"
+msgstr ""
+
+#: src/Demo/DemoData.php:36
+msgid "Butter croissants (4)"
+msgstr ""
+
+#: src/Demo/DemoData.php:37
+msgid "Cinnamon buns (4)"
+msgstr ""
+
+#: src/Demo/DemoData.php:38
+msgid "Seeded rye"
+msgstr ""
+
+#: src/Demo/DemoData.php:39
+msgid "Lemon tart"
+msgstr ""
+
+#: src/Demo/DemoData.php:40
+msgid "Birthday cake (8 slices)"
+msgstr ""
+
+#: src/Demo/DemoData.php:43
+msgid "Seasonal bouquet"
+msgstr ""
+
+#: src/Demo/DemoData.php:44
+msgid "Twelve red roses"
+msgstr ""
+
+#: src/Demo/DemoData.php:45
+msgid "Potted orchid"
+msgstr ""
+
+#: src/Demo/DemoData.php:46
+msgid "Peony bunch"
+msgstr ""
+
+#: src/Demo/DemoData.php:47
+msgid "Sympathy wreath"
+msgstr ""
+
+#: src/Demo/DemoData.php:48
+msgid "Glass vase"
+msgstr ""
+
+#: src/Demo/DemoData.php:51
+msgid "Rump steaks (2 × 225 g)"
+msgstr ""
+
+#: src/Demo/DemoData.php:52
+msgid "Free-range chicken"
+msgstr ""
+
+#: src/Demo/DemoData.php:53
+msgid "Pork sausages (6)"
+msgstr ""
+
+#: src/Demo/DemoData.php:54
+msgid "Lamb mince (500 g)"
+msgstr ""
+
+#: src/Demo/DemoData.php:55
+msgid "Roasting beef (1 kg)"
+msgstr ""
+
+#: src/Demo/DemoData.php:56
+msgid "Smoked back bacon (300 g)"
+msgstr ""
+
+#: src/Demo/DemoData.php:59
+msgid "Chicken teriyaki bowl"
+msgstr ""
+
+#: src/Demo/DemoData.php:60
+msgid "Vegetable chilli"
+msgstr ""
+
+#: src/Demo/DemoData.php:61
+msgid "Salmon and greens"
+msgstr ""
+
+#: src/Demo/DemoData.php:62
+msgid "Breakfast oats (5)"
+msgstr ""
+
+#: src/Demo/DemoData.php:63
+msgid "Weekly plan (10 meals)"
+msgstr ""
+
+#: src/Demo/DemoData.php:64
+msgid "Protein snack box"
+msgstr ""
+
+#: src/Demo/OrdersPart.php:211
+#: src/Operator/Words.php:200
+msgid "Cash on delivery"
+msgstr ""
+
+#: src/Demo/OrdersPart.php:211
+msgid "Paid online (demo)"
+msgstr ""
+
+#: src/Domain/FulfilmentStatus.php:136
+#: src/Operator/Words.php:88
+msgid "New"
+msgstr ""
+
+#: src/Domain/FulfilmentStatus.php:137
+#: src/Operator/Words.php:89
+msgid "Packing"
+msgstr ""
+
+#: src/Domain/FulfilmentStatus.php:138
+#: src/Operator/Words.php:90
+msgid "Packed"
+msgstr ""
+
+#: src/Domain/FulfilmentStatus.php:139
+#: src/Operator/Words.php:91
+#: src/Setup/SetupPage.php:356
+msgid "Ready"
+msgstr ""
+
+#: src/Domain/FulfilmentStatus.php:140
+#: src/Operator/Words.php:92
+#: src/Woo/Emails.php:129
+msgid "Out for delivery"
+msgstr ""
+
+#: src/Domain/FulfilmentStatus.php:141
+#: src/Operator/Words.php:93
+#: src/Operator/Words.php:197
+#: src/Operator/Words.php:202
+msgid "Collected"
+msgstr ""
+
+#: src/Domain/FulfilmentStatus.php:142
+#: src/Operator/Words.php:94
+#: src/Operator/Words.php:196
+msgid "Delivered"
+msgstr ""
+
+#: src/Domain/FulfilmentStatus.php:143
+#: src/Operator/Words.php:95
+#: src/Operator/Words.php:198
+msgid "Not collected"
+msgstr ""
+
+#: src/Domain/FulfilmentStatus.php:144
+#: src/Operator/Words.php:96
+#: src/Operator/Words.php:156
+msgid "Delivery failed"
+msgstr ""
+
+#: src/Domain/FulfilmentStatus.php:145
+#: src/Operator/Words.php:97
+#: src/Operator/Words.php:199
+msgid "Cancelled"
+msgstr ""
+
+#: src/Domain/Method.php:29
+#: src/Operator/Words.php:87
+#: src/Settings/Settings.php:86
+#: src/Slots/Admin/AdminStrings.php:45
+msgid "Pickup"
+msgstr ""
+
+#. translators: 1: previous fulfilment status, 2: new fulfilment status.
+#: src/Fulfilment/StatusChange.php:181
+#, php-format
+msgid "Dispatch: %1$s → %2$s."
+msgstr ""
+
+#: src/Fulfilment/StatusChange.php:264
+msgid "Completed by Dispatch on handover."
+msgstr ""
+
+#: src/Install/Roles.php:97
+#: src/Operator/App.php:199
+msgid "Store owner"
+msgstr ""
+
+#: src/Install/Roles.php:98
+#: src/Operator/App.php:202
+msgid "Store manager"
+msgstr ""
+
+#: src/Install/Roles.php:99
+#: src/Operator/App.php:205
+msgid "Packer"
+msgstr ""
+
+#: src/Install/Roles.php:100
+#: src/Operator/App.php:207
+msgid "Driver"
+msgstr ""
+
+#: src/Operator/App.php:242
+msgid "Turn on JavaScript to use the Dispatch app."
+msgstr ""
+
+#: src/Operator/App.php:243
+msgid "The Dispatch app is not built. Run pnpm build."
+msgstr ""
+
+#: src/Operator/App.php:244
+msgid "No access to the Dispatch app"
+msgstr ""
+
+#: src/Operator/App.php:245
+msgid "Your account is not a store staff account. Ask the store owner to give you a staff role."
+msgstr ""
+
+#: src/Operator/App.php:246
+msgid "Log in as someone else"
+msgstr ""
+
+#: src/Operator/Screens.php:48
+#: src/Operator/Words.php:59
+msgid "Today"
+msgstr ""
+
+#: src/Operator/Screens.php:49
+#: src/Operator/Words.php:127
+#: src/Printing/PrintPage.php:122
+#: templates/print/picklist.php:15
+msgid "Pick list"
+msgstr ""
+
+#: src/Operator/Screens.php:50
+#: src/Operator/Words.php:139
+msgid "Handover"
+msgstr ""
+
+#: src/Operator/Screens.php:51
+#: src/Operator/Words.php:153
+msgid "Deliveries"
+msgstr ""
+
+#: src/Operator/Screens.php:52
+#: src/Operator/Words.php:171
+#: src/Settings/Settings.php:84
+#: src/Slots/Admin/AdminStrings.php:71
+msgid "Slots"
+msgstr ""
+
+#: src/Operator/Screens.php:53
+msgid "Day close"
+msgstr ""
+
+#: src/Operator/Screens.php:54
+#: src/Operator/Words.php:231
+msgid "More"
+msgstr ""
+
+#: src/Operator/Words.php:25
+msgid "Screens"
+msgstr ""
+
+#: src/Operator/Words.php:26
+msgid "You cannot open this screen"
+msgstr ""
+
+#: src/Operator/Words.php:27
+msgid "Your role does not include it. Pick a screen below or ask the store owner."
+msgstr ""
+
+#: src/Operator/Words.php:28
+#: src/Slots/Admin/AdminStrings.php:43
+#: src/Slots/Admin/Screens.php:89
+msgid "Loading…"
+msgstr ""
+
+#: src/Operator/Words.php:29
+msgid "This could not be loaded"
+msgstr ""
+
+#: src/Operator/Words.php:30
+#: src/Slots/Admin/AdminStrings.php:47
+msgid "Try again"
+msgstr ""
+
+#: src/Operator/Words.php:31
+msgid "Offline"
+msgstr ""
+
+#: src/Operator/Words.php:32
+msgid "You are offline. Status changes, handovers and deliveries are saved on this device and sent when the connection returns. Moving an order to another slot needs a connection."
+msgstr ""
+
+#. translators: %d: number of changes.
+#: src/Operator/Words.php:34
+#, php-format
+msgid "Pending sync: %d"
+msgstr ""
+
+#: src/Operator/Words.php:35
+msgid "Pending sync"
+msgstr ""
+
+#. translators: %d: number of changes.
+#: src/Operator/Words.php:37
+#, php-format
+msgid "Changes synced: %d"
+msgstr ""
+
+#. translators: %d: number of changes.
+#: src/Operator/Words.php:39
+#, php-format
+msgid "Changes not synced because someone else changed the order: %d. Check the board."
+msgstr ""
+
+#: src/Operator/Words.php:40
+#: src/Slots/Admin/AdminStrings.php:30
+msgid "Someone else changed this"
+msgstr ""
+
+#: src/Operator/Words.php:41
+msgid "The latest state is shown. Check it and try again."
+msgstr ""
+
+#: src/Operator/Words.php:42
+msgid "That change was not saved"
+msgstr ""
+
+#: src/Operator/Words.php:43
+msgid "This needs a connection. Try again when you are back online."
+msgstr ""
+
+#: src/Operator/Words.php:44
+msgid "Saved on this device. It will sync when the connection returns."
+msgstr ""
+
+#: src/Operator/Words.php:45
+#: src/Setup/SetupPage.php:757
+msgid "Back"
+msgstr ""
+
+#: src/Operator/Words.php:46
+#: src/Slots/Admin/AdminStrings.php:28
+msgid "Close"
+msgstr ""
+
+#: src/Operator/Words.php:47
+#: src/Slots/Admin/AdminStrings.php:27
+msgid "Cancel"
+msgstr ""
+
+#: src/Operator/Words.php:48
+msgid "Save"
+msgstr ""
+
+#: src/Operator/Words.php:49
+msgid "Search"
+msgstr ""
+
+#: src/Operator/Words.php:50
+#: templates/print/document.php:24
+msgid "Print"
+msgstr ""
+
+#: src/Operator/Words.php:51
+msgid "Print again"
+msgstr ""
+
+#: src/Operator/Words.php:52
+msgid "Printed"
+msgstr ""
+
+#: src/Operator/Words.php:53
+msgid "Not printed"
+msgstr ""
+
+#: src/Operator/Words.php:54
+msgid "Did it print?"
+msgstr ""
+
+#: src/Operator/Words.php:55
+msgid "A browser cannot tell whether the printer printed. Mark it printed once you have the paper."
+msgstr ""
+
+#: src/Operator/Words.php:56
+msgid "Yes, mark printed"
+msgstr ""
+
+#: src/Operator/Words.php:57
+msgid "Print slips"
+msgstr ""
+
+#: src/Operator/Words.php:58
+msgid "Print pick list"
+msgstr ""
+
+#. translators: 1: places booked, 2: places in all.
+#: src/Operator/Words.php:61
+#, php-format
+msgid "Tomorrow: %1$d of %2$d places booked"
+msgstr ""
+
+#. translators: 1: a day, e.g. "Friday 20 November", 2: places booked, 3: places in all.
+#: src/Operator/Words.php:63
+#, php-format
+msgid "%1$s: %2$d of %3$d places booked"
+msgstr ""
+
+#: src/Operator/Words.php:64
+msgid "No orders for this day"
+msgstr ""
+
+#: src/Operator/Words.php:65
+msgid "Orders show here under their slot once customers book."
+msgstr ""
+
+#. translators: 1: orders booked, 2: capacity.
+#: src/Operator/Words.php:67
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: src/Operator/Words.php:68
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Full"
+msgstr ""
+
+#: src/Operator/Words.php:69
+#: src/Operator/Words.php:186
+#: src/Slots/Admin/AdminStrings.php:92
+msgid "Paused"
+msgstr ""
+
+#: src/Operator/Words.php:70
+#: src/Slots/Admin/AdminStrings.php:78
+msgid "Closed"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Operator/Words.php:72
+#: src/Operator/Words.php:211
+#, php-format
+msgid "Orders: %d"
+msgstr ""
+
+#. translators: %d: number of items.
+#: src/Operator/Words.php:74
+#, php-format
+msgid "Items: %d"
+msgstr ""
+
+#: src/Operator/Words.php:75
+msgid "Alerts"
+msgstr ""
+
+#. translators: %d: number of slots.
+#: src/Operator/Words.php:77
+#, php-format
+msgid "Slots over capacity: %d"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Operator/Words.php:79
+#, php-format
+msgid "Orders whose slot filled up before payment: %d"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Operator/Words.php:81
+#, php-format
+msgid "Recent orders with no slot saved: %d"
+msgstr ""
+
+#: src/Operator/Words.php:82
+msgid "A day is not closed yet"
+msgstr ""
+
+#: src/Operator/Words.php:83
+msgid "Pick a new slot"
+msgstr ""
+
+#. translators: %s: status name.
+#: src/Operator/Words.php:85
+#, php-format
+msgid "Mark %s"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Operator/Words.php:99
+#: templates/print/slips.php:23
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+#: src/Operator/Words.php:100
+msgid "Customer"
+msgstr ""
+
+#: src/Operator/Words.php:101
+msgid "Call"
+msgstr ""
+
+#: src/Operator/Words.php:102
+msgid "Open in maps"
+msgstr ""
+
+#: src/Operator/Words.php:103
+msgid "Address"
+msgstr ""
+
+#: src/Operator/Words.php:104
+#: src/Woo/PickupMethod.php:44
+#: src/Woo/PickupMethod.php:47
+msgid "Pickup at the store"
+msgstr ""
+
+#: src/Operator/Words.php:105
+msgid "Customer note"
+msgstr ""
+
+#: src/Operator/Words.php:106
+msgid "Items"
+msgstr ""
+
+#: src/Operator/Words.php:107
+#: src/Woo/AdminOrderPanel.php:97
+msgid "History"
+msgstr ""
+
+#: src/Operator/Words.php:108
+msgid "No changes yet."
+msgstr ""
+
+#. translators: 1: previous status, 2: new status.
+#: src/Operator/Words.php:110
+#, php-format
+msgid "%1$s → %2$s"
+msgstr ""
+
+#: src/Operator/Words.php:111
+msgid "Change status"
+msgstr ""
+
+#: src/Operator/Words.php:112
+msgid "Move to another slot"
+msgstr ""
+
+#: src/Operator/Words.php:113
+msgid "New slot"
+msgstr ""
+
+#: src/Operator/Words.php:114
+#: src/Woo/AdminOrderPanel.php:180
+msgid "Add even though the slot is full"
+msgstr ""
+
+#: src/Operator/Words.php:115
+msgid "Order moved"
+msgstr ""
+
+#: src/Operator/Words.php:116
+msgid "Open in WooCommerce"
+msgstr ""
+
+#: src/Operator/Words.php:117
+msgid "Payment"
+msgstr ""
+
+#: src/Operator/Words.php:118
+msgid "Paid"
+msgstr ""
+
+#: src/Operator/Words.php:119
+msgid "Not paid"
+msgstr ""
+
+#. translators: %s: amount.
+#: src/Operator/Words.php:121
+#, php-format
+msgid "Collect %s in cash"
+msgstr ""
+
+#. translators: %s: amount.
+#: src/Operator/Words.php:123
+#, php-format
+msgid "Cash collected: %s"
+msgstr ""
+
+#: src/Operator/Words.php:124
+msgid "Total"
+msgstr ""
+
+#. translators: %s: status name.
+#: src/Operator/Words.php:126
+#, php-format
+msgid "Saved: %s"
+msgstr ""
+
+#: src/Operator/Words.php:128
+#: src/Printing/PrintPage.php:124
+msgid "Whole day"
+msgstr ""
+
+#: src/Operator/Words.php:129
+#: src/Privacy/Privacy.php:108
+msgid "Slot"
+msgstr ""
+
+#: src/Operator/Words.php:130
+#: templates/print/picklist.php:26
+#: templates/print/slips.php:46
+msgid "Qty"
+msgstr ""
+
+#: src/Operator/Words.php:131
+#: templates/print/picklist.php:26
+#: templates/print/slips.php:46
+msgid "Product"
+msgstr ""
+
+#: src/Operator/Words.php:132
+#: templates/print/picklist.php:26
+#: templates/print/slips.php:46
+msgid "SKU"
+msgstr ""
+
+#: src/Operator/Words.php:133
+#: src/Operator/Words.php:195
+#: templates/print/picklist.php:26
+#: templates/print/picklist.php:39
+msgid "Orders"
+msgstr ""
+
+#: src/Operator/Words.php:134
+#: templates/print/picklist.php:23
+msgid "Nothing to pick for this slot."
+msgstr ""
+
+#. translators: %s: time.
+#: src/Operator/Words.php:136
+#, php-format
+msgid "Printed at %s"
+msgstr ""
+
+#. translators: %d: number of slips.
+#: src/Operator/Words.php:138
+#, php-format
+msgid "Slips not printed: %d"
+msgstr ""
+
+#: src/Operator/Words.php:140
+msgid "Scan QR code"
+msgstr ""
+
+#: src/Operator/Words.php:141
+msgid "Stop camera"
+msgstr ""
+
+#: src/Operator/Words.php:142
+msgid "The camera could not start. Type the 4-digit code instead."
+msgstr ""
+
+#: src/Operator/Words.php:143
+msgid "4-digit code"
+msgstr ""
+
+#: src/Operator/Words.php:144
+msgid "Hand over"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Operator/Words.php:146
+#, php-format
+msgid "Handed over: order #%s"
+msgstr ""
+
+#: src/Operator/Words.php:147
+msgid "Find by name or order number"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Operator/Words.php:149
+#, php-format
+msgid "Waiting for pickup: %d"
+msgstr ""
+
+#: src/Operator/Words.php:150
+msgid "No orders are waiting for pickup."
+msgstr ""
+
+#: src/Operator/Words.php:151
+msgid "Mark collected"
+msgstr ""
+
+#: src/Operator/Words.php:152
+msgid "That QR code is not a pickup code from this store."
+msgstr ""
+
+#: src/Operator/Words.php:154
+msgid "No deliveries for this day."
+msgstr ""
+
+#: src/Operator/Words.php:155
+msgid "Mark delivered"
+msgstr ""
+
+#: src/Operator/Words.php:157
+msgid "Take out"
+msgstr ""
+
+#: src/Operator/Words.php:158
+#: src/Privacy/Privacy.php:111
+msgid "Cash collected"
+msgstr ""
+
+#: src/Operator/Words.php:159
+msgid "Note (optional)"
+msgstr ""
+
+#: src/Operator/Words.php:160
+msgid "Why did it fail?"
+msgstr ""
+
+#: src/Operator/Words.php:161
+msgid "Nobody home"
+msgstr ""
+
+#: src/Operator/Words.php:162
+msgid "Wrong address"
+msgstr ""
+
+#: src/Operator/Words.php:163
+msgid "Refused"
+msgstr ""
+
+#: src/Operator/Words.php:164
+#: src/Slots/Admin/SettingsLabels.php:118
+msgid "Other"
+msgstr ""
+
+#: src/Operator/Words.php:165
+msgid "Confirm delivered"
+msgstr ""
+
+#: src/Operator/Words.php:166
+msgid "Confirm failed"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Operator/Words.php:168
+#, php-format
+msgid "Delivered: order #%s"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Operator/Words.php:170
+#, php-format
+msgid "Marked failed: order #%s"
+msgstr ""
+
+#: src/Operator/Words.php:172
+msgid "Pause until"
+msgstr ""
+
+#: src/Operator/Words.php:173
+msgid "Pause slot"
+msgstr ""
+
+#: src/Operator/Words.php:174
+msgid "Resume"
+msgstr ""
+
+#: src/Operator/Words.php:175
+msgid "Add a closure"
+msgstr ""
+
+#: src/Operator/Words.php:176
+#: src/Slots/Admin/AdminStrings.php:88
+msgid "From"
+msgstr ""
+
+#: src/Operator/Words.php:177
+#: src/Slots/Admin/AdminStrings.php:98
+msgid "Until"
+msgstr ""
+
+#: src/Operator/Words.php:178
+#: src/Slots/Admin/AdminStrings.php:93
+msgid "Reason"
+msgstr ""
+
+#: src/Operator/Words.php:179
+msgid "Both"
+msgstr ""
+
+#: src/Operator/Words.php:180
+msgid "Pauses and closures"
+msgstr ""
+
+#: src/Operator/Words.php:181
+msgid "Nothing is paused or closed."
+msgstr ""
+
+#. translators: 1: delivery, pickup or both, 2: date and time.
+#: src/Operator/Words.php:183
+#, php-format
+msgid "%1$s paused until %2$s"
+msgstr ""
+
+#. translators: 1: delivery, pickup or both, 2: start, 3: end.
+#: src/Operator/Words.php:185
+#, php-format
+msgid "%1$s closed %2$s – %3$s"
+msgstr ""
+
+#: src/Operator/Words.php:187
+msgid "Resumed"
+msgstr ""
+
+#: src/Operator/Words.php:188
+msgid "No slots with orders on this day."
+msgstr ""
+
+#. translators: %s: date.
+#: src/Operator/Words.php:190
+#, php-format
+msgid "Close %s"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Operator/Words.php:192
+#, php-format
+msgid "%s is closed"
+msgstr ""
+
+#: src/Operator/Words.php:193
+#: src/Slots/Admin/AdminStrings.php:54
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Day"
+msgstr ""
+
+#: src/Operator/Words.php:194
+msgid "Day close report"
+msgstr ""
+
+#: src/Operator/Words.php:201
+msgid "Expected"
+msgstr ""
+
+#: src/Operator/Words.php:203
+msgid "Difference"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Operator/Words.php:205
+#, php-format
+msgid "Delivered with no cash recorded: %d"
+msgstr ""
+
+#: src/Operator/Words.php:206
+msgid "Money"
+msgstr ""
+
+#: src/Operator/Words.php:207
+msgid "Payments"
+msgstr ""
+
+#: src/Operator/Words.php:208
+msgid "No payments for this day."
+msgstr ""
+
+#: src/Operator/Words.php:209
+msgid "Refunds"
+msgstr ""
+
+#: src/Operator/Words.php:212
+msgid "Before closing"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Operator/Words.php:214
+#, php-format
+msgid "Orders still open: %d"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Operator/Words.php:216
+#, php-format
+msgid "Pickups not collected, marked “Not collected” on close: %d"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Operator/Words.php:218
+#, php-format
+msgid "Deliveries with no cash recorded: %d"
+msgstr ""
+
+#: src/Operator/Words.php:219
+msgid "Cash collected does not match what was expected"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Operator/Words.php:221
+#, php-format
+msgid "Note from %s"
+msgstr ""
+
+#: src/Operator/Words.php:222
+msgid "Note for tomorrow"
+msgstr ""
+
+#: src/Operator/Words.php:223
+msgid "Shown when the next day is closed."
+msgstr ""
+
+#: src/Operator/Words.php:224
+msgid "Close the day"
+msgstr ""
+
+#: src/Operator/Words.php:225
+msgid "Day closed"
+msgstr ""
+
+#: src/Operator/Words.php:226
+msgid "Reason for reopening"
+msgstr ""
+
+#: src/Operator/Words.php:227
+msgid "Saved in the audit log."
+msgstr ""
+
+#: src/Operator/Words.php:228
+msgid "Reopen the day"
+msgstr ""
+
+#: src/Operator/Words.php:229
+msgid "Day reopened"
+msgstr ""
+
+#: src/Operator/Words.php:230
+msgid "Closing the day needs a connection."
+msgstr ""
+
+#. translators: %s: user name and role.
+#: src/Operator/Words.php:233
+#, php-format
+msgid "Signed in as %s"
+msgstr ""
+
+#: src/Operator/Words.php:234
+msgid "Store settings"
+msgstr ""
+
+#: src/Operator/Words.php:235
+#: src/Slots/Admin/SettingsLabels.php:101
+msgid "Sound on new orders"
+msgstr ""
+
+#: src/Operator/Words.php:236
+msgid "On"
+msgstr ""
+
+#: src/Operator/Words.php:237
+#: src/Setup/SetupPage.php:346
+msgid "Off"
+msgstr ""
+
+#: src/Operator/Words.php:238
+msgid "Sign out"
+msgstr ""
+
+#. translators: %d: number of changes.
+#: src/Operator/Words.php:240
+#, php-format
+msgid "Changes waiting to sync: %d. Signing out deletes them from this device."
+msgstr ""
+
+#. translators: %s: version number.
+#: src/Operator/Words.php:242
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: src/Operator/Words.php:243
+msgid "Extras"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Operator/Words.php:245
+#, php-format
+msgid "New orders: %d"
+msgstr ""
+
+#: src/Printing/PrintPage.php:71
+msgid "You do not have permission to print this."
+msgstr ""
+
+#: src/Printing/PrintPage.php:174
+msgid "Packing slips"
+msgstr ""
+
+#: src/Privacy/PolicyText.php:33
+#: src/Setup/SetupPage.php:113
+#: src/Setup/SetupPage.php:418
+#: src/Slots/Admin/AdminStrings.php:77
+msgid "Delivery and pickup"
+msgstr ""
+
+#: src/Privacy/PolicyText.php:34
+msgid "Suggested text. Change it to match how your store delivers and hands over orders."
+msgstr ""
+
+#: src/Privacy/PolicyText.php:35
+msgid "Suggested text:"
+msgstr ""
+
+#: src/Privacy/PolicyText.php:36
+msgid "When you choose delivery or pickup, we keep the slot you chose with your order, together with how far the order has got (packed, ready, out for delivery, delivered or collected), when that changed, which member of staff handed it over and, for cash on delivery, the cash collected. We use this to pack and deliver your order on time and to balance the day's takings."
+msgstr ""
+
+#: src/Privacy/PolicyText.php:37
+msgid "For pickup orders we give you a QR code and a 4-digit code. We store them only as fingerprints that cannot be read back, and they stop working once you have collected your order."
+msgstr ""
+
+#: src/Privacy/PolicyText.php:38
+msgid "If you use \"Use my location\" at checkout, your browser shares your location with this site to check that we deliver to you. It is kept only for your checkout session and is not saved with your order. No map or location service is contacted."
+msgstr ""
+
+#: src/Privacy/PolicyText.php:39
+msgid "We email you when your order is ready for pickup or out for delivery. We keep a short record of these emails (which email, when, and a shortened form of your address) to avoid sending them twice; it is deleted automatically after a while."
+msgstr ""
+
+#: src/Privacy/PolicyText.php:40
+msgid "Our drivers see your name, phone number, address and order notes for the day of delivery so they can reach you. If a driver taps \"Open in maps\", your address is opened in the maps app on their own device."
+msgstr ""
+
+#: src/Privacy/PolicyText.php:41
+msgid "You can ask for a copy of the data we hold about you, or ask us to erase it. When we erase it, your pickup codes and the record of emails we sent you are removed. The slot and status of past orders stay, without your details, so our records of how many orders each slot took stay correct. Orders and invoices are kept as the law requires."
+msgstr ""
+
+#: src/Privacy/Privacy.php:56
+#: src/Privacy/Privacy.php:101
+msgid "Delivery and pickup slots"
+msgstr ""
+
+#: src/Privacy/Privacy.php:60
+#: src/Privacy/Privacy.php:146
+msgid "Delivery and pickup messages"
+msgstr ""
+
+#: src/Privacy/Privacy.php:75
+msgid "Delivery and pickup slots and messages"
+msgstr ""
+
+#: src/Privacy/Privacy.php:102
+msgid "The delivery or pickup slot of your orders and how far each got."
+msgstr ""
+
+#: src/Privacy/Privacy.php:106
+#: src/Privacy/Privacy.php:150
+msgid "Order"
+msgstr ""
+
+#: src/Privacy/Privacy.php:107
+#: src/Slots/Admin/AdminStrings.php:44
+msgid "Method"
+msgstr ""
+
+#: src/Privacy/Privacy.php:109
+msgid "Status"
+msgstr ""
+
+#: src/Privacy/Privacy.php:110
+msgid "Status changed"
+msgstr ""
+
+#: src/Privacy/Privacy.php:112
+msgid "Pickup code issued"
+msgstr ""
+
+#: src/Privacy/Privacy.php:112
+msgid "Yes (stored only as a fingerprint)"
+msgstr ""
+
+#: src/Privacy/Privacy.php:151
+msgid "Message"
+msgstr ""
+
+#: src/Privacy/Privacy.php:152
+msgid "Sent to"
+msgstr ""
+
+#: src/Privacy/Privacy.php:153
+msgid "Result"
+msgstr ""
+
+#: src/Privacy/Privacy.php:154
+msgid "When"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Privacy/Privacy.php:186
+#, php-format
+msgid "Order #%s is waiting for pickup, so its pickup code was kept. Erase again once it is collected."
+msgstr ""
+
+#: src/Privacy/Privacy.php:201
+msgid "The delivery or pickup slot and status of each order were kept without personal data, so slot counts and the day close stay correct. The orders themselves are handled by WooCommerce."
+msgstr ""
+
+#: src/Qr/PickupQr.php:54
+msgid "Pickup QR code"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: running PHP version.
+#: src/Requirements.php:34
+#, php-format
+msgid "LogicWeft Dispatch needs PHP %1$s or later; this site runs %2$s."
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: running WordPress version.
+#: src/Requirements.php:38
+#, php-format
+msgid "LogicWeft Dispatch needs WordPress %1$s or later; this site runs %2$s."
+msgstr ""
+
+#: src/Requirements.php:41
+msgid "LogicWeft Dispatch needs WooCommerce. Install and activate WooCommerce."
+msgstr ""
+
+#. translators: 1: required WooCommerce version, 2: running WooCommerce version.
+#: src/Requirements.php:44
+#, php-format
+msgid "LogicWeft Dispatch needs WooCommerce %1$s or later; this site runs %2$s."
+msgstr ""
+
+#: src/Rest/AdminResponses.php:44
+msgid "Someone else changed this. The latest version is shown."
+msgstr ""
+
+#: src/Rest/AdminResponses.php:60
+msgid "Check the highlighted fields."
+msgstr ""
+
+#: src/Rest/AdminResponses.php:72
+msgid "That item no longer exists."
+msgstr ""
+
+#. translators: 1: opening time, 2: closing time
+#: src/Rest/AdminSlotRulesController.php:301
+#, php-format
+msgid "This overlaps the %1$s–%2$s window on the same day. Change the times or edit that window."
+msgstr ""
+
+#: src/Rest/OpsDayCloseController.php:145
+#: src/Rest/OpsErrors.php:58
+msgid "Pick a valid date."
+msgstr ""
+
+#: src/Rest/OpsDayCloseController.php:146
+msgid "A day cannot be closed before it starts."
+msgstr ""
+
+#: src/Rest/OpsDayCloseController.php:147
+msgid "This day is already closed."
+msgstr ""
+
+#: src/Rest/OpsDayCloseController.php:148
+msgid "This day is not closed."
+msgstr ""
+
+#: src/Rest/OpsDayCloseController.php:149
+msgid "Say why the day is being reopened."
+msgstr ""
+
+#: src/Rest/OpsDayCloseController.php:150
+msgid "Resolve the items under “Before closing” first."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:32
+msgid "That order was not found."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:33
+msgid "That order has no delivery or pickup slot."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:34
+#: src/Rest/OpsMoveController.php:93
+msgid "Someone else changed this order. Check it and try again."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:35
+msgid "The order cannot move to that status from where it is now."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:36
+msgid "Your role cannot make that change."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:37
+msgid "Someone is changing this order right now. Try again."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:38
+msgid "No order waiting for pickup has that code."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:39
+msgid "Too many wrong codes on this device. Wait ten minutes or find the order by name."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:40
+msgid "This delivery cannot be marked delivered yet."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:41
+msgid "Enter the cash collected for this cash on delivery order."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:42
+msgid "No free pickup code is left. Hand over some Ready orders first."
+msgstr ""
+
+#: src/Rest/OpsErrors.php:43
+msgid "That change was not saved."
+msgstr ""
+
+#: src/Rest/OpsFeedController.php:39
+msgid "Sequence number the app already has."
+msgstr ""
+
+#: src/Rest/OpsFeedController.php:40
+msgid "Only these event types."
+msgstr ""
+
+#: src/Rest/OpsHandoverController.php:90
+msgid "Scan the QR code or type the 4-digit code."
+msgstr ""
+
+#: src/Rest/OpsMoveController.php:88
+msgid "Order not found."
+msgstr ""
+
+#: src/Rest/OpsMoveController.php:102
+msgid "That time is not valid."
+msgstr ""
+
+#: src/Rest/OpsPrintController.php:106
+msgid "That slot does not exist."
+msgstr ""
+
+#: src/Rest/OpsSlotsController.php:177
+msgid "Pick delivery, pickup or both."
+msgstr ""
+
+#: src/Rest/OpsSlotsController.php:180
+msgid "Pick an end time later than the start and later than now."
+msgstr ""
+
+#: src/Rest/OpsSlotsController.php:183
+msgid "A pause or closure can last 90 days at most."
+msgstr ""
+
+#: src/Rest/OpsSlotsController.php:246
+msgid "That pause has already ended."
+msgstr ""
+
+#: src/Rest/Permissions.php:38
+#: src/Rest/Permissions.php:55
+msgid "You do not have permission to do that."
+msgstr ""
+
+#: src/Rest/PublicRateLimit.php:39
+msgid "Too many attempts. Wait a few minutes and try again."
+msgstr ""
+
+#: src/Settings/Settings.php:83
+msgid "General"
+msgstr ""
+
+#: src/Settings/Settings.php:87
+msgid "Emails"
+msgstr ""
+
+#: src/Settings/Settings.php:88
+msgid "Operator App"
+msgstr ""
+
+#: src/Setup/Checks.php:93
+msgid "Locations not covered by your other zones"
+msgstr ""
+
+#: src/Setup/SetupPage.php:54
+msgid "Set up"
+msgstr ""
+
+#: src/Setup/SetupPage.php:112
+#: src/Setup/SetupPage.php:374
+msgid "Your store"
+msgstr ""
+
+#: src/Setup/SetupPage.php:114
+msgid "Weekly hours"
+msgstr ""
+
+#: src/Setup/SetupPage.php:115
+#: src/Slots/Admin/AdminStrings.php:103
+#: src/Slots/Admin/Screens.php:45
+#: src/Slots/Admin/SettingsLabels.php:88
+msgid "Delivery area"
+msgstr ""
+
+#: src/Setup/SetupPage.php:116
+msgid "Staff"
+msgstr ""
+
+#: src/Setup/SetupPage.php:117
+msgid "Demo store"
+msgstr ""
+
+#: src/Setup/SetupPage.php:118
+msgid "Finish"
+msgstr ""
+
+#: src/Setup/SetupPage.php:141
+#: src/Slots/Admin/SettingsLabels.php:113
+msgid "Grocery"
+msgstr ""
+
+#: src/Setup/SetupPage.php:141
+msgid "Delivery Monday to Saturday 10:00–20:00 in hour slots, pickup every day 9:00–20:00; order 3 hours ahead, same-day delivery until 16:00."
+msgstr ""
+
+#: src/Setup/SetupPage.php:142
+#: src/Slots/Admin/SettingsLabels.php:114
+msgid "Bakery"
+msgstr ""
+
+#: src/Setup/SetupPage.php:142
+msgid "Pre-orders: pickup Tuesday to Sunday 7:30–13:30 in half-hour slots, morning delivery Tuesday to Saturday; order 12 hours ahead, up to two weeks out."
+msgstr ""
+
+#: src/Setup/SetupPage.php:143
+#: src/Slots/Admin/SettingsLabels.php:115
+msgid "Florist"
+msgstr ""
+
+#: src/Setup/SetupPage.php:143
+msgid "Delivery Monday to Saturday 9:00–17:00 in two-hour slots, same-day until 13:00, and pickup; book up to 30 days ahead for occasions."
+msgstr ""
+
+#: src/Setup/SetupPage.php:144
+#: src/Slots/Admin/SettingsLabels.php:116
+msgid "Butcher"
+msgstr ""
+
+#: src/Setup/SetupPage.php:144
+msgid "Tuesday to Saturday: pickup 8:00–17:00 in hour slots, delivery 10:00–18:00 in two-hour slots, same-day until 12:00."
+msgstr ""
+
+#: src/Setup/SetupPage.php:145
+msgid "Meal-prep kitchen"
+msgstr ""
+
+#: src/Setup/SetupPage.php:145
+msgid "Delivery on Wednesday and Sunday evenings and pickup on Sunday, ordered two days ahead."
+msgstr ""
+
+#: src/Setup/SetupPage.php:146
+msgid "Another kind of store"
+msgstr ""
+
+#: src/Setup/SetupPage.php:146
+msgid "Delivery and pickup Monday to Saturday in hour slots; order 2 hours ahead, same-day delivery until 14:00."
+msgstr ""
+
+#: src/Setup/SetupPage.php:158
+msgid "You are not allowed to set up delivery and pickup."
+msgstr ""
+
+#: src/Setup/SetupPage.php:171
+#: src/Setup/SetupPage.php:798
+msgid "That step does not exist."
+msgstr ""
+
+#: src/Setup/SetupPage.php:179
+msgid "The demo store could not be loaded, and nothing of it was kept. Try again."
+msgstr ""
+
+#: src/Setup/SetupPage.php:179
+msgid "That could not be saved. Try again."
+msgstr ""
+
+#: src/Setup/SetupPage.php:182
+msgid "Delivery and pickup are set up."
+msgstr ""
+
+#: src/Setup/SetupPage.php:187
+msgid "Step skipped. You can come back to it any time."
+msgstr ""
+
+#: src/Setup/SetupPage.php:188
+msgid "Demo store removed."
+msgstr ""
+
+#: src/Setup/SetupPage.php:189
+msgid "Demo store loaded: products, weekly hours where you had none, and orders for today and tomorrow at every stage. Open the Operator App to try it."
+msgstr ""
+
+#: src/Setup/SetupPage.php:191
+msgid "Saved."
+msgstr ""
+
+#: src/Setup/SetupPage.php:225
+msgid "Under 10 minutes. You can change everything later under Dispatch and in its settings."
+msgstr ""
+
+#: src/Setup/SetupPage.php:227
+msgid "Setup steps"
+msgstr ""
+
+#: src/Setup/SetupPage.php:301
+msgid "Delivery and pickup setup"
+msgstr ""
+
+#: src/Setup/SetupPage.php:303
+msgid "Choose your store type, the methods you offer, your weekly hours and where you deliver, or try everything with a demo store first."
+msgstr ""
+
+#: src/Setup/SetupPage.php:307
+msgid "The demo store is loaded. Remove it before you take real orders."
+msgstr ""
+
+#: src/Setup/SetupPage.php:313
+msgid "Review setup"
+msgstr ""
+
+#: src/Setup/SetupPage.php:313
+msgid "Start setup"
+msgstr ""
+
+#: src/Setup/SetupPage.php:325
+msgid "WooCommerce version"
+msgstr ""
+
+#: src/Setup/SetupPage.php:326
+msgid "WordPress version"
+msgstr ""
+
+#: src/Setup/SetupPage.php:327
+msgid "PHP version"
+msgstr ""
+
+#: src/Setup/SetupPage.php:328
+msgid "Order storage"
+msgstr ""
+
+#: src/Setup/SetupPage.php:329
+msgid "Checkout page"
+msgstr ""
+
+#: src/Setup/SetupPage.php:330
+msgid "Theme"
+msgstr ""
+
+#: src/Setup/SetupPage.php:331
+msgid "Pretty permalinks"
+msgstr ""
+
+#: src/Setup/SetupPage.php:332
+msgid "Store visible to visitors"
+msgstr ""
+
+#: src/Setup/SetupPage.php:333
+msgid "Weekly hours for delivery"
+msgstr ""
+
+#: src/Setup/SetupPage.php:334
+msgid "Weekly hours for pickup"
+msgstr ""
+
+#: src/Setup/SetupPage.php:335
+msgid "Delivery in a shipping zone"
+msgstr ""
+
+#: src/Setup/SetupPage.php:336
+msgid "Pickup in a shipping zone"
+msgstr ""
+
+#: src/Setup/SetupPage.php:337
+msgid "Delivery or pickup switched on"
+msgstr ""
+
+#: src/Setup/SetupPage.php:338
+msgid "WooCommerce's own Local Pickup"
+msgstr ""
+
+#: src/Setup/SetupPage.php:341
+msgid "WordPress posts"
+msgstr ""
+
+#: src/Setup/SetupPage.php:342
+msgid "High-performance order storage"
+msgstr ""
+
+#: src/Setup/SetupPage.php:343
+msgid "Block"
+msgstr ""
+
+#: src/Setup/SetupPage.php:344
+msgid "Classic"
+msgstr ""
+
+#: src/Setup/SetupPage.php:345
+msgid "On: orders picked up there get no slot"
+msgstr ""
+
+#: src/Setup/SetupPage.php:349
+#: src/Setup/SetupPage.php:408
+msgid "Site checks"
+msgstr ""
+
+#: src/Setup/SetupPage.php:358
+msgid "Not yet"
+msgstr ""
+
+#: src/Setup/SetupPage.php:358
+msgid "Needs attention"
+msgstr ""
+
+#: src/Setup/SetupPage.php:376
+msgid "What kind of store is it?"
+msgstr ""
+
+#: src/Setup/SetupPage.php:391
+msgid "Use the starting values for this store type in the next steps (lead times, cut-offs, days ahead and weekly hours)"
+msgstr ""
+
+#: src/Setup/SetupPage.php:396
+msgid "Deliveries go out from, and customers pick up at, your store address:"
+msgstr ""
+
+#: src/Setup/SetupPage.php:397
+msgid "not set yet"
+msgstr ""
+
+#: src/Setup/SetupPage.php:399
+msgid "Change it in WooCommerce settings"
+msgstr ""
+
+#: src/Setup/SetupPage.php:403
+msgid "Slots follow your site's time zone:"
+msgstr ""
+
+#: src/Setup/SetupPage.php:406
+msgid "Change it in Settings → General"
+msgstr ""
+
+#: src/Setup/SetupPage.php:419
+msgid "Lead time is how long you need between an order and its slot. A same-day cut-off stops same-day orders after that time; leave it empty for none."
+msgstr ""
+
+#: src/Setup/SetupPage.php:421
+#: src/Slots/Admin/SettingsLabels.php:85
+msgid "Offer delivery"
+msgstr ""
+
+#: src/Setup/SetupPage.php:422
+#: src/Slots/Admin/SettingsLabels.php:86
+msgid "Delivery lead time (minutes)"
+msgstr ""
+
+#: src/Setup/SetupPage.php:423
+#: src/Slots/Admin/SettingsLabels.php:87
+msgid "Same-day delivery cut-off"
+msgstr ""
+
+#: src/Setup/SetupPage.php:424
+msgid "Offer pickup at the store"
+msgstr ""
+
+#: src/Setup/SetupPage.php:425
+#: src/Slots/Admin/SettingsLabels.php:95
+msgid "Pickup lead time (minutes)"
+msgstr ""
+
+#: src/Setup/SetupPage.php:426
+#: src/Slots/Admin/SettingsLabels.php:96
+msgid "Same-day pickup cut-off"
+msgstr ""
+
+#: src/Setup/SetupPage.php:429
+#: src/Slots/Admin/SettingsLabels.php:97
+msgid "Pickup instructions"
+msgstr ""
+
+#: src/Setup/SetupPage.php:432
+msgid "Shown at checkout and in the \"ready for pickup\" email, e.g. where to park or which counter to go to."
+msgstr ""
+
+#: src/Setup/SetupPage.php:434
+msgid "Days ahead customers can book"
+msgstr ""
+
+#: src/Setup/SetupPage.php:434
+msgid "0 offers today only."
+msgstr ""
+
+#: src/Setup/SetupPage.php:437
+msgid "Shipping zone"
+msgstr ""
+
+#: src/Setup/SetupPage.php:438
+msgid "Checkout offers delivery and pickup in the WooCommerce shipping zone of the customer's address. Choose the zone that covers your customers; the methods you switched on are added to it. You can add them to other zones under WooCommerce → Settings → Shipping."
+msgstr ""
+
+#: src/Setup/SetupPage.php:443
+msgid "Delivery is in:"
+msgstr ""
+
+#: src/Setup/SetupPage.php:443
+msgid "Pickup is in:"
+msgstr ""
+
+#: src/Setup/SetupPage.php:447
+msgid "Add to zone"
+msgstr ""
+
+#: src/Setup/SetupPage.php:454
+msgid "WooCommerce's own Local Pickup is on as well. Customers who pick up through it get no pickup slot. To give every pickup a slot, turn it off under WooCommerce → Settings → Shipping → Local pickup."
+msgstr ""
+
+#: src/Setup/SetupPage.php:469
+msgid "When can customers get their orders?"
+msgstr ""
+
+#: src/Setup/SetupPage.php:472
+msgid "Switch on delivery or pickup in the previous step first."
+msgstr ""
+
+#: src/Setup/SetupPage.php:475
+msgid "One window per method to start with: the days, the hours and how many orders each slot takes. Days that already have hours keep them. Add more windows, such as shorter Sunday hours, on the Slot rules screen."
+msgstr ""
+
+#. translators: 1: weekday, 2: opening time, 3: closing time, 4: slot length in minutes, 5: orders per slot.
+#: src/Setup/SetupPage.php:487
+#, php-format
+msgid "%1$s %2$s–%3$s (%4$d-minute slots, %5$d orders each)"
+msgstr ""
+
+#: src/Setup/SetupPage.php:489
+msgid "Hours you have:"
+msgstr ""
+
+#. translators: %s: Delivery or Pickup.
+#: src/Setup/SetupPage.php:494
+#, php-format
+msgid "%s days"
+msgstr ""
+
+#: src/Setup/SetupPage.php:495
+#: src/Slots/Admin/AdminStrings.php:55
+msgid "Days"
+msgstr ""
+
+#: src/Setup/SetupPage.php:501
+#: src/Slots/Admin/AdminStrings.php:63
+msgid "Opens"
+msgstr ""
+
+#: src/Setup/SetupPage.php:502
+#: src/Slots/Admin/AdminStrings.php:52
+msgid "Closes"
+msgstr ""
+
+#: src/Setup/SetupPage.php:503
+#: src/Slots/Admin/AdminStrings.php:70
+msgid "Slot length (minutes)"
+msgstr ""
+
+#: src/Setup/SetupPage.php:504
+#: src/Slots/Admin/AdminStrings.php:64
+msgid "Orders per slot"
+msgstr ""
+
+#: src/Setup/SetupPage.php:504
+msgid "A full slot is no longer offered at checkout."
+msgstr ""
+
+#: src/Setup/SetupPage.php:515
+msgid "Where do you deliver?"
+msgstr ""
+
+#: src/Setup/SetupPage.php:517
+msgid "Delivery is off, so there is no area to set. Skip this step, or switch delivery on first."
+msgstr ""
+
+#: src/Setup/SetupPage.php:522
+msgid "Delivery is offered only inside this area. With no postcodes, it is offered wherever the shipping zone reaches."
+msgstr ""
+
+#: src/Setup/SetupPage.php:524
+msgid "Area by"
+msgstr ""
+
+#: src/Setup/SetupPage.php:525
+#: src/Setup/SetupPage.php:530
+#: src/Slots/Admin/AdminStrings.php:113
+#: src/Slots/Admin/SettingsLabels.php:89
+msgid "Postcodes"
+msgstr ""
+
+#: src/Setup/SetupPage.php:526
+#: src/Slots/Admin/AdminStrings.php:107
+#: src/Slots/Admin/SettingsLabels.php:120
+msgid "Distance from the store"
+msgstr ""
+
+#: src/Setup/SetupPage.php:532
+msgid "One per line, as in WooCommerce shipping zones: BS1 4DJ, a wildcard like BS1*, or a range like 90210...90299."
+msgstr ""
+
+#: src/Setup/SetupPage.php:534
+#: src/Slots/Admin/AdminStrings.php:116
+msgid "Distance (km)"
+msgstr ""
+
+#: src/Setup/SetupPage.php:537
+msgid "Store location (latitude, longitude)"
+msgstr ""
+
+#: src/Setup/SetupPage.php:539
+msgid "Needed for a distance area. Customers share their location in the browser at checkout; no map service is used."
+msgstr ""
+
+#. translators: %s: currency symbol.
+#: src/Setup/SetupPage.php:542
+#, php-format
+msgid "Delivery fee (%s)"
+msgstr ""
+
+#. translators: %s: currency symbol.
+#: src/Setup/SetupPage.php:544
+#, php-format
+msgid "Minimum order (%s)"
+msgstr ""
+
+#: src/Setup/SetupPage.php:546
+#: src/Slots/Admin/AdminStrings.php:111
+#: src/Slots/Admin/SettingsLabels.php:93
+msgid "0 means no minimum."
+msgstr ""
+
+#: src/Setup/SetupPage.php:556
+msgid "Your packers and drivers"
+msgstr ""
+
+#: src/Setup/SetupPage.php:559
+msgid "Staff pack orders, hand over pickups and deliver in the Operator App, on a tablet or phone:"
+msgstr ""
+
+#: src/Setup/SetupPage.php:563
+msgid "Give existing users a role here; the role is added beside the ones they have. To add someone new, create their user first under Users → Add New, then come back."
+msgstr ""
+
+#: src/Setup/SetupPage.php:564
+msgid "Staff already set up:"
+msgstr ""
+
+#: src/Setup/SetupPage.php:566
+msgid "Only an administrator can give users a role. Skip this step, or ask your administrator."
+msgstr ""
+
+#: src/Setup/SetupPage.php:575
+msgid "User"
+msgstr ""
+
+#: src/Setup/SetupPage.php:575
+msgid "Role"
+msgstr ""
+
+#. translators: %d: row number.
+#: src/Setup/SetupPage.php:578
+#, php-format
+msgid "Person %d"
+msgstr ""
+
+#: src/Setup/SetupPage.php:580
+msgid "Choose a user"
+msgstr ""
+
+#: src/Setup/SetupPage.php:580
+msgid "user"
+msgstr ""
+
+#: src/Setup/SetupPage.php:582
+msgid "role"
+msgstr ""
+
+#: src/Setup/SetupPage.php:586
+msgid "Packers see the Today board, print pick lists and hand over pickups. Drivers see the day's deliveries and mark them delivered. Store managers also change slots and close the day."
+msgstr ""
+
+#: src/Setup/SetupPage.php:595
+msgid "Try it with a demo store"
+msgstr ""
+
+#: src/Setup/SetupPage.php:597
+msgid "The demo store is loaded: its products, the weekly hours it added and its orders are on your site. Remove it before you take real orders; your own products, hours and orders stay."
+msgstr ""
+
+#: src/Setup/SetupPage.php:598
+msgid "Remove the demo store, permanently"
+msgstr ""
+
+#: src/Setup/SetupPage.php:601
+msgid "Load a demo store for your store type: six products, weekly hours for any method that has none, and about twenty orders for today and tomorrow at every stage (new, packing, packed, ready, out, collected and delivered, one paid in cash on delivery), so you can try the Today board, pick lists, handover and the driver view. It sends no email, and you can remove it in one step later; your own data stays."
+msgstr ""
+
+#: src/Setup/SetupPage.php:602
+msgid "Loading takes up to a minute: keep this page open until the next step appears."
+msgstr ""
+
+#: src/Setup/SetupPage.php:603
+msgid "Load the demo store"
+msgstr ""
+
+#: src/Setup/SetupPage.php:610
+msgid "Check and finish"
+msgstr ""
+
+#: src/Setup/SetupPage.php:612
+msgid "When every check is ready, customers choose a slot at checkout. Finish now and fix the rest later if you like."
+msgstr ""
+
+#: src/Setup/SetupPage.php:621
+msgid "You are ready to take orders for a time"
+msgstr ""
+
+#: src/Setup/SetupPage.php:625
+msgid "Place a test order from your shop"
+msgstr ""
+
+#: src/Setup/SetupPage.php:627
+msgid "Open the Operator App"
+msgstr ""
+
+#: src/Setup/SetupPage.php:628
+msgid "Go to the Dispatch overview"
+msgstr ""
+
+#: src/Setup/SetupPage.php:629
+msgid "Run the setup again"
+msgstr ""
+
+#. translators: %d: how many more.
+#: src/Setup/SetupPage.php:720
+#, php-format
+msgid "and %d more"
+msgid_plural "and %d more"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Setup/SetupPage.php:760
+msgid "Skip for now"
+msgstr ""
+
+#: src/Setup/SetupPage.php:762
+msgid "Finish setup"
+msgstr ""
+
+#: src/Setup/SetupPage.php:762
+msgid "Save and continue"
+msgstr ""
+
+#. translators: 1: windows added, 2: days kept as they were.
+#: src/Setup/SetupPage.php:775
+#, php-format
+msgid "Saved: %1$d window added; %2$d days already had hours and kept them."
+msgid_plural "Saved: %1$d windows added; %2$d days already had hours and kept them."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: windows added.
+#: src/Setup/SetupPage.php:778
+#, php-format
+msgid "Saved: %d window added."
+msgid_plural "Saved: %d windows added."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: list of step names.
+#: src/Setup/SetupPage.php:792
+#, php-format
+msgid "Finish these steps first: %s."
+msgstr ""
+
+#: src/Setup/SetupPage.php:794
+msgid "You are not allowed to change this step."
+msgstr ""
+
+#: src/Setup/SetupPage.php:796
+msgid "This step cannot be skipped."
+msgstr ""
+
+#: src/Setup/SetupPage.php:803
+msgid "Choose what kind of store it is."
+msgstr ""
+
+#: src/Setup/SetupPage.php:804
+msgid "Choose at least one day for each method you offer, or add hours on the Slot rules screen."
+msgstr ""
+
+#: src/Setup/SetupPage.php:805
+msgid "Each window needs an opening time before its closing time, with room for at least one slot."
+msgstr ""
+
+#: src/Setup/SetupPage.php:806
+msgid "Enter a slot length from 15 to 480 minutes."
+msgstr ""
+
+#: src/Setup/SetupPage.php:807
+msgid "Enter the orders per slot as a whole number from 1 to 1000."
+msgstr ""
+
+#: src/Setup/SetupPage.php:808
+msgid "One of the postcodes is not valid. Use a postcode, a wildcard like BS1* or a range like 90210...90299."
+msgstr ""
+
+#: src/Setup/SetupPage.php:809
+msgid "Enter a distance from 0.1 to 100 km."
+msgstr ""
+
+#: src/Setup/SetupPage.php:810
+msgid "A distance area needs the store's location as latitude, longitude, like 51.4545,-2.5879."
+msgstr ""
+
+#: src/Setup/SetupPage.php:811
+msgid "Enter amounts as numbers, like 3 or 2.50."
+msgstr ""
+
+#: src/Setup/SetupPage.php:812
+msgid "Enter whole numbers within the limits shown."
+msgstr ""
+
+#: src/Setup/SetupPage.php:813
+msgid "Choose a user and a role on each row you fill in."
+msgstr ""
+
+#: src/Setup/SetupPage.php:814
+msgid "Some fields were not valid. Check them and save again."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:26
+msgid "Actions"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:29
+msgid "Someone else changed this. Reload to see the latest version, then make your change again."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:31
+msgid "Delete"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:33
+msgid "Edit"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:34
+msgid "Something went wrong. Try again."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:35
+msgid "Check this value."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:36
+msgid "This must be after the start."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:37
+msgid "This overlaps another window on the same day."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:38
+msgid "Choose a time in the future."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:39
+msgid "This is out of range."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:40
+msgid "This is required."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:41
+msgid "The window is shorter than one slot."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:42
+msgid "This screen could not load"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:46
+msgid "Reload the latest version"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:48
+msgid "Not saved"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:50
+msgid "Add opening window"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:51
+msgid "Also applies to slots in the future that already have orders. Orders already placed stay in their slot."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:53
+msgid "Delete this opening window? Orders already placed keep their slot."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:56
+msgid "Edit opening window"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:57
+msgid "Hours"
+msgstr ""
+
+#. translators: %d: minutes.
+#: src/Slots/Admin/AdminStrings.php:59
+#, php-format
+msgid "%d min"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:60
+msgid "No opening windows yet"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:61
+msgid "Customers see no slots for this method until you add a window."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:62
+msgid "off"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:65
+msgid "Choose at least one day."
+msgstr ""
+
+#. translators: %s: time zone name, e.g. Europe/London.
+#: src/Slots/Admin/AdminStrings.php:67
+#, php-format
+msgid "Each window is split into slots of the length you choose. Times are in the store’s time zone (%s), so clock changes never move a slot."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:68
+msgid "Save window"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:69
+msgid "Slot length"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:72
+msgid "Opening window deleted."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:73
+msgid "Offer slots in this window"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:74
+msgid "Opening window saved."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:76
+msgid "Add closure"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:79
+msgid "Closed for"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:80
+msgid "Closure deleted."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:81
+msgid "Closure saved."
+msgstr ""
+
+#. translators: %s: time zone name.
+#: src/Slots/Admin/AdminStrings.php:83
+#, php-format
+msgid "Holidays and other times with no slots, plus pauses set from the Operator App. Times are in the store’s time zone (%s)."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:84
+msgid "Delete this closure? Its slots open again."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:85
+msgid "End this pause now?"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:86
+msgid "Edit closure"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:87
+msgid "First day"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:89
+msgid "Last day"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:90
+msgid "No closures or pauses coming up."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:91
+msgid "Pause ended."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:94
+msgid "For staff only, for example “Bank holiday”."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:95
+msgid "End pause"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:96
+msgid "Save closure"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:97
+msgid "Type"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:99
+msgid "Whole days"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:101
+msgid "Where you deliver, the delivery fee and the minimum order. Add the Dispatch delivery method to a WooCommerce shipping zone as well."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:102
+msgid "Delivery area saved."
+msgstr ""
+
+#. translators: %s: the postcodes that are not valid, comma separated.
+#: src/Slots/Admin/AdminStrings.php:105
+#, php-format
+msgid "These are not postcodes: %s"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:106
+#: src/Slots/Admin/SettingsLabels.php:92
+msgid "Delivery fee"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:108
+msgid "Finding this device’s location…"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:109
+msgid "This browser could not share its location. Type the latitude and longitude instead."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:110
+#: src/Slots/Admin/SettingsLabels.php:93
+msgid "Minimum order for delivery"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:112
+#: src/Slots/Admin/SettingsLabels.php:119
+msgid "Postcode list"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:114
+msgid "One per line. SW1* covers every postcode starting SW1; 90210...90299 covers a range. Leave empty to deliver wherever your WooCommerce shipping zones allow."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:115
+msgid "At checkout customers share their location from their browser so the distance can be checked. No map or address lookup service is used."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:117
+msgid "Save delivery area"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:118
+#: src/Slots/Admin/SettingsLabels.php:91
+msgid "Store location"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:119
+#: src/Slots/Admin/SettingsLabels.php:91
+msgid "Latitude and longitude, for example 51.5007,-0.1246."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:120
+msgid "Use this device’s location"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:122
+msgid "The delivery area, fee and minimum order are on their own screen."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:123
+msgid "Edit the delivery area"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:124
+msgid "Nothing to set on this tab."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:125
+msgid "Save settings"
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:126
+msgid "Settings saved."
+msgstr ""
+
+#: src/Slots/Admin/AdminStrings.php:127
+msgid "Settings sections"
+msgstr ""
+
+#. translators: %d: number of changed settings.
+#: src/Slots/Admin/AdminStrings.php:129
+#, php-format
+msgid "%d unsaved changes"
+msgstr ""
+
+#: src/Slots/Admin/Screens.php:43
+msgid "Slot rules"
+msgstr ""
+
+#: src/Slots/Admin/Screens.php:44
+msgid "Closures"
+msgstr ""
+
+#: src/Slots/Admin/Screens.php:46
+msgid "Settings"
+msgstr ""
+
+#: src/Slots/Admin/Screens.php:90
+msgid "This screen needs JavaScript."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:76
+msgid "Store type"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:76
+msgid "What you sell. The setup wizard uses it to suggest slot times."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:77
+msgid "Slot requests per visitor (10 minutes)"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:77
+msgid "Protects checkout from abuse. 0 turns the limit off."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:78
+msgid "Delete all data on uninstall"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:78
+msgid "Removes slot rules, closures, holds and settings when the plugin is deleted. WooCommerce orders stay."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:79
+msgid "Days ahead customers can choose"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:79
+msgid "Days after today. 0 offers today only."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:80
+msgid "Hold a slot during checkout (minutes)"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:80
+msgid "How long a chosen slot stays reserved while the customer pays."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:81
+msgid "Require a slot at checkout"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:81
+msgid "Customers cannot place a delivery or pickup order without choosing a slot."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:82
+msgid "Order statuses that keep their slot"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:82
+msgid "An order in one of these statuses holds its place in the slot."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:83
+msgid "Slot length for new windows (minutes)"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:83
+#: src/Slots/Admin/SettingsLabels.php:84
+msgid "The starting value when you add an opening window."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:84
+msgid "Orders per slot for new windows"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:85
+msgid "Add the Dispatch delivery method to a WooCommerce shipping zone too."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:86
+msgid "The earliest delivery slot starts at least this long after the order."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:87
+msgid "After this time no delivery slots are offered for today. Leave empty for no cut-off."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:88
+msgid "A list of postcodes or a distance from the store."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:89
+msgid "One per line. Use SW1* for every postcode starting SW1 and 90210...90299 for a range."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:90
+msgid "Distance from the store (km)"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:94
+msgid "Offer pickup"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:94
+msgid "Customers collect at the store address in WooCommerce settings."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:95
+msgid "The earliest pickup slot starts at least this long after the order."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:96
+msgid "After this time no pickup slots are offered for today. Leave empty for no cut-off."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:97
+msgid "Shown at checkout and in the ready-for-pickup email."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:98
+msgid "Quiet hours start"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:98
+msgid "Customer emails wait until quiet hours end. Leave both empty to send at any time."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:99
+msgid "Quiet hours end"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:100
+msgid "Operator App address"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:100
+msgid "The part after your site address, for example dispatch-app."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:101
+msgid "The Today board plays a sound when an order arrives."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:102
+msgid "Complete the order on handover"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:102
+msgid "Sets the WooCommerce order to Completed when it is delivered or collected."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:117
+msgid "Meal prep"
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:59
+#: src/Woo/OrderDisplay.php:98
+#: src/Woo/OrderDisplay.php:103
+#: src/Woo/OrdersList.php:52
+#: src/Woo/OrdersList.php:56
+msgid "Delivery or pickup"
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:77
+msgid "This order has no delivery or pickup slot."
+msgstr ""
+
+#. translators: %s: fulfilment status, e.g. "Packing"
+#: src/Woo/AdminOrderPanel.php:84
+#: src/Woo/AdminOrderPanel.php:198
+#, php-format
+msgid "Status: %s"
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:87
+msgid "Slot conflict: the payment arrived after the slot filled up. Move this order to another slot."
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:89
+msgid "The slot is not booked yet."
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:100
+msgid "System"
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:131
+msgid "The order moved to the new slot."
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:156
+msgid "Add a slot"
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:156
+msgid "Move to slot"
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:158
+msgid "Keep the current slot"
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:167
+msgid "full"
+msgstr ""
+
+#: src/Woo/AdminOrderPanel.php:169
+msgid "unavailable"
+msgstr ""
+
+#. translators: %d: places left
+#: src/Woo/AdminOrderPanel.php:172
+#, php-format
+msgid "%d place left"
+msgid_plural "%d places left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Woo/AdminOrderPanel.php:182
+msgid "The move happens when you update the order."
+msgstr ""
+
+#. translators: %s: slot reference
+#: src/Woo/AdminOrderPanel.php:194
+#, php-format
+msgid "Moved to %s"
+msgstr ""
+
+#. translators: %s: slot reference
+#: src/Woo/AdminOrderPanel.php:196
+#, php-format
+msgid "Added to the full slot %s"
+msgstr ""
+
+#: src/Woo/DeliveryMethod.php:30
+msgid "Local delivery with a time slot"
+msgstr ""
+
+#: src/Woo/DeliveryMethod.php:31
+msgid "Delivery from your store in a time slot the customer picks. Fee, minimum order and delivery area are under Dispatch → Settings → Delivery."
+msgstr ""
+
+#: src/Woo/DeliveryMethod.php:42
+#: src/Woo/PickupMethod.php:42
+msgid "Name at checkout"
+msgstr ""
+
+#: src/Woo/Emails.php:114
+msgid "Ready for pickup"
+msgstr ""
+
+#: src/Woo/Emails.php:120
+msgid "Dispatch: ready for pickup"
+msgstr ""
+
+#: src/Woo/Emails.php:121
+msgid "Sent to the customer when staff mark a pickup order Ready, with the pickup code. Held during quiet hours."
+msgstr ""
+
+#. translators: placeholders are WooCommerce email placeholders; keep the braces.
+#: src/Woo/Emails.php:123
+msgid "Your order {order_number} is ready for pickup"
+msgstr ""
+
+#: src/Woo/Emails.php:124
+msgid "Your order is ready"
+msgstr ""
+
+#: src/Woo/Emails.php:135
+msgid "Dispatch: out for delivery"
+msgstr ""
+
+#: src/Woo/Emails.php:136
+msgid "Sent to the customer when a delivery order leaves the store. Held during quiet hours."
+msgstr ""
+
+#. translators: placeholders are WooCommerce email placeholders; keep the braces.
+#: src/Woo/Emails.php:138
+msgid "Your order {order_number} is on its way"
+msgstr ""
+
+#: src/Woo/Emails.php:139
+msgid "Your order is on its way"
+msgstr ""
+
+#: src/Woo/Emails.php:152
+msgid "Hi {customer_name}, your order {order_number} is ready for you to collect."
+msgstr ""
+
+#: src/Woo/Emails.php:152
+msgid "Pickup time: {slot}"
+msgstr ""
+
+#: src/Woo/Emails.php:152
+msgid "Where: {store_address}"
+msgstr ""
+
+#: src/Woo/Emails.php:153
+msgid "Hi {customer_name}, your order {order_number} has left the store and is on its way to you."
+msgstr ""
+
+#: src/Woo/Emails.php:153
+msgid "Delivery time: {slot}"
+msgstr ""
+
+#: src/Woo/Emails.php:165
+msgid "Sam"
+msgstr ""
+
+#: src/Woo/Emails.php:167
+msgid "Tuesday 8 December, 10:00–11:00"
+msgstr ""
+
+#: src/Woo/Emails.php:199
+msgid "there"
+msgstr ""
+
+#: src/Woo/OrderDisplay.php:53
+msgid "Pickup time:"
+msgstr ""
+
+#: src/Woo/OrderDisplay.php:53
+msgid "Delivery time:"
+msgstr ""
+
+#: src/Woo/OrdersList.php:79
+msgid "Slot conflict"
+msgstr ""
+
+#: src/Woo/OrdersList.php:150
+#: src/Woo/OrdersList.php:151
+msgid "Slot date"
+msgstr ""
+
+#: src/Woo/OrderSlots.php:170
+msgid "Payment arrived after the held delivery or pickup slot was released, and that slot is now full. Choose a new slot for this order."
+msgstr ""
+
+#: src/Woo/OrderSlots.php:174
+msgid "Payment arrived after the slot hold ended; the slot was booked again."
+msgstr ""
+
+#: src/Woo/OrderSlots.php:237
+#: src/Woo/OrderSlots.php:287
+msgid "That slot is not offered. Choose another time."
+msgstr ""
+
+#: src/Woo/OrderSlots.php:362
+msgid "That slot is full. Choose another time, or add the order even though the slot is full."
+msgstr ""
+
+#: src/Woo/OrderSlots.php:362
+msgid "That slot has just filled up. Please choose another time."
+msgstr ""
+
+#. translators: %s: slot date and time
+#: src/Woo/OrderSlots.php:386
+#, php-format
+msgid "Slot changed to %s."
+msgstr ""
+
+#: src/Woo/PickupMethod.php:30
+msgid "Store pickup with a time slot"
+msgstr ""
+
+#: src/Woo/PickupMethod.php:31
+msgid "Customers collect the order at your store in a time slot they pick. Instructions are under Dispatch → Settings → Pickup."
+msgstr ""
+
+#: templates/emails/lwdispatch-order-ready.php:33
+#: templates/emails/plain/lwdispatch-order-ready.php:24
+msgid "Show this code when you collect:"
+msgstr ""
+
+#. translators: %d: number of orders.
+#: templates/print/picklist.php:19
+#, php-format
+msgid "%d order"
+msgid_plural "%d orders"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/print/slips.php:15
+msgid "No orders to print."
+msgstr ""
+
+#. translators: %s: amount to collect.
+#: templates/print/slips.php:38
+#, php-format
+msgid "Cash on delivery: collect %s"
+msgstr ""
+
+#: templates/print/slips.php:43
+msgid "Customer note:"
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "We deliver within a set distance of the store."
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Share your location so we can check that we deliver to you. It is only used for this check."
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Use my location"
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Loading times…"
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "No times are available right now. Please try again later or choose another method."
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Times"
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "No times on this day."
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+#, js-format
+msgid "%d left"
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Unavailable"
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+#, js-format
+msgid "We are holding this time for you for %s."
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Your hold on this time has ended. Choose the time again to keep it."
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Times could not be loaded. Check your connection and try again."
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "That did not work. Please try again."
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Your location could not be read. Allow location access, or choose pickup."
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Delivery and pickup time"
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Lets customers choose a delivery or pickup time slot."
+msgstr ""
+
+#: assets/checkout/checkout-_ocimWR0.js:1
+msgid "Customers choose a delivery or pickup time here."
+msgstr ""

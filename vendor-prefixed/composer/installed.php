@@ -1,0 +1,30 @@
+<?php return array (
+  'root' => 
+  array (
+    'name' => 'logicweft/logicweft-dispatch',
+    'pretty_version' => 'dev-main',
+    'version' => 'dev-main',
+    'reference' => '573ca6556a2303d2a05d0c87d74f0dc4c8c4ebf1',
+    'type' => 'wordpress-plugin',
+    'install_path' => __DIR__ . '/../',
+    'aliases' => 
+    array (
+    ),
+    'dev' => false,
+  ),
+  'versions' => 
+  array (
+    'logicweft/wc-ops-core' => 
+    array (
+      'pretty_version' => '0.1.0',
+      'version' => '0.1.0.0',
+      'reference' => '555deb2bc6fcfdca58136a2d4fc28ba64d088d3f',
+      'type' => 'library',
+      'install_path' => __DIR__ . '/../logicweft/wc-ops-core',
+      'aliases' => 
+      array (
+      ),
+      'dev_requirement' => false,
+    ),
+  ),
+);

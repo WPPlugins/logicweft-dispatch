@@ -1,0 +1,69 @@
+/* Slot picker layout; colours and type come from the generated tokens (apps/ui). */
+.lwdispatch-picker {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+  background: transparent;
+}
+.lwdispatch-picker__days {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.lwdispatch-picker__slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lwdispatch-picker__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--lwdispatch-line-strong);
+  border-radius: var(--lwdispatch-radius-md, 8px);
+  background: var(--lwdispatch-surface-raised);
+  color: var(--lwdispatch-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.lwdispatch-picker__slot:focus-visible {
+  outline: 2px solid var(--lwdispatch-focus);
+  outline-offset: 2px;
+}
+.lwdispatch-picker__slot.is-selected {
+  border-color: var(--lwdispatch-brand);
+  background: var(--lwdispatch-brand-soft);
+  box-shadow: inset 0 0 0 1px var(--lwdispatch-brand);
+}
+.lwdispatch-picker__slot.is-unavailable {
+  background: var(--lwdispatch-surface-sunken);
+  color: var(--lwdispatch-ink-faint);
+  cursor: not-allowed;
+}
+.lwdispatch-picker__time {
+  font-weight: 600;
+}
+.lwdispatch-picker__note {
+  font-size: 0.875em;
+  color: var(--lwdispatch-ink-muted);
+}
+.lwdispatch-picker__slot.is-unavailable .lwdispatch-picker__note {
+  color: var(--lwdispatch-ink-faint);
+}
+.lwdispatch-picker__hold {
+  margin: 0;
+}
+.lwdispatch-block-placeholder {
+  padding: 16px;
+  border: 1px dashed currentColor;
+}

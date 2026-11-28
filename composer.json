@@ -1,0 +1,19 @@
+{
+    "name": "logicweft/logicweft-dispatch",
+    "description": "Delivery and pickup slots, packing, handover, a driver view and day close for local stores on WooCommerce.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "LogicWeft\\Dispatch\\": "src/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}
