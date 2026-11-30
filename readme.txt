@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.1
 WC requires at least: 9.5
 WC tested up to: 11.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,8 @@ Delivery and pickup time slots at checkout with real capacity, a packing board, 
 LogicWeft Dispatch is for local stores that deliver in town or offer click and collect: grocers, bakeries, florists, butchers, meal-prep kitchens, pharmacies and gift shops, anywhere in the world. Customers choose a delivery or pickup time slot at checkout, staff pack and hand over orders by slot from a tablet, drivers see the day's deliveries on a phone, and the owner closes the day with cash on delivery that matches WooCommerce.
 
 Every order stays a normal WooCommerce order, so your payment gateways, taxes, coupons, emails, reports and other plugins keep working. Nothing is locked, there is no monthly fee, and no data leaves your site.
+
+Try it first at [Mill Lane Bakery & Grocer](https://dispatch-demo.logicweft.com/), the live demo store: order with a pickup or delivery slot, then open the Operator App as the owner, a packer or a driver. It resets every night.
 
 = Delivery and pickup time slots at checkout =
 * A slot picker in the Checkout block and the classic checkout: the customer chooses delivery or pickup, then a day and a time
@@ -67,6 +69,10 @@ A separate paid add-on, sold on logicweft.com, is for stores that want to charge
 4. Staff open the Operator App at yoursite.com/dispatch-app/ on a tablet or phone and sign in with their WordPress account.
 
 == Frequently Asked Questions ==
+
+= Is there a demo? =
+
+Yes. [Mill Lane Bakery & Grocer](https://dispatch-demo.logicweft.com/) is a live demo store running this plugin. Order anything and choose a pickup time, or a delivery time with a Bristol postcode such as BS8 1QU (no payment is taken and no email is sent). Then log in at /dispatch-app/ as demo-owner, demo-packer or demo-driver (the password is the same as the username) to see the Operator App. The demo also runs LogicWeft Dispatch Pro, so it shows delivery zones, slot fees, product rules, standing orders and driver runs too; everything else is in this free plugin. It resets every night.
 
 = Does it need WooCommerce? =
 
@@ -157,6 +163,15 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: in the Checkout block, an empty, optional County (UK addresses) no longer stops the order with "Please enter a valid state/county". WooCommerce could keep that error from before the country was known; countries that require a state still ask for it.
+* Fix: a slot filter that hides a time for a cart now also stops that time being held or checked out for that cart, not only hides it in the picker.
+* Fix: the settings tabs and the other switch rows in the admin screens wrap on tablets and phones instead of widening the page.
+* Fix: a long slot label wraps in the Operator App's order header instead of widening the screen on a phone.
+* Fix: values a delivery step adds in the Operator App reach the `lwdispatch_delivery_completing` filter, as documented.
+* Fix: `Extend\Lookup::order_slot()` and `Extend\Lookup::slot()` return the slot's current load.
+* Developers: extension API 0.3.0 adds the `lwdispatch_deliveries` filter, `Extend\Slots::available()`, `Extend\Lookup::cart_slot()`, `Extend\Lookup::customer_point()` and the shipping method ids as constants on `Extend\Api`. Nothing was removed.
+
 = 1.0.0 =
 * First public release.
 * Slot rules per method and weekday with lead time, same-day cut-off, days ahead, closures and timed pauses, generated in the store's time zone.
@@ -170,6 +185,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 * Translation template and right-to-left support.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes an empty County stopping UK orders in the Checkout block, plus fixes for tablets and phones and for slot filters at checkout.
 
 = 1.0.0 =
 First public release.

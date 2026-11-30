@@ -107,7 +107,7 @@ final class PublicSlotsController {
 		$hold   = ( new Selection() )->hold();
 		$out    = array();
 		if ( in_array( $method->value, Methods::for_cart( $cart ), true ) ) {
-			foreach ( ( new Availability() )->days( $method, $days, null === $hold ? null : $hold->load_id ) as $day ) {
+			foreach ( ( new Availability() )->days( $method, $days, null === $hold ? null : $hold->load_id, $cart ) as $day ) {
 				if ( '' === $from || $day['date'] >= $from ) {
 					$out[] = $day;
 				}

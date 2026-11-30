@@ -96,3 +96,17 @@
   padding-block-start: 12px;
   border-block-start: 1px solid var(--lwdispatch-line);
 }
+/*
+ * Segmented rows (the settings tabs, the slot-rule and area switches) wrap onto more lines when they are wider than
+ * the screen instead of widening the page. The row gap keeps each button's enlarged touch area (the shared
+ * component's ::after, `--lwdispatch-touch` tall) clear of the line below.
+ */
+body.wp-admin .lwdispatch-admin .lwdispatch-segmented {
+  flex-wrap: wrap;
+  max-width: 100%;
+  row-gap: max(8px, calc(var(--lwdispatch-touch) - 36px));
+  border-radius: var(--lwdispatch-radius-lg);
+}
+body.wp-admin .lwdispatch-admin .lwdispatch-segmented__btn {
+  max-width: 100%;
+}

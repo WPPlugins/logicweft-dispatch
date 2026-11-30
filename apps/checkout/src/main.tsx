@@ -3,6 +3,7 @@ import '@lwdispatch/ui/components.css';
 import './styles.css';
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
+import { keepStateHonest } from './address';
 import { BlockPicker } from './BlockPicker';
 import { ClassicPicker } from './ClassicPicker';
 import { __ } from './i18n';
@@ -15,6 +16,11 @@ g.wc?.blocksCheckout?.registerCheckoutBlock({
   metadata: { name: BLOCK_NAME, parent: ['woocommerce/checkout-fields-block'] },
   component: BlockPicker,
 });
+
+// Block checkout (frontend): an empty optional County must not stop the order (address.ts, D-060).
+if (g.wc?.blocksCheckout && g.wc.wcBlocksData && !document.body?.classList.contains('wp-admin')) {
+  keepStateHonest();
+}
 
 // Block editor: a placeholder the owner can move inside the checkout fields.
 if (g.wp?.blocks && g.wp.blockEditor && !g.wp.blocks.getBlockType(BLOCK_NAME)) {

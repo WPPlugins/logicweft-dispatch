@@ -104,16 +104,29 @@ final class Board {
 	/**
 	 * A day's delivery orders in slot order, for the driver.
 	 *
-	 * @param string $date Y-m-d.
+	 * @param string $date    Y-m-d.
+	 * @param int    $user_id The user viewing the list (0 when none).
 	 * @return array<string, mixed>
 	 */
-	public static function deliveries( string $date ): array {
+	public static function deliveries( string $date, int $user_id = 0 ): array {
 		$orders = array_values( array_filter( Orders::for_date( $date, Method::DELIVERY ), static fn( WC_Order $o ): bool => FulfilmentStatus::CANCELLED !== Orders::status( $o ) ) );
+		$cards  = array_map( static fn( WC_Order $o ): array => OrderCards::card( $o ), $orders );
+
+		/**
+		 * The delivery cards a user sees on the Deliveries screen, in slot order. Every delivery of the day by
+		 * default; return fewer to show the user only some.
+		 *
+		 * @since 0.3.0
+		 * @param array<int, array<string, mixed>> $cards   OrderCards (docs/rest.md).
+		 * @param int                              $user_id The user viewing the list.
+		 * @param string                           $date    The store-local date (Y-m-d).
+		 */
+		$cards = apply_filters( 'lwdispatch_deliveries', $cards, $user_id, $date ); // Hooks::DELIVERIES.
 		return array(
 			'date'     => $date,
 			'today'    => Days::today(),
 			'timezone' => wp_timezone_string(),
-			'orders'   => array_map( static fn( WC_Order $o ): array => OrderCards::card( $o ), $orders ),
+			'orders'   => array_values( array_filter( (array) $cards, 'is_array' ) ),
 		);
 	}
 

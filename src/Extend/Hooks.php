@@ -43,6 +43,7 @@ final class Hooks {
 	public const SLOT_CAPACITY    = 'lwdispatch_slot_capacity';
 	public const METHODS_FOR_CART = 'lwdispatch_methods_for_cart';
 	public const DELIVERY_COVERS  = 'lwdispatch_delivery_covers';
+	public const DELIVERIES       = 'lwdispatch_deliveries';
 
 	// Registries.
 	public const SETTINGS_TABS     = 'lwdispatch_settings_tabs';

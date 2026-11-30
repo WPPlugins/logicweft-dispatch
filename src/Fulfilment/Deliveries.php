@@ -51,7 +51,8 @@ final class Deliveries {
 			 * @since 0.1.0
 			 * @param true|WP_Error        $ok    True to allow.
 			 * @param \WC_Order            $order Order.
-			 * @param array<string, mixed> $input The request's values.
+			 * @param array<string, mixed> $input `cash`, `note` and the values delivery steps added
+			 *                                    (`registerDeliveryStep`'s `setInput`; since 0.3.0).
 			 */
 			$ok = apply_filters( 'lwdispatch_delivery_completing', true, $order, $input ); // Hooks::DELIVERY_COMPLETING.
 			if ( $ok instanceof WP_Error ) {

@@ -30,7 +30,7 @@ final class PickerAssets {
 	 */
 	private const DEPS = array(
 		self::HANDLE        => array(),
-		self::BLOCK_HANDLE  => array( 'wc-blocks-checkout', 'wc-blocks-data-store', 'wp-data' ),
+		self::BLOCK_HANDLE  => array( 'wc-blocks-checkout', 'wc-blocks-data-store', 'wc-settings', 'wp-data' ),
 		self::EDITOR_HANDLE => array( 'wc-blocks-checkout', 'wp-blocks', 'wp-block-editor', 'wp-data' ),
 	);
 

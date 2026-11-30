@@ -168,7 +168,7 @@ final class Selection {
 		if ( ! in_array( $parsed->method->value, Methods::for_cart( $cart ), true ) ) {
 			return new WP_Error( 'lwdispatch_method_unavailable', __( 'That delivery method is not available for this order.', 'logicweft-dispatch' ), array( 'status' => 400 ) );
 		}
-		$slot = Slots::source()->find( $parsed, Clock::now() );
+		$slot = Slots::source()->find( $parsed, Clock::now(), $cart );
 		if ( null === $slot || ! in_array( $slot->availability(), array( Slot::OPEN, Slot::FEW ), true ) ) {
 			return new WP_Error( 'lwdispatch_no_slot', __( 'That time is no longer available. Please choose another time.', 'logicweft-dispatch' ), array( 'status' => 409 ) );
 		}

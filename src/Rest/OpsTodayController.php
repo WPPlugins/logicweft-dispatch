@@ -74,6 +74,6 @@ final class OpsTodayController {
 	 */
 	public static function deliveries( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$date = OpsErrors::date( $request->get_param( 'date' ) );
-		return $date instanceof WP_Error ? $date : new WP_REST_Response( Board::deliveries( $date ) );
+		return $date instanceof WP_Error ? $date : new WP_REST_Response( Board::deliveries( $date, get_current_user_id() ) );
 	}
 }

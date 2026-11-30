@@ -124,7 +124,9 @@ final class Availability {
 		 * @since 0.1.0
 		 * @param Slot[]        $slots  Slots, earliest first.
 		 * @param string        $method "delivery" or "pickup".
-		 * @param \WC_Cart|null $cart   Cart being checked out, if any.
+		 * @param \WC_Cart|null $cart   The customer's cart when a customer is choosing, holding or checking out a
+		 *                              slot (the picker, `POST public/hold`, both checkouts); null for staff, the
+		 *                              demo and add-on calls.
 		 */
 		$slots = apply_filters( 'lwdispatch_available_slots', $slots, $method->value, $cart ); // Hooks::AVAILABLE_SLOTS.
 

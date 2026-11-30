@@ -17,6 +17,7 @@ use LogicWeft\Dispatch\Domain\Method;
 use LogicWeft\Dispatch\Domain\Slot;
 use LogicWeft\Dispatch\Settings\Settings;
 use LogicWeft\Dispatch\Slots\Availability as SlotRules;
+use WC_Cart;
 use LogicWeft\Dispatch\Vendor\WcOpsCore\Money\Money;
 
 /**
@@ -37,15 +38,36 @@ final class Availability {
 	/**
 	 * Days with their slots: [{date, slots: SlotCard[]}].
 	 *
-	 * @param Method   $method Method.
-	 * @param int      $days   Days from today.
-	 * @param int|null $own    Slot-load row the cart holds.
+	 * @param Method       $method Method.
+	 * @param int          $days   Days from today.
+	 * @param int|null     $own    Slot-load row the cart holds.
+	 * @param WC_Cart|null $cart   The customer's cart, or null.
 	 * @return array<int, array{date: string, slots: array<int, array<string, mixed>>}>
 	 */
-	public function days( Method $method, int $days, ?int $own = null ): array {
+	public function days( Method $method, int $days, ?int $own = null, ?WC_Cart $cart = null ): array {
+		$out = array();
+		foreach ( $this->slots( $method, $days, $own, $cart ) as $date => $slots ) {
+			$out[] = array(
+				'date'  => (string) $date,
+				'slots' => array_map( array( self::class, 'card' ), $slots ),
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Slots with their load per store-local date (`Y-m-d` => Slot[]), from today for up to `days_ahead` + 1 days.
+	 *
+	 * @param Method       $method Method.
+	 * @param int          $days   Days from today.
+	 * @param int|null     $own    Slot-load row the cart holds (its place is not counted as held).
+	 * @param WC_Cart|null $cart   The customer's cart, or null.
+	 * @return array<string, Slot[]>
+	 */
+	public function slots( Method $method, int $days, ?int $own = null, ?WC_Cart $cart = null ): array {
 		$now   = Clock::now();
-		$days  = max( 1, min( $days, max( 1, (int) Settings::get( Settings::DAYS_AHEAD ) + 1 ) ) );
-		$byday = Slots::source()->slots( $method, $now, $days );
+		$days  = max( 1, min( $days, self::max_days() ) );
+		$byday = Slots::source()->slots( $method, $now, $days, $cart );
 		$all   = array_merge( ...array_values( $byday ) );
 		if ( array() === $all ) {
 			return array();
@@ -55,7 +77,7 @@ final class Availability {
 		$loads = $this->guard->loads( $method, $from, $to );
 		$out   = array();
 		foreach ( $byday as $date => $slots ) {
-			$cards = array();
+			$out[ (string) $date ] = array();
 			foreach ( $slots as $slot ) {
 				$load = $loads[ $slot->ref->to_string() ] ?? null;
 				if ( null !== $load ) {
@@ -65,14 +87,17 @@ final class Availability {
 					// No row yet: the source gives the rule's capacity, so apply `lwdispatch_slot_capacity` once here.
 					$slot = $slot->with_load( SlotRules::capacity( $slot->capacity, $slot->ref ), 0, 0 );
 				}
-				$cards[] = self::card( $slot );
+				$out[ (string) $date ][] = $slot;
 			}
-			$out[] = array(
-				'date'  => (string) $date,
-				'slots' => $cards,
-			);
 		}
 		return $out;
+	}
+
+	/**
+	 * The most days a customer can see: today and `days_ahead` more.
+	 */
+	public static function max_days(): int {
+		return max( 1, (int) Settings::get( Settings::DAYS_AHEAD ) + 1 );
 	}
 
 	/**

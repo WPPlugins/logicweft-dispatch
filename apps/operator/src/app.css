@@ -48,6 +48,9 @@ body.lwdispatch-operator-page,
 .lwdispatch-op-row__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .lwdispatch-op-row__main > span { overflow-wrap: anywhere; }
 .lwdispatch-op-row__badges { display: flex; flex-wrap: wrap; gap: var(--lwdispatch-space-1); margin-top: var(--lwdispatch-space-1); }
+/* A badge in a badge row wraps its own text (a long slot label) instead of widening the screen. */
+body .lwdispatch-shell .lwdispatch-op-row__badges .lwdispatch-badge { height: auto; min-height: 22px; max-width: 100%; padding-block: 2px; line-height: 18px; white-space: normal; overflow-wrap: anywhere; }
+.lwdispatch-op-head--row > div { min-width: 0; }
 .lwdispatch-op-row__count { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: end; }
 @media (max-width: 480px) {
   .lwdispatch-op-row { grid-template-columns: auto 6px 1fr; }

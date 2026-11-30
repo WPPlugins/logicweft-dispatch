@@ -6,7 +6,7 @@
     "isDynamicEntry": true
   },
   "src/main.tsx": {
-    "file": "assets/main-kFPHbNhG.js",
+    "file": "assets/main-C2UmtWHs.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,
@@ -20,11 +20,11 @@
       "src/screens/More.tsx"
     ],
     "css": [
-      "assets/main-I7lbaSTA.css"
+      "assets/main-CqXy_MaL.css"
     ]
   },
   "src/screens/DayClose.tsx": {
-    "file": "assets/DayClose-DiAGUQab.js",
+    "file": "assets/DayClose-CWoFQnYr.js",
     "name": "DayClose",
     "src": "src/screens/DayClose.tsx",
     "isDynamicEntry": true,
@@ -33,7 +33,7 @@
     ]
   },
   "src/screens/Deliveries.tsx": {
-    "file": "assets/Deliveries-B9J4yqrZ.js",
+    "file": "assets/Deliveries-BPcl5KlS.js",
     "name": "Deliveries",
     "src": "src/screens/Deliveries.tsx",
     "isDynamicEntry": true,
@@ -42,7 +42,7 @@
     ]
   },
   "src/screens/Handover.tsx": {
-    "file": "assets/Handover-B-VOWl0l.js",
+    "file": "assets/Handover-DFM7muE9.js",
     "name": "Handover",
     "src": "src/screens/Handover.tsx",
     "isDynamicEntry": true,
@@ -54,7 +54,7 @@
     ]
   },
   "src/screens/More.tsx": {
-    "file": "assets/More-C4d2qpLw.js",
+    "file": "assets/More-DaRz5DB9.js",
     "name": "More",
     "src": "src/screens/More.tsx",
     "isDynamicEntry": true,
@@ -63,7 +63,7 @@
     ]
   },
   "src/screens/Order.tsx": {
-    "file": "assets/Order-CI57u-uZ.js",
+    "file": "assets/Order-C3_7t3p9.js",
     "name": "Order",
     "src": "src/screens/Order.tsx",
     "isDynamicEntry": true,
@@ -72,7 +72,7 @@
     ]
   },
   "src/screens/PickList.tsx": {
-    "file": "assets/PickList-BOa8OzTo.js",
+    "file": "assets/PickList-CMhEZN3P.js",
     "name": "PickList",
     "src": "src/screens/PickList.tsx",
     "isDynamicEntry": true,
@@ -81,7 +81,7 @@
     ]
   },
   "src/screens/Slots.tsx": {
-    "file": "assets/Slots-BjJTzRWl.js",
+    "file": "assets/Slots-CzZZHFu2.js",
     "name": "Slots",
     "src": "src/screens/Slots.tsx",
     "isDynamicEntry": true,

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace LogicWeft\Dispatch\Extend;
 
+use LogicWeft\Dispatch\Woo\Methods;
+
 /**
  * What an add-on may rely on. An add-on declares the API range it supports and checks it with is_compatible() on
  * `lwdispatch_loaded`. VERSION follows semver and is separate from the plugin version (docs/decisions.md D-010): a
@@ -17,7 +19,7 @@ namespace LogicWeft\Dispatch\Extend;
  */
 final class Api {
 
-	public const VERSION = '0.2.0';
+	public const VERSION = '0.3.0';
 
 	public const REST_NAMESPACE = 'lwdispatch/v1';
 
@@ -36,6 +38,16 @@ final class Api {
 	 * registerTodayCard, registerDeliveryStep.
 	 */
 	public const OPERATOR_JS_GLOBAL = 'LwdispatchOps';
+
+	/**
+	 * The delivery shipping method's id, as WooCommerce rates and orders carry it (a rate id is "lwdispatch_delivery:N").
+	 */
+	public const DELIVERY_METHOD_ID = Methods::DELIVERY;
+
+	/**
+	 * The pickup shipping method's id.
+	 */
+	public const PICKUP_METHOD_ID = Methods::PICKUP;
 
 	/**
 	 * Whether this API version is inside [min, below) — e.g. is_compatible( '0.1.0', '1.0.0' ).

@@ -33,6 +33,11 @@ use WP_REST_Response;
 final class OpsOrdersController {
 
 	/**
+	 * Most delivery-step values passed on from one request.
+	 */
+	private const MAX_STEP_VALUES = 20;
+
+	/**
 	 * Registers the routes.
 	 */
 	public static function routes(): void {
@@ -169,7 +174,7 @@ final class OpsOrdersController {
 					array(
 						'cash' => $cash,
 						'note' => $note,
-					),
+					) + self::step_input( $request ),
 					(string) $request->get_param( 'op_id' )
 				);
 				if ( $outcome->changed && '' !== $note ) {
@@ -195,6 +200,44 @@ final class OpsOrdersController {
 				(string) $request->get_param( 'op_id' )
 			)
 		);
+	}
+
+	/**
+	 * The values delivery steps added to a "delivered" request (the Operator App's `registerDeliveryStep` sends what
+	 * a step passes to `setInput`): keys of lower-case letters, digits and underscores, scalars only, at most 20.
+	 * Text goes through the core's Input as `text` (an over-long value is dropped); the route's own fields are not
+	 * step values.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return array<string, string|int|float|bool>
+	 */
+	private static function step_input( WP_REST_Request $request ): array {
+		$sent = (array) $request->get_json_params() + (array) $request->get_body_params();
+		$out  = array();
+		foreach ( $sent as $key => $value ) {
+			if ( count( $out ) >= self::MAX_STEP_VALUES ) {
+				break;
+			}
+			$key = (string) $key;
+			if ( in_array( $key, array( 'id', 'version', 'op_id', 'cash', 'note' ), true ) || 1 !== preg_match( '/^[a-z][a-z0-9_]{0,63}$/', $key ) ) {
+				continue;
+			}
+			$type = match ( true ) {
+				is_bool( $value )   => 'bool',
+				is_int( $value )    => 'int',
+				is_float( $value )  => 'float',
+				is_string( $value ) => 'text',
+				default             => null,
+			};
+			if ( null === $type ) {
+				continue;
+			}
+			$clean = Input::sanitize( $value, $type );
+			if ( $clean->ok() && is_scalar( $clean->value ) ) {
+				$out[ $key ] = $clean->value;
+			}
+		}
+		return $out;
 	}
 
 	/**
