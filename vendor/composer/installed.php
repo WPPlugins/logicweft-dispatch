@@ -3,7 +3,7 @@
         'name' => 'logicweft/logicweft-dispatch',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '10f73696eef6bcfdba578de5e255b9132bfab80d',
+        'reference' => '359df67700d2dc9a207ecb3f149155a5f701f120',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'logicweft/logicweft-dispatch' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '10f73696eef6bcfdba578de5e255b9132bfab80d',
+            'reference' => '359df67700d2dc9a207ecb3f149155a5f701f120',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit2078dd1cff81258c3268f3b54d49e199
+class ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b
 {
     public static $prefixLengthsPsr4 = array (
         'L' =>
@@ -26,6 +26,7 @@ class ComposerStaticInit2078dd1cff81258c3268f3b54d49e199
         'LogicWeft\\Dispatch\\Admin\\InstallNotice' => __DIR__ . '/../..' . '/src/Admin/InstallNotice.php',
         'LogicWeft\\Dispatch\\Admin\\Menu' => __DIR__ . '/../..' . '/src/Admin/Menu.php',
         'LogicWeft\\Dispatch\\Admin\\ProPage' => __DIR__ . '/../..' . '/src/Admin/ProPage.php',
+        'LogicWeft\\Dispatch\\Admin\\ReviewPrompt' => __DIR__ . '/../..' . '/src/Admin/ReviewPrompt.php',
         'LogicWeft\\Dispatch\\Area\\GeoPoint' => __DIR__ . '/../..' . '/src/Area/GeoPoint.php',
         'LogicWeft\\Dispatch\\Area\\InvalidData' => __DIR__ . '/../..' . '/src/Area/InvalidData.php',
         'LogicWeft\\Dispatch\\Area\\Postcodes' => __DIR__ . '/../..' . '/src/Area/Postcodes.php',
@@ -198,9 +199,9 @@ class ComposerStaticInit2078dd1cff81258c3268f3b54d49e199
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit2078dd1cff81258c3268f3b54d49e199::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit2078dd1cff81258c3268f3b54d49e199::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit2078dd1cff81258c3268f3b54d49e199::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b::$classMap;
 
         }, null, ClassLoader::class);
     }

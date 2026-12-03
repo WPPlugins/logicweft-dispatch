@@ -12,6 +12,7 @@ namespace LogicWeft\Dispatch;
 use LogicWeft\Dispatch\Admin\ActivationNotice;
 use LogicWeft\Dispatch\Admin\Menu;
 use LogicWeft\Dispatch\Admin\ProPage;
+use LogicWeft\Dispatch\Admin\ReviewPrompt;
 use LogicWeft\Dispatch\Extend\Api;
 use LogicWeft\Dispatch\Install\Installer;
 
@@ -61,6 +62,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			Menu::register();
 			ActivationNotice::register();
+			ReviewPrompt::register();
 		}
 
 		/**

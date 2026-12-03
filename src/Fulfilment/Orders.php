@@ -207,6 +207,35 @@ final class Orders {
 	}
 
 	/**
+	 * How many orders reached Delivered or Collected (not Not collected, Delivery failed or Cancelled), in any order
+	 * status but trash, counted no further than $cap.
+	 *
+	 * @param int $cap Stop counting here.
+	 */
+	public static function count_delivered_or_collected( int $cap ): int {
+		if ( $cap <= 0 ) {
+			return 0;
+		}
+		$clauses = array(
+			'relation' => 'AND',
+			array(
+				'key'     => OrderMeta::STATUS,
+				'value'   => array( FulfilmentStatus::DELIVERED, FulfilmentStatus::COLLECTED ),
+				'compare' => 'IN',
+			),
+		);
+		$ids     = wc_get_orders(
+			array(
+				'type'   => 'shop_order',
+				'status' => array_keys( wc_get_order_statuses() ),
+				'limit'  => $cap,
+				'return' => 'ids',
+			) + self::meta_args( $clauses )
+		);
+		return is_array( $ids ) ? count( $ids ) : 0;
+	}
+
+	/**
 	 * Orders sorted by slot start, then id.
 	 *
 	 * @param WC_Order[] $orders Orders.

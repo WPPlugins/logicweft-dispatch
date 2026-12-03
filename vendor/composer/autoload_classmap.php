@@ -11,6 +11,7 @@ return array(
     'LogicWeft\\Dispatch\\Admin\\InstallNotice' => $baseDir . '/src/Admin/InstallNotice.php',
     'LogicWeft\\Dispatch\\Admin\\Menu' => $baseDir . '/src/Admin/Menu.php',
     'LogicWeft\\Dispatch\\Admin\\ProPage' => $baseDir . '/src/Admin/ProPage.php',
+    'LogicWeft\\Dispatch\\Admin\\ReviewPrompt' => $baseDir . '/src/Admin/ReviewPrompt.php',
     'LogicWeft\\Dispatch\\Area\\GeoPoint' => $baseDir . '/src/Area/GeoPoint.php',
     'LogicWeft\\Dispatch\\Area\\InvalidData' => $baseDir . '/src/Area/InvalidData.php',
     'LogicWeft\\Dispatch\\Area\\Postcodes' => $baseDir . '/src/Area/Postcodes.php',

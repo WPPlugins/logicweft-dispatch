@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.1
 WC requires at least: 9.5
 WC tested up to: 11.3
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -141,6 +141,9 @@ The driver view shows the customer's phone number as a `tel:` link and an "Open 
 = "Use my location" at checkout (browser only, on the customer's tap) =
 For a delivery area by distance, the customer can tap "Use my location". The browser asks the customer for permission and gives this site the device's position, which is used only to check the distance from your store during that checkout session and is not saved with the order. How the browser or device works out the position is up to the browser and device.
 
+= WordPress.org review link (on an admin's click only) =
+The one-time review request on the plugin's own screens has a "Leave a review" link that opens this plugin's review form on WordPress.org (https://wordpress.org/support/plugin/logicweft-dispatch/reviews/) in a new tab only when an admin clicks it, under WordPress.org's own terms; nothing is sent from your site.
+
 == Source code and build ==
 
 The JavaScript and CSS in `assets/` are compiled. Their human-readable source ships with the plugin in `apps/`: the checkout slot picker (`apps/checkout`), the Operator App and its service worker (`apps/operator`), the admin screens for slot rules, closures, the delivery area and settings (`apps/admin`), the shared stylesheets (`apps/ui`) and the shared Operator App shell, components and design tokens (`apps/wc-ops-core-ui`), written in TypeScript and React.
@@ -162,6 +165,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 * Workbox 7 (MIT) with idb (ISC), in the Operator App's service worker.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: a one-time, easy-to-dismiss request for a WordPress.org review after 10 orders are delivered or collected and 14 days of use, shown only on LogicWeft Dispatch's own screens to users who manage its settings, and never while the demo store is loaded. "Maybe later" asks again in 30 days; "Leave a review" and "Don't ask again" end it. It sends nothing and loads nothing from outside your site.
 
 = 1.0.1 =
 * Fix: in the Checkout block, an empty, optional County (UK addresses) no longer stops the order with "Please enter a valid state/county". WooCommerce could keep that error from before the country was known; countries that require a state still ask for it.
@@ -185,6 +191,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 * Translation template and right-to-left support.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds a one-time, easy-to-dismiss request for a WordPress.org review after 10 delivered or collected orders, on the plugin's own screens only.
 
 = 1.0.1 =
 Fixes an empty County stopping UK orders in the Checkout block, plus fixes for tablets and phones and for slot filters at checkout.
