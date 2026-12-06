@@ -50,22 +50,35 @@ final class Requirements {
 	 * Whether this site meets them; when not, queues the admin notice.
 	 */
 	public static function met(): bool {
-		$missing = self::missing( PHP_VERSION, (string) get_bloginfo( 'version' ), defined( 'WC_VERSION' ) ? (string) WC_VERSION : null );
+		$wc      = defined( 'WC_VERSION' ) ? (string) WC_VERSION : null;
+		$missing = self::missing( PHP_VERSION, (string) get_bloginfo( 'version' ), $wc );
 		if ( array() === $missing ) {
 			return true;
 		}
 		add_action(
 			'admin_notices',
-			static function () use ( $missing ): void {
+			static function () use ( $missing, $wc ): void {
 				if ( ! current_user_can( 'activate_plugins' ) ) {
 					return;
 				}
-				wp_admin_notice(
-					implode( ' ', array_map( 'esc_html', $missing ) ),
-					array( 'type' => 'error' )
-				);
+				wp_admin_notice( self::notice( $missing, $wc ), array( 'type' => 'error' ) );
 			}
 		);
 		return false;
+	}
+
+	/**
+	 * The notice's escaped HTML: what is missing, and a link to the Plugins screen when WooCommerce is too old and
+	 * the user can update plugins.
+	 *
+	 * @param string[]    $missing What is missing (missing()).
+	 * @param string|null $wc      WooCommerce version, null when WooCommerce is not active.
+	 */
+	public static function notice( array $missing, ?string $wc ): string {
+		$html = implode( ' ', array_map( 'esc_html', $missing ) );
+		if ( null !== $wc && version_compare( $wc, self::WC, '<' ) && current_user_can( 'update_plugins' ) ) {
+			$html .= sprintf( ' <a href="%1$s">%2$s</a>', esc_url( admin_url( 'plugins.php' ) ), esc_html__( 'Update WooCommerce', 'logicweft-dispatch' ) );
+		}
+		return $html;
 	}
 }

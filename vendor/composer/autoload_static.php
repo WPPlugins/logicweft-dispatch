@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b
+class ComposerStaticInitd9a6ba08892a20e6f1ee11bfa705ef69
 {
     public static $prefixLengthsPsr4 = array (
         'L' =>
@@ -23,8 +23,11 @@ class ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'LogicWeft\\Dispatch\\Admin\\ActivationNotice' => __DIR__ . '/../..' . '/src/Admin/ActivationNotice.php',
+        'LogicWeft\\Dispatch\\Admin\\ActivationRedirect' => __DIR__ . '/../..' . '/src/Admin/ActivationRedirect.php',
         'LogicWeft\\Dispatch\\Admin\\InstallNotice' => __DIR__ . '/../..' . '/src/Admin/InstallNotice.php',
         'LogicWeft\\Dispatch\\Admin\\Menu' => __DIR__ . '/../..' . '/src/Admin/Menu.php',
+        'LogicWeft\\Dispatch\\Admin\\OperatorAppLink' => __DIR__ . '/../..' . '/src/Admin/OperatorAppLink.php',
+        'LogicWeft\\Dispatch\\Admin\\PluginLinks' => __DIR__ . '/../..' . '/src/Admin/PluginLinks.php',
         'LogicWeft\\Dispatch\\Admin\\ProPage' => __DIR__ . '/../..' . '/src/Admin/ProPage.php',
         'LogicWeft\\Dispatch\\Admin\\ReviewPrompt' => __DIR__ . '/../..' . '/src/Admin/ReviewPrompt.php',
         'LogicWeft\\Dispatch\\Area\\GeoPoint' => __DIR__ . '/../..' . '/src/Area/GeoPoint.php',
@@ -69,6 +72,7 @@ class ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b
         'LogicWeft\\Dispatch\\Demo\\DemoData' => __DIR__ . '/../..' . '/src/Demo/DemoData.php',
         'LogicWeft\\Dispatch\\Demo\\DemoRows' => __DIR__ . '/../..' . '/src/Demo/DemoRows.php',
         'LogicWeft\\Dispatch\\Demo\\OrdersPart' => __DIR__ . '/../..' . '/src/Demo/OrdersPart.php',
+        'LogicWeft\\Dispatch\\Demo\\ZonePart' => __DIR__ . '/../..' . '/src/Demo/ZonePart.php',
         'LogicWeft\\Dispatch\\Domain\\Closure' => __DIR__ . '/../..' . '/src/Domain/Closure.php',
         'LogicWeft\\Dispatch\\Domain\\FulfilmentStatus' => __DIR__ . '/../..' . '/src/Domain/FulfilmentStatus.php',
         'LogicWeft\\Dispatch\\Domain\\Hold' => __DIR__ . '/../..' . '/src/Domain/Hold.php',
@@ -147,6 +151,7 @@ class ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b
         'LogicWeft\\Dispatch\\Settings\\Settings' => __DIR__ . '/../..' . '/src/Settings/Settings.php',
         'LogicWeft\\Dispatch\\Setup\\Checks' => __DIR__ . '/../..' . '/src/Setup/Checks.php',
         'LogicWeft\\Dispatch\\Setup\\Presets' => __DIR__ . '/../..' . '/src/Setup/Presets.php',
+        'LogicWeft\\Dispatch\\Setup\\ReadinessRows' => __DIR__ . '/../..' . '/src/Setup/ReadinessRows.php',
         'LogicWeft\\Dispatch\\Setup\\Setup' => __DIR__ . '/../..' . '/src/Setup/Setup.php',
         'LogicWeft\\Dispatch\\Setup\\SetupPage' => __DIR__ . '/../..' . '/src/Setup/SetupPage.php',
         'LogicWeft\\Dispatch\\Setup\\Steps\\AreaStep' => __DIR__ . '/../..' . '/src/Setup/Steps/AreaStep.php',
@@ -199,9 +204,9 @@ class ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInita9dd87bd922cfa86ae2e0a9716933f5b::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitd9a6ba08892a20e6f1ee11bfa705ef69::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitd9a6ba08892a20e6f1ee11bfa705ef69::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitd9a6ba08892a20e6f1ee11bfa705ef69::$classMap;
 
         }, null, ClassLoader::class);
     }

@@ -236,6 +236,45 @@ final class Orders {
 	}
 
 	/**
+	 * How many orders were handed over: those that reached Delivered or Collected (count_delivered_or_collected()),
+	 * plus orders with a slot that WooCommerce marked Completed, for stores that complete orders in WooCommerce rather
+	 * than in the Operator App. Each order counts once; counted no further than $cap.
+	 *
+	 * @param int $cap Stop counting here.
+	 */
+	public static function count_handed_over( int $cap ): int {
+		if ( $cap <= 0 ) {
+			return 0;
+		}
+		$done      = array(
+			array(
+				'key'     => OrderMeta::STATUS,
+				'value'   => array( FulfilmentStatus::DELIVERED, FulfilmentStatus::COLLECTED ),
+				'compare' => 'IN',
+			),
+		);
+		$completed = array(
+			array(
+				'key'     => OrderMeta::SLOT_START,
+				'compare' => 'EXISTS',
+			),
+		);
+		$ids       = array();
+		foreach ( array( array( $done, array_keys( wc_get_order_statuses() ) ), array( $completed, array( 'wc-completed' ) ) ) as $query ) {
+			$found = wc_get_orders(
+				array(
+					'type'   => 'shop_order',
+					'status' => $query[1],
+					'limit'  => $cap,
+					'return' => 'ids',
+				) + self::meta_args( array( 'relation' => 'AND' ) + $query[0] )
+			);
+			$ids   = array_merge( $ids, is_array( $found ) ? wp_parse_id_list( $found ) : array() );
+		}
+		return min( $cap, count( array_unique( $ids ) ) );
+	}
+
+	/**
 	 * Orders sorted by slot start, then id.
 	 *
 	 * @param WC_Order[] $orders Orders.

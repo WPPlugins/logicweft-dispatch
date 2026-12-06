@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace LogicWeft\Dispatch\Setup\Steps;
 
+use LogicWeft\Dispatch\Demo\ZonePart;
 use LogicWeft\Dispatch\Domain\Method;
 use LogicWeft\Dispatch\Install\Roles;
 use LogicWeft\Dispatch\Settings\Settings;
@@ -19,8 +20,11 @@ use LogicWeft\Dispatch\Vendor\WcOpsCore\Setup\SetupStep;
 /**
  * Which methods the store offers, their lead times and same-day cut-offs, how far ahead customers may book and the
  * pickup instructions, saved through Settings::update() so the settings schema sanitizes them; and the WooCommerce
- * shipping zone the methods go into (checkout offers only the methods of the customer's zone). A zone that already
- * holds a method keeps it; nothing is removed. May be skipped: the defaults work once the methods are in a zone.
+ * shipping zone the methods go into (checkout offers only the methods of the customer's zone). Only a method that is
+ * on and in no zone yet is added to the chosen zone, so a method the owner already placed is never added to a second
+ * one; nothing is removed; "Leave as is" (KEEP) adds nothing, and is what the form offers once every method that is
+ * on has a zone. Choosing a zone also makes the methods the demo store put there the owner's (Demo\ZonePart::keep()).
+ * May be skipped: the defaults work once the methods are in a zone.
  */
 final class MethodsStep implements SetupStep {
 
@@ -37,6 +41,11 @@ final class MethodsStep implements SetupStep {
 		Settings::PICKUP_INSTRUCTIONS,
 		Settings::DAYS_AHEAD,
 	);
+
+	/**
+	 * The zone field's value for "Leave as is".
+	 */
+	public const KEEP = -1;
 
 	/**
 	 * Step id.
@@ -69,7 +78,7 @@ final class MethodsStep implements SetupStep {
 		$args   = array(
 			'zone' => array(
 				'type' => 'int',
-				'min'  => 0,
+				'min'  => self::KEEP,
 			),
 		);
 		foreach ( self::KEYS as $key ) {
@@ -105,18 +114,20 @@ final class MethodsStep implements SetupStep {
 		foreach ( self::KEYS as $key ) {
 			$values[ $key ] = Settings::get( $key );
 		}
-		$values['zones']     = Checks::zones();
-		$values['in_zones']  = array(
+		$values['zones']         = Checks::zones();
+		$values['in_zones']      = array(
 			Method::DELIVERY->value => Checks::zones_with( Method::DELIVERY ),
 			Method::PICKUP->value   => Checks::zones_with( Method::PICKUP ),
 		);
-		$values['wc_pickup'] = Checks::woocommerce_pickup_on();
+		$values['zone']          = array() === Checks::without_zone() ? self::KEEP : ( Checks::suggested_zone() ?? self::KEEP );
+		$values['other_methods'] = Checks::other_methods( false );
+		$values['wc_pickup']     = Checks::woocommerce_pickup_on();
 		return $values;
 	}
 
 	/**
-	 * Saves the settings and adds the methods that are on to the chosen zone. A checkbox left unticked arrives
-	 * absent, so booleans default to false here.
+	 * Saves the settings and adds the methods that are on and in no zone to the chosen zone ("Leave as is" adds
+	 * nothing). A checkbox left unticked arrives absent, so booleans default to false here.
 	 *
 	 * @param AuditContext         $context Context.
 	 * @param array<string, mixed> $data    Sanitized data.
@@ -135,8 +146,7 @@ final class MethodsStep implements SetupStep {
 		if ( ! isset( $data['zone'] ) || ! array_key_exists( (int) $data['zone'], Checks::zones() ) ) {
 			return;
 		}
-		foreach ( Checks::enabled() as $method ) {
-			Checks::add_to_zone( (int) $data['zone'], $method );
-		}
+		Checks::add_missing_to_zone( (int) $data['zone'] );
+		ZonePart::keep( (int) $data['zone'] );
 	}
 }

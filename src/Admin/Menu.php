@@ -57,6 +57,7 @@ final class Menu {
 		 * @since 0.1.0
 		 */
 		do_action( 'lwdispatch_admin_overview' ); // Hooks::ADMIN_OVERVIEW.
+		PluginLinks::help();
 		echo '</div>';
 	}
 

@@ -10,7 +10,10 @@ declare(strict_types=1);
 namespace LogicWeft\Dispatch;
 
 use LogicWeft\Dispatch\Admin\ActivationNotice;
+use LogicWeft\Dispatch\Admin\ActivationRedirect;
 use LogicWeft\Dispatch\Admin\Menu;
+use LogicWeft\Dispatch\Admin\OperatorAppLink;
+use LogicWeft\Dispatch\Admin\PluginLinks;
 use LogicWeft\Dispatch\Admin\ProPage;
 use LogicWeft\Dispatch\Admin\ReviewPrompt;
 use LogicWeft\Dispatch\Extend\Api;
@@ -61,7 +64,10 @@ final class Plugin {
 		ProPage::register();
 		if ( is_admin() ) {
 			Menu::register();
+			OperatorAppLink::register();
 			ActivationNotice::register();
+			ActivationRedirect::register();
+			PluginLinks::register();
 			ReviewPrompt::register();
 		}
 

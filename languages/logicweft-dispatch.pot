@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: LogicWeft Dispatch – Delivery Slots, Click & Collect and Drivers for WooCommerce 1.1.0\n"
+"Project-Id-Version: LogicWeft Dispatch – Delivery Slots, Click & Collect and Drivers for WooCommerce 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/logicweft-dispatch\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T14:54:31+00:00\n"
+"POT-Creation-Date: 2026-12-06T10:11:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: logicweft-dispatch\n"
@@ -40,17 +40,21 @@ msgid "https://logicweft.com"
 msgstr ""
 
 #: src/Admin/ActivationNotice.php:46
-msgid "LogicWeft Dispatch is active. Set your delivery and pickup slots to start taking orders for a time."
+msgid "LogicWeft Dispatch is active, but customers cannot choose a delivery or pickup time yet. Set it up in under 10 minutes, or try it with a demo store first."
 msgstr ""
 
 #: src/Admin/ActivationNotice.php:48
-#: src/Setup/SetupPage.php:54
-#: src/Setup/SetupPage.php:224
-#: src/Setup/SetupPage.php:301
+#: src/Setup/SetupPage.php:64
+#: src/Setup/SetupPage.php:279
+#: src/Setup/SetupPage.php:365
 msgid "Set up delivery and pickup"
 msgstr ""
 
 #: src/Admin/ActivationNotice.php:50
+msgid "Try a demo store"
+msgstr ""
+
+#: src/Admin/ActivationNotice.php:52
 msgid "Dismiss"
 msgstr ""
 
@@ -87,6 +91,63 @@ msgstr ""
 
 #: src/Admin/Menu.php:53
 msgid "Delivery and pickup slots at checkout, packing, handover, deliveries and day close, on WooCommerce."
+msgstr ""
+
+#: src/Admin/OperatorAppLink.php:36
+#: src/Admin/OperatorAppLink.php:73
+#: src/Settings/Settings.php:88
+msgid "Operator App"
+msgstr ""
+
+#: src/Admin/OperatorAppLink.php:88
+msgid "The Operator App cannot open while permalinks are set to Plain. Choose any other structure, then come back."
+msgstr ""
+
+#: src/Admin/OperatorAppLink.php:90
+#: src/Setup/ReadinessRows.php:118
+msgid "Open Settings → Permalinks"
+msgstr ""
+
+#: src/Admin/OperatorAppLink.php:98
+msgid "Open the Operator App"
+msgstr ""
+
+#: src/Admin/PluginLinks.php:42
+msgid "Need help?"
+msgstr ""
+
+#: src/Admin/PluginLinks.php:44
+msgid "Ask in the support forum"
+msgstr ""
+
+#. translators: accessibility text for a link that opens in a new tab.
+#: src/Admin/PluginLinks.php:46
+#: src/Admin/PluginLinks.php:90
+#: src/Admin/ProPage.php:100
+#: src/Admin/ReviewPrompt.php:184
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: src/Admin/PluginLinks.php:62
+#: src/Slots/Admin/Screens.php:46
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/PluginLinks.php:63
+#: src/Setup/SetupPage.php:64
+msgid "Set up"
+msgstr ""
+
+#: src/Admin/PluginLinks.php:80
+msgid "Support"
+msgstr ""
+
+#: src/Admin/PluginLinks.php:81
+msgid "Guides"
+msgstr ""
+
+#: src/Admin/PluginLinks.php:82
+msgid "Rate this plugin"
 msgstr ""
 
 #: src/Admin/ProPage.php:57
@@ -142,37 +203,31 @@ msgstr ""
 msgid "Read about Pro on logicweft.com"
 msgstr ""
 
-#. translators: accessibility text for a link that opens in a new tab.
-#: src/Admin/ProPage.php:100
-#: src/Admin/ReviewPrompt.php:181
-msgid "(opens in a new tab)"
-msgstr ""
-
 #. translators: %d: number of orders, rounded down (10, 25, 50, 100, 250 or 500).
-#: src/Admin/ReviewPrompt.php:171
+#: src/Admin/ReviewPrompt.php:174
 #, php-format
 msgid "LogicWeft Dispatch has delivered or handed over %d order for your store."
 msgid_plural "LogicWeft Dispatch has delivered or handed over %d orders for your store."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/ReviewPrompt.php:175
+#: src/Admin/ReviewPrompt.php:178
 msgid "If it's working for you, a review on WordPress.org helps other stores find it. It takes a minute."
 msgstr ""
 
-#: src/Admin/ReviewPrompt.php:179
+#: src/Admin/ReviewPrompt.php:182
 msgid "Leave a review"
 msgstr ""
 
-#: src/Admin/ReviewPrompt.php:183
+#: src/Admin/ReviewPrompt.php:186
 msgid "Maybe later"
 msgstr ""
 
-#: src/Admin/ReviewPrompt.php:185
+#: src/Admin/ReviewPrompt.php:188
 msgid "Don't ask again"
 msgstr ""
 
-#: src/Admin/ReviewPrompt.php:195
+#: src/Admin/ReviewPrompt.php:198
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
@@ -385,7 +440,6 @@ msgstr ""
 
 #: src/Domain/FulfilmentStatus.php:139
 #: src/Operator/Words.php:91
-#: src/Setup/SetupPage.php:356
 msgid "Ready"
 msgstr ""
 
@@ -600,7 +654,7 @@ msgid "Saved on this device. It will sync when the connection returns."
 msgstr ""
 
 #: src/Operator/Words.php:45
-#: src/Setup/SetupPage.php:757
+#: src/Setup/SetupPage.php:925
 msgid "Back"
 msgstr ""
 
@@ -1226,7 +1280,6 @@ msgid "On"
 msgstr ""
 
 #: src/Operator/Words.php:237
-#: src/Setup/SetupPage.php:346
 msgid "Off"
 msgstr ""
 
@@ -1265,8 +1318,8 @@ msgid "Packing slips"
 msgstr ""
 
 #: src/Privacy/PolicyText.php:33
-#: src/Setup/SetupPage.php:113
-#: src/Setup/SetupPage.php:418
+#: src/Setup/SetupPage.php:123
+#: src/Setup/SetupPage.php:484
 #: src/Slots/Admin/AdminStrings.php:77
 msgid "Delivery and pickup"
 msgstr ""
@@ -1397,6 +1450,11 @@ msgstr ""
 #: src/Requirements.php:44
 #, php-format
 msgid "LogicWeft Dispatch needs WooCommerce %1$s or later; this site runs %2$s."
+msgstr ""
+
+#: src/Requirements.php:80
+#: src/Setup/ReadinessRows.php:98
+msgid "Update WooCommerce"
 msgstr ""
 
 #: src/Rest/AdminResponses.php:44
@@ -1548,599 +1606,787 @@ msgstr ""
 msgid "Emails"
 msgstr ""
 
-#: src/Settings/Settings.php:88
-msgid "Operator App"
-msgstr ""
-
-#: src/Setup/Checks.php:93
+#: src/Setup/Checks.php:102
 msgid "Locations not covered by your other zones"
 msgstr ""
 
-#: src/Setup/SetupPage.php:54
-msgid "Set up"
+#: src/Setup/ReadinessRows.php:71
+#: src/Setup/SetupPage.php:474
+msgid "Site checks"
 msgstr ""
 
-#: src/Setup/SetupPage.php:112
-#: src/Setup/SetupPage.php:374
+#: src/Setup/ReadinessRows.php:94
+msgid "WooCommerce version"
+msgstr ""
+
+#. translators: 1: running WooCommerce version, 2: required version.
+#: src/Setup/ReadinessRows.php:96
+#, php-format
+msgid "This site runs WooCommerce %1$s. LogicWeft Dispatch needs %2$s or later."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:101
+msgid "WordPress version"
+msgstr ""
+
+#. translators: 1: running WordPress version, 2: required version.
+#: src/Setup/ReadinessRows.php:103
+#, php-format
+msgid "This site runs WordPress %1$s. LogicWeft Dispatch needs %2$s or later."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:105
+msgid "Update WordPress"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:108
+msgid "PHP version"
+msgstr ""
+
+#. translators: 1: running PHP version, 2: required version.
+#: src/Setup/ReadinessRows.php:110
+#, php-format
+msgid "This site runs PHP %1$s. LogicWeft Dispatch needs %2$s or later. Your host can change it."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:115
+msgid "Pretty permalinks"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:116
+msgid "Permalinks are set to Plain, so the Operator App cannot open. Choose any other structure."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:121
+msgid "Store visible to visitors"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:122
+msgid "Your store is in WooCommerce's \"Coming soon\" mode, so visitors cannot order yet."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:124
+msgid "Open site visibility"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:127
+msgid "Shipping in WooCommerce"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:128
+msgid "Shipping is switched off in WooCommerce, so checkout offers no delivery or pickup. Under \"Shipping location(s)\", choose where you ship."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:130
+msgid "Open WooCommerce general settings"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:133
+msgid "Weekly hours for delivery"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:134
+msgid "Delivery has no weekly hours yet, so checkout offers no delivery times."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:136
+#: src/Setup/ReadinessRows.php:142
+msgid "Add weekly hours"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:139
+msgid "Weekly hours for pickup"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:140
+msgid "Pickup has no weekly hours yet, so checkout offers no pickup times."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:145
+msgid "Delivery in a shipping zone"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:146
+msgid "Delivery is in no WooCommerce shipping zone, so checkout does not offer it. Add it to the zone that covers your customers."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:148
+#: src/Setup/ReadinessRows.php:154
+msgid "Open shipping zones"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:151
+msgid "Pickup in a shipping zone"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:152
+msgid "Pickup is in no WooCommerce shipping zone, so checkout does not offer it. Add it to the zone that covers your customers."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:157
+msgid "Delivery or pickup switched on"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:158
+msgid "Delivery and pickup are both switched off, so checkout offers no time slots."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:160
+msgid "Switch one on"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:163
+msgid "WooCommerce's own Local Pickup"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:164
+msgid "WooCommerce's own Local Pickup is on as well. Customers who pick up through it get no time slot."
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:166
+msgid "Open Local pickup settings"
+msgstr ""
+
+#: src/Setup/ReadinessRows.php:169
+msgid "This check needs attention."
+msgstr ""
+
+#: src/Setup/SetupPage.php:122
+#: src/Setup/SetupPage.php:440
 msgid "Your store"
 msgstr ""
 
-#: src/Setup/SetupPage.php:114
+#: src/Setup/SetupPage.php:124
 msgid "Weekly hours"
 msgstr ""
 
-#: src/Setup/SetupPage.php:115
+#: src/Setup/SetupPage.php:125
 #: src/Slots/Admin/AdminStrings.php:103
 #: src/Slots/Admin/Screens.php:45
 #: src/Slots/Admin/SettingsLabels.php:88
 msgid "Delivery area"
 msgstr ""
 
-#: src/Setup/SetupPage.php:116
+#: src/Setup/SetupPage.php:126
 msgid "Staff"
 msgstr ""
 
-#: src/Setup/SetupPage.php:117
+#: src/Setup/SetupPage.php:127
 msgid "Demo store"
 msgstr ""
 
-#: src/Setup/SetupPage.php:118
+#: src/Setup/SetupPage.php:128
 msgid "Finish"
 msgstr ""
 
-#: src/Setup/SetupPage.php:141
+#: src/Setup/SetupPage.php:151
 #: src/Slots/Admin/SettingsLabels.php:113
 msgid "Grocery"
 msgstr ""
 
-#: src/Setup/SetupPage.php:141
+#: src/Setup/SetupPage.php:151
 msgid "Delivery Monday to Saturday 10:00–20:00 in hour slots, pickup every day 9:00–20:00; order 3 hours ahead, same-day delivery until 16:00."
 msgstr ""
 
-#: src/Setup/SetupPage.php:142
+#: src/Setup/SetupPage.php:152
 #: src/Slots/Admin/SettingsLabels.php:114
 msgid "Bakery"
 msgstr ""
 
-#: src/Setup/SetupPage.php:142
+#: src/Setup/SetupPage.php:152
 msgid "Pre-orders: pickup Tuesday to Sunday 7:30–13:30 in half-hour slots, morning delivery Tuesday to Saturday; order 12 hours ahead, up to two weeks out."
 msgstr ""
 
-#: src/Setup/SetupPage.php:143
+#: src/Setup/SetupPage.php:153
 #: src/Slots/Admin/SettingsLabels.php:115
 msgid "Florist"
 msgstr ""
 
-#: src/Setup/SetupPage.php:143
+#: src/Setup/SetupPage.php:153
 msgid "Delivery Monday to Saturday 9:00–17:00 in two-hour slots, same-day until 13:00, and pickup; book up to 30 days ahead for occasions."
 msgstr ""
 
-#: src/Setup/SetupPage.php:144
+#: src/Setup/SetupPage.php:154
 #: src/Slots/Admin/SettingsLabels.php:116
 msgid "Butcher"
 msgstr ""
 
-#: src/Setup/SetupPage.php:144
+#: src/Setup/SetupPage.php:154
 msgid "Tuesday to Saturday: pickup 8:00–17:00 in hour slots, delivery 10:00–18:00 in two-hour slots, same-day until 12:00."
 msgstr ""
 
-#: src/Setup/SetupPage.php:145
+#: src/Setup/SetupPage.php:155
 msgid "Meal-prep kitchen"
 msgstr ""
 
-#: src/Setup/SetupPage.php:145
+#: src/Setup/SetupPage.php:155
 msgid "Delivery on Wednesday and Sunday evenings and pickup on Sunday, ordered two days ahead."
 msgstr ""
 
-#: src/Setup/SetupPage.php:146
+#: src/Setup/SetupPage.php:156
 msgid "Another kind of store"
 msgstr ""
 
-#: src/Setup/SetupPage.php:146
+#: src/Setup/SetupPage.php:156
 msgid "Delivery and pickup Monday to Saturday in hour slots; order 2 hours ahead, same-day delivery until 14:00."
 msgstr ""
 
-#: src/Setup/SetupPage.php:158
+#: src/Setup/SetupPage.php:168
 msgid "You are not allowed to set up delivery and pickup."
 msgstr ""
 
-#: src/Setup/SetupPage.php:171
-#: src/Setup/SetupPage.php:798
+#: src/Setup/SetupPage.php:184
+#: src/Setup/SetupPage.php:966
 msgid "That step does not exist."
 msgstr ""
 
-#: src/Setup/SetupPage.php:179
+#: src/Setup/SetupPage.php:194
 msgid "The demo store could not be loaded, and nothing of it was kept. Try again."
 msgstr ""
 
-#: src/Setup/SetupPage.php:179
+#: src/Setup/SetupPage.php:194
 msgid "That could not be saved. Try again."
 msgstr ""
 
-#: src/Setup/SetupPage.php:182
+#: src/Setup/SetupPage.php:197
 msgid "Delivery and pickup are set up."
 msgstr ""
 
-#: src/Setup/SetupPage.php:187
+#: src/Setup/SetupPage.php:197
+msgid "Setup is saved. Some things are still missing: they are listed below."
+msgstr ""
+
+#. translators: %s: "Delivery", "Pickup" or both.
+#: src/Setup/SetupPage.php:205
+#, php-format
+msgid "Demo store removed. It also took these out of your shipping zone, so checkout no longer offers them: %s. Add them to a zone below, or under WooCommerce → Settings → Shipping."
+msgstr ""
+
+#: src/Setup/SetupPage.php:208
 msgid "Step skipped. You can come back to it any time."
 msgstr ""
 
-#: src/Setup/SetupPage.php:188
+#: src/Setup/SetupPage.php:209
 msgid "Demo store removed."
 msgstr ""
 
-#: src/Setup/SetupPage.php:189
-msgid "Demo store loaded: products, weekly hours where you had none, and orders for today and tomorrow at every stage. Open the Operator App to try it."
+#: src/Setup/SetupPage.php:210
+msgid "Demo store loaded: products, weekly hours where you had none, and orders for today and tomorrow at every stage. Open the Today board in the Operator App to try it, or place a test order."
 msgstr ""
 
-#: src/Setup/SetupPage.php:191
+#: src/Setup/SetupPage.php:212
 msgid "Saved."
 msgstr ""
 
-#: src/Setup/SetupPage.php:225
+#: src/Setup/SetupPage.php:234
+msgid "You are not allowed to change shipping zones."
+msgstr ""
+
+#: src/Setup/SetupPage.php:239
+msgid "Choose a shipping zone first."
+msgstr ""
+
+#: src/Setup/SetupPage.php:243
+msgid "Delivery and pickup were already in a shipping zone. Nothing was changed."
+msgstr ""
+
+#. translators: 1: "Delivery", "Pickup" or both, 2: shipping zone name.
+#: src/Setup/SetupPage.php:248
+#, php-format
+msgid "Added to the shipping zone \"%2$s\": %1$s."
+msgstr ""
+
+#: src/Setup/SetupPage.php:280
 msgid "Under 10 minutes. You can change everything later under Dispatch and in its settings."
 msgstr ""
 
-#: src/Setup/SetupPage.php:227
+#: src/Setup/SetupPage.php:282
 msgid "Setup steps"
 msgstr ""
 
-#: src/Setup/SetupPage.php:301
+#: src/Setup/SetupPage.php:365
 msgid "Delivery and pickup setup"
 msgstr ""
 
-#: src/Setup/SetupPage.php:303
+#: src/Setup/SetupPage.php:367
 msgid "Choose your store type, the methods you offer, your weekly hours and where you deliver, or try everything with a demo store first."
 msgstr ""
 
-#: src/Setup/SetupPage.php:307
+#: src/Setup/SetupPage.php:370
+msgid "Customers can choose a delivery or pickup time at checkout."
+msgstr ""
+
+#: src/Setup/SetupPage.php:374
 msgid "The demo store is loaded. Remove it before you take real orders."
 msgstr ""
 
-#: src/Setup/SetupPage.php:313
+#: src/Setup/SetupPage.php:380
+msgid "Staff pack orders, hand over pickups and deliver from the Operator App, on a tablet or phone."
+msgstr ""
+
+#: src/Setup/SetupPage.php:386
+#: src/Setup/SetupPage.php:679
+msgid "Place a test order"
+msgstr ""
+
+#: src/Setup/SetupPage.php:393
 msgid "Review setup"
 msgstr ""
 
-#: src/Setup/SetupPage.php:313
+#: src/Setup/SetupPage.php:393
 msgid "Start setup"
 msgstr ""
 
-#: src/Setup/SetupPage.php:325
-msgid "WooCommerce version"
+#: src/Setup/SetupPage.php:416
+msgid "Want to look around first? A demo store adds six products, weekly hours and about twenty orders for today and tomorrow, so you can try the Today board in the Operator App and place a test order. It sends no email, and you remove it in one step."
 msgstr ""
 
-#: src/Setup/SetupPage.php:326
-msgid "WordPress version"
+#: src/Setup/SetupPage.php:417
+msgid "If Delivery or Pickup is in no shipping zone, the demo also adds it to your store's zone, so real customers can see it at checkout. Removing the demo takes it out again, unless you finished setup first."
 msgstr ""
 
-#: src/Setup/SetupPage.php:327
-msgid "PHP version"
+#: src/Setup/SetupPage.php:418
+#: src/Setup/SetupPage.php:692
+msgid "Load demo store"
 msgstr ""
 
-#: src/Setup/SetupPage.php:328
-msgid "Order storage"
+#: src/Setup/SetupPage.php:431
+msgid "Your site passed every check."
 msgstr ""
 
-#: src/Setup/SetupPage.php:329
-msgid "Checkout page"
-msgstr ""
-
-#: src/Setup/SetupPage.php:330
-msgid "Theme"
-msgstr ""
-
-#: src/Setup/SetupPage.php:331
-msgid "Pretty permalinks"
-msgstr ""
-
-#: src/Setup/SetupPage.php:332
-msgid "Store visible to visitors"
-msgstr ""
-
-#: src/Setup/SetupPage.php:333
-msgid "Weekly hours for delivery"
-msgstr ""
-
-#: src/Setup/SetupPage.php:334
-msgid "Weekly hours for pickup"
-msgstr ""
-
-#: src/Setup/SetupPage.php:335
-msgid "Delivery in a shipping zone"
-msgstr ""
-
-#: src/Setup/SetupPage.php:336
-msgid "Pickup in a shipping zone"
-msgstr ""
-
-#: src/Setup/SetupPage.php:337
-msgid "Delivery or pickup switched on"
-msgstr ""
-
-#: src/Setup/SetupPage.php:338
-msgid "WooCommerce's own Local Pickup"
-msgstr ""
-
-#: src/Setup/SetupPage.php:341
-msgid "WordPress posts"
-msgstr ""
-
-#: src/Setup/SetupPage.php:342
-msgid "High-performance order storage"
-msgstr ""
-
-#: src/Setup/SetupPage.php:343
-msgid "Block"
-msgstr ""
-
-#: src/Setup/SetupPage.php:344
-msgid "Classic"
-msgstr ""
-
-#: src/Setup/SetupPage.php:345
-msgid "On: orders picked up there get no slot"
-msgstr ""
-
-#: src/Setup/SetupPage.php:349
-#: src/Setup/SetupPage.php:408
-msgid "Site checks"
-msgstr ""
-
-#: src/Setup/SetupPage.php:358
-msgid "Not yet"
-msgstr ""
-
-#: src/Setup/SetupPage.php:358
-msgid "Needs attention"
-msgstr ""
-
-#: src/Setup/SetupPage.php:376
+#: src/Setup/SetupPage.php:442
 msgid "What kind of store is it?"
 msgstr ""
 
-#: src/Setup/SetupPage.php:391
+#: src/Setup/SetupPage.php:457
 msgid "Use the starting values for this store type in the next steps (lead times, cut-offs, days ahead and weekly hours)"
 msgstr ""
 
-#: src/Setup/SetupPage.php:396
+#: src/Setup/SetupPage.php:462
 msgid "Deliveries go out from, and customers pick up at, your store address:"
 msgstr ""
 
-#: src/Setup/SetupPage.php:397
+#: src/Setup/SetupPage.php:463
 msgid "not set yet"
 msgstr ""
 
-#: src/Setup/SetupPage.php:399
+#: src/Setup/SetupPage.php:465
 msgid "Change it in WooCommerce settings"
 msgstr ""
 
-#: src/Setup/SetupPage.php:403
+#: src/Setup/SetupPage.php:469
 msgid "Slots follow your site's time zone:"
 msgstr ""
 
-#: src/Setup/SetupPage.php:406
+#: src/Setup/SetupPage.php:472
 msgid "Change it in Settings → General"
 msgstr ""
 
-#: src/Setup/SetupPage.php:419
+#: src/Setup/SetupPage.php:485
 msgid "Lead time is how long you need between an order and its slot. A same-day cut-off stops same-day orders after that time; leave it empty for none."
 msgstr ""
 
-#: src/Setup/SetupPage.php:421
+#: src/Setup/SetupPage.php:487
 #: src/Slots/Admin/SettingsLabels.php:85
 msgid "Offer delivery"
 msgstr ""
 
-#: src/Setup/SetupPage.php:422
+#: src/Setup/SetupPage.php:488
 #: src/Slots/Admin/SettingsLabels.php:86
 msgid "Delivery lead time (minutes)"
 msgstr ""
 
-#: src/Setup/SetupPage.php:423
+#: src/Setup/SetupPage.php:489
 #: src/Slots/Admin/SettingsLabels.php:87
 msgid "Same-day delivery cut-off"
 msgstr ""
 
-#: src/Setup/SetupPage.php:424
+#: src/Setup/SetupPage.php:490
 msgid "Offer pickup at the store"
 msgstr ""
 
-#: src/Setup/SetupPage.php:425
+#: src/Setup/SetupPage.php:491
 #: src/Slots/Admin/SettingsLabels.php:95
 msgid "Pickup lead time (minutes)"
 msgstr ""
 
-#: src/Setup/SetupPage.php:426
+#: src/Setup/SetupPage.php:492
 #: src/Slots/Admin/SettingsLabels.php:96
 msgid "Same-day pickup cut-off"
 msgstr ""
 
-#: src/Setup/SetupPage.php:429
+#: src/Setup/SetupPage.php:495
 #: src/Slots/Admin/SettingsLabels.php:97
 msgid "Pickup instructions"
 msgstr ""
 
-#: src/Setup/SetupPage.php:432
+#: src/Setup/SetupPage.php:498
 msgid "Shown at checkout and in the \"ready for pickup\" email, e.g. where to park or which counter to go to."
 msgstr ""
 
-#: src/Setup/SetupPage.php:434
+#: src/Setup/SetupPage.php:500
 msgid "Days ahead customers can book"
 msgstr ""
 
-#: src/Setup/SetupPage.php:434
+#: src/Setup/SetupPage.php:500
 msgid "0 offers today only."
 msgstr ""
 
-#: src/Setup/SetupPage.php:437
+#: src/Setup/SetupPage.php:503
 msgid "Shipping zone"
 msgstr ""
 
-#: src/Setup/SetupPage.php:438
-msgid "Checkout offers delivery and pickup in the WooCommerce shipping zone of the customer's address. Choose the zone that covers your customers; the methods you switched on are added to it. You can add them to other zones under WooCommerce → Settings → Shipping."
+#: src/Setup/SetupPage.php:504
+msgid "Checkout offers delivery and pickup in the WooCommerce shipping zone of the customer's address. Choose the zone that covers your customers; the methods you switched on that are in no zone yet are added to it. You can add them to other zones under WooCommerce → Settings → Shipping."
 msgstr ""
 
-#: src/Setup/SetupPage.php:443
+#: src/Setup/SetupPage.php:509
 msgid "Delivery is in:"
 msgstr ""
 
-#: src/Setup/SetupPage.php:443
+#: src/Setup/SetupPage.php:509
 msgid "Pickup is in:"
 msgstr ""
 
-#: src/Setup/SetupPage.php:447
+#: src/Setup/SetupPage.php:514
 msgid "Add to zone"
 msgstr ""
 
-#: src/Setup/SetupPage.php:454
+#: src/Setup/SetupPage.php:515
+msgid "Leave as is (add to no zone)"
+msgstr ""
+
+#: src/Setup/SetupPage.php:519
+msgid "Usually the zone that covers your store's own address. \"Leave as is\" changes no zone."
+msgstr ""
+
+#: src/Setup/SetupPage.php:523
 msgid "WooCommerce's own Local Pickup is on as well. Customers who pick up through it get no pickup slot. To give every pickup a slot, turn it off under WooCommerce → Settings → Shipping → Local pickup."
 msgstr ""
 
-#: src/Setup/SetupPage.php:469
+#: src/Setup/SetupPage.php:538
 msgid "When can customers get their orders?"
 msgstr ""
 
-#: src/Setup/SetupPage.php:472
+#: src/Setup/SetupPage.php:541
 msgid "Switch on delivery or pickup in the previous step first."
 msgstr ""
 
-#: src/Setup/SetupPage.php:475
+#: src/Setup/SetupPage.php:544
 msgid "One window per method to start with: the days, the hours and how many orders each slot takes. Days that already have hours keep them. Add more windows, such as shorter Sunday hours, on the Slot rules screen."
 msgstr ""
 
 #. translators: 1: weekday, 2: opening time, 3: closing time, 4: slot length in minutes, 5: orders per slot.
-#: src/Setup/SetupPage.php:487
+#: src/Setup/SetupPage.php:556
 #, php-format
 msgid "%1$s %2$s–%3$s (%4$d-minute slots, %5$d orders each)"
 msgstr ""
 
-#: src/Setup/SetupPage.php:489
+#: src/Setup/SetupPage.php:558
 msgid "Hours you have:"
 msgstr ""
 
 #. translators: %s: Delivery or Pickup.
-#: src/Setup/SetupPage.php:494
+#: src/Setup/SetupPage.php:563
 #, php-format
 msgid "%s days"
 msgstr ""
 
-#: src/Setup/SetupPage.php:495
+#: src/Setup/SetupPage.php:564
 #: src/Slots/Admin/AdminStrings.php:55
 msgid "Days"
 msgstr ""
 
-#: src/Setup/SetupPage.php:501
+#: src/Setup/SetupPage.php:570
 #: src/Slots/Admin/AdminStrings.php:63
 msgid "Opens"
 msgstr ""
 
-#: src/Setup/SetupPage.php:502
+#: src/Setup/SetupPage.php:571
 #: src/Slots/Admin/AdminStrings.php:52
 msgid "Closes"
 msgstr ""
 
-#: src/Setup/SetupPage.php:503
+#: src/Setup/SetupPage.php:572
 #: src/Slots/Admin/AdminStrings.php:70
 msgid "Slot length (minutes)"
 msgstr ""
 
-#: src/Setup/SetupPage.php:504
+#: src/Setup/SetupPage.php:573
 #: src/Slots/Admin/AdminStrings.php:64
 msgid "Orders per slot"
 msgstr ""
 
-#: src/Setup/SetupPage.php:504
-msgid "A full slot is no longer offered at checkout."
+#: src/Setup/SetupPage.php:573
+msgid "A full slot shows as Full at checkout and can no longer be chosen."
 msgstr ""
 
-#: src/Setup/SetupPage.php:515
+#: src/Setup/SetupPage.php:584
 msgid "Where do you deliver?"
 msgstr ""
 
-#: src/Setup/SetupPage.php:517
+#: src/Setup/SetupPage.php:586
 msgid "Delivery is off, so there is no area to set. Skip this step, or switch delivery on first."
 msgstr ""
 
-#: src/Setup/SetupPage.php:522
+#: src/Setup/SetupPage.php:591
 msgid "Delivery is offered only inside this area. With no postcodes, it is offered wherever the shipping zone reaches."
 msgstr ""
 
-#: src/Setup/SetupPage.php:524
+#: src/Setup/SetupPage.php:593
 msgid "Area by"
 msgstr ""
 
-#: src/Setup/SetupPage.php:525
-#: src/Setup/SetupPage.php:530
+#: src/Setup/SetupPage.php:594
+#: src/Setup/SetupPage.php:599
 #: src/Slots/Admin/AdminStrings.php:113
 #: src/Slots/Admin/SettingsLabels.php:89
 msgid "Postcodes"
 msgstr ""
 
-#: src/Setup/SetupPage.php:526
+#: src/Setup/SetupPage.php:595
 #: src/Slots/Admin/AdminStrings.php:107
 #: src/Slots/Admin/SettingsLabels.php:120
 msgid "Distance from the store"
 msgstr ""
 
-#: src/Setup/SetupPage.php:532
+#: src/Setup/SetupPage.php:601
 msgid "One per line, as in WooCommerce shipping zones: BS1 4DJ, a wildcard like BS1*, or a range like 90210...90299."
 msgstr ""
 
-#: src/Setup/SetupPage.php:534
+#: src/Setup/SetupPage.php:603
 #: src/Slots/Admin/AdminStrings.php:116
 msgid "Distance (km)"
 msgstr ""
 
-#: src/Setup/SetupPage.php:537
+#: src/Setup/SetupPage.php:606
 msgid "Store location (latitude, longitude)"
 msgstr ""
 
-#: src/Setup/SetupPage.php:539
-msgid "Needed for a distance area. Customers share their location in the browser at checkout; no map service is used."
+#: src/Setup/SetupPage.php:608
+msgid "Needed for a distance area. To find it, open your store in any map app, press and hold (or right-click) on it, and copy the two numbers shown, like 51.4545,-2.5879. Customers share their location in the browser at checkout; no map service is used."
+msgstr ""
+
+#: src/Setup/SetupPage.php:609
+msgid "At the store now? The Delivery area screen can fill it in from this device's location."
+msgstr ""
+
+#: src/Setup/SetupPage.php:611
+msgid "Open Delivery area"
 msgstr ""
 
 #. translators: %s: currency symbol.
-#: src/Setup/SetupPage.php:542
+#: src/Setup/SetupPage.php:614
 #, php-format
 msgid "Delivery fee (%s)"
 msgstr ""
 
 #. translators: %s: currency symbol.
-#: src/Setup/SetupPage.php:544
+#: src/Setup/SetupPage.php:616
 #, php-format
 msgid "Minimum order (%s)"
 msgstr ""
 
-#: src/Setup/SetupPage.php:546
+#: src/Setup/SetupPage.php:618
 #: src/Slots/Admin/AdminStrings.php:111
 #: src/Slots/Admin/SettingsLabels.php:93
 msgid "0 means no minimum."
 msgstr ""
 
-#: src/Setup/SetupPage.php:556
+#: src/Setup/SetupPage.php:628
 msgid "Your packers and drivers"
 msgstr ""
 
-#: src/Setup/SetupPage.php:559
+#: src/Setup/SetupPage.php:632
 msgid "Staff pack orders, hand over pickups and deliver in the Operator App, on a tablet or phone:"
 msgstr ""
 
-#: src/Setup/SetupPage.php:563
+#: src/Setup/SetupPage.php:636
+msgid "Staff pack orders, hand over pickups and deliver in the Operator App, on a tablet or phone."
+msgstr ""
+
+#: src/Setup/SetupPage.php:639
 msgid "Give existing users a role here; the role is added beside the ones they have. To add someone new, create their user first under Users → Add New, then come back."
 msgstr ""
 
-#: src/Setup/SetupPage.php:564
+#: src/Setup/SetupPage.php:640
 msgid "Staff already set up:"
 msgstr ""
 
-#: src/Setup/SetupPage.php:566
+#: src/Setup/SetupPage.php:642
 msgid "Only an administrator can give users a role. Skip this step, or ask your administrator."
 msgstr ""
 
-#: src/Setup/SetupPage.php:575
+#: src/Setup/SetupPage.php:651
 msgid "User"
 msgstr ""
 
-#: src/Setup/SetupPage.php:575
+#: src/Setup/SetupPage.php:651
 msgid "Role"
 msgstr ""
 
 #. translators: %d: row number.
-#: src/Setup/SetupPage.php:578
+#: src/Setup/SetupPage.php:654
 #, php-format
 msgid "Person %d"
 msgstr ""
 
-#: src/Setup/SetupPage.php:580
+#: src/Setup/SetupPage.php:656
 msgid "Choose a user"
 msgstr ""
 
-#: src/Setup/SetupPage.php:580
+#: src/Setup/SetupPage.php:656
 msgid "user"
 msgstr ""
 
-#: src/Setup/SetupPage.php:582
+#: src/Setup/SetupPage.php:658
 msgid "role"
 msgstr ""
 
-#: src/Setup/SetupPage.php:586
+#: src/Setup/SetupPage.php:662
 msgid "Packers see the Today board, print pick lists and hand over pickups. Drivers see the day's deliveries and mark them delivered. Store managers also change slots and close the day."
 msgstr ""
 
-#: src/Setup/SetupPage.php:595
+#: src/Setup/SetupPage.php:671
 msgid "Try it with a demo store"
 msgstr ""
 
-#: src/Setup/SetupPage.php:597
+#: src/Setup/SetupPage.php:673
 msgid "The demo store is loaded: its products, the weekly hours it added and its orders are on your site. Remove it before you take real orders; your own products, hours and orders stay."
 msgstr ""
 
-#: src/Setup/SetupPage.php:598
+#: src/Setup/SetupPage.php:674
+msgid "Try it now: the Today board in the Operator App shows today's demo orders by slot, and a test order shows the time slots at checkout (choose Delivery or Pickup there)."
+msgstr ""
+
+#: src/Setup/SetupPage.php:676
+msgid "Open the Today board"
+msgstr ""
+
+#: src/Setup/SetupPage.php:682
 msgid "Remove the demo store, permanently"
 msgstr ""
 
-#: src/Setup/SetupPage.php:601
+#: src/Setup/SetupPage.php:685
 msgid "Load a demo store for your store type: six products, weekly hours for any method that has none, and about twenty orders for today and tomorrow at every stage (new, packing, packed, ready, out, collected and delivered, one paid in cash on delivery), so you can try the Today board, pick lists, handover and the driver view. It sends no email, and you can remove it in one step later; your own data stays."
 msgstr ""
 
-#: src/Setup/SetupPage.php:602
-msgid "Loading takes up to a minute: keep this page open until the next step appears."
+#: src/Setup/SetupPage.php:686
+msgid "If Delivery or Pickup is in no shipping zone yet, the demo adds it to the zone that covers your store's address, so real customers can see it at checkout. Removing the demo takes it out again, unless you finished setup first."
 msgstr ""
 
-#: src/Setup/SetupPage.php:603
-msgid "Load the demo store"
+#: src/Setup/SetupPage.php:687
+msgid "Loading takes up to a minute: keep this page open until the page reloads."
 msgstr ""
 
-#: src/Setup/SetupPage.php:610
+#: src/Setup/SetupPage.php:689
+msgid "Only a user who can add products can load the demo store. Skip this step, or ask your administrator."
+msgstr ""
+
+#: src/Setup/SetupPage.php:700
 msgid "Check and finish"
 msgstr ""
 
-#: src/Setup/SetupPage.php:612
-msgid "When every check is ready, customers choose a slot at checkout. Finish now and fix the rest later if you like."
+#: src/Setup/SetupPage.php:704
+msgid "Everything is in place: customers can choose a delivery or pickup time at checkout. Finish setup, then place a test order."
 msgstr ""
 
-#: src/Setup/SetupPage.php:621
-msgid "You are ready to take orders for a time"
+#: src/Setup/SetupPage.php:704
+msgid "Fix these so customers can choose a time at checkout. You can also finish now and fix them later: they stay listed under Dispatch → Overview."
 msgstr ""
 
-#: src/Setup/SetupPage.php:625
+#: src/Setup/SetupPage.php:714
+msgid "Customers can now choose a delivery or pickup time at checkout"
+msgstr ""
+
+#: src/Setup/SetupPage.php:714
+msgid "Setup is saved, but a few things are still missing"
+msgstr ""
+
+#: src/Setup/SetupPage.php:718
+msgid "Staff work from the Operator App, on a tablet or phone: they see each slot's orders, pack them, hand over pickups and mark deliveries done."
+msgstr ""
+
+#: src/Setup/SetupPage.php:724
 msgid "Place a test order from your shop"
 msgstr ""
 
-#: src/Setup/SetupPage.php:627
-msgid "Open the Operator App"
+#: src/Setup/SetupPage.php:724
+msgid "At checkout, choose Delivery or Pickup to see the time slots."
 msgstr ""
 
-#: src/Setup/SetupPage.php:628
+#: src/Setup/SetupPage.php:726
 msgid "Go to the Dispatch overview"
 msgstr ""
 
-#: src/Setup/SetupPage.php:629
+#: src/Setup/SetupPage.php:727
 msgid "Run the setup again"
 msgstr ""
 
+#. translators: %s: "Delivery", "Pickup" or both.
+#: src/Setup/SetupPage.php:752
+#, php-format
+msgid "Shipping zone for %s:"
+msgstr ""
+
+#: src/Setup/SetupPage.php:755
+msgid "Choose a zone"
+msgstr ""
+
+#: src/Setup/SetupPage.php:760
+msgid "Add to this zone"
+msgstr ""
+
+#: src/Setup/SetupPage.php:761
+msgid "Checkout offers delivery and pickup only to addresses in a zone that holds them. Choose the zone that covers your customers, usually the one with your store's own address."
+msgstr ""
+
+#: src/Setup/SetupPage.php:775
+msgid "Other shipping methods in your zones"
+msgstr ""
+
+#: src/Setup/SetupPage.php:776
+msgid "Customers see time slots only after they choose Delivery or Pickup at checkout. Orders using these other methods get no time slot:"
+msgstr ""
+
+#: src/Setup/SetupPage.php:787
+msgid "Open this zone"
+msgstr ""
+
+#. translators: %d: how many more shipping zones.
+#: src/Setup/SetupPage.php:793
+#, php-format
+msgid "And %d more zone."
+msgid_plural "And %d more zones."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Setup/SetupPage.php:796
+msgid "You offer pickup only: the Checkout block never chooses pickup by itself while another shipping method is offered, so customers must choose Pickup to see the pickup times. Switch the other methods off in these zones if every order should be a pickup."
+msgstr ""
+
 #. translators: %d: how many more.
-#: src/Setup/SetupPage.php:720
+#: src/Setup/SetupPage.php:888
 #, php-format
 msgid "and %d more"
 msgid_plural "and %d more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Setup/SetupPage.php:760
+#: src/Setup/SetupPage.php:928
 msgid "Skip for now"
 msgstr ""
 
-#: src/Setup/SetupPage.php:762
+#: src/Setup/SetupPage.php:930
 msgid "Finish setup"
 msgstr ""
 
-#: src/Setup/SetupPage.php:762
+#: src/Setup/SetupPage.php:930
 msgid "Save and continue"
 msgstr ""
 
 #. translators: 1: windows added, 2: days kept as they were.
-#: src/Setup/SetupPage.php:775
+#: src/Setup/SetupPage.php:943
 #, php-format
 msgid "Saved: %1$d window added; %2$d days already had hours and kept them."
 msgid_plural "Saved: %1$d windows added; %2$d days already had hours and kept them."
@@ -2148,7 +2394,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: windows added.
-#: src/Setup/SetupPage.php:778
+#: src/Setup/SetupPage.php:946
 #, php-format
 msgid "Saved: %d window added."
 msgid_plural "Saved: %d windows added."
@@ -2156,64 +2402,64 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: list of step names.
-#: src/Setup/SetupPage.php:792
+#: src/Setup/SetupPage.php:960
 #, php-format
 msgid "Finish these steps first: %s."
 msgstr ""
 
-#: src/Setup/SetupPage.php:794
+#: src/Setup/SetupPage.php:962
 msgid "You are not allowed to change this step."
 msgstr ""
 
-#: src/Setup/SetupPage.php:796
+#: src/Setup/SetupPage.php:964
 msgid "This step cannot be skipped."
 msgstr ""
 
-#: src/Setup/SetupPage.php:803
+#: src/Setup/SetupPage.php:971
 msgid "Choose what kind of store it is."
 msgstr ""
 
-#: src/Setup/SetupPage.php:804
+#: src/Setup/SetupPage.php:972
 msgid "Choose at least one day for each method you offer, or add hours on the Slot rules screen."
 msgstr ""
 
-#: src/Setup/SetupPage.php:805
+#: src/Setup/SetupPage.php:973
 msgid "Each window needs an opening time before its closing time, with room for at least one slot."
 msgstr ""
 
-#: src/Setup/SetupPage.php:806
+#: src/Setup/SetupPage.php:974
 msgid "Enter a slot length from 15 to 480 minutes."
 msgstr ""
 
-#: src/Setup/SetupPage.php:807
+#: src/Setup/SetupPage.php:975
 msgid "Enter the orders per slot as a whole number from 1 to 1000."
 msgstr ""
 
-#: src/Setup/SetupPage.php:808
+#: src/Setup/SetupPage.php:976
 msgid "One of the postcodes is not valid. Use a postcode, a wildcard like BS1* or a range like 90210...90299."
 msgstr ""
 
-#: src/Setup/SetupPage.php:809
+#: src/Setup/SetupPage.php:977
 msgid "Enter a distance from 0.1 to 100 km."
 msgstr ""
 
-#: src/Setup/SetupPage.php:810
+#: src/Setup/SetupPage.php:978
 msgid "A distance area needs the store's location as latitude, longitude, like 51.4545,-2.5879."
 msgstr ""
 
-#: src/Setup/SetupPage.php:811
+#: src/Setup/SetupPage.php:979
 msgid "Enter amounts as numbers, like 3 or 2.50."
 msgstr ""
 
-#: src/Setup/SetupPage.php:812
+#: src/Setup/SetupPage.php:980
 msgid "Enter whole numbers within the limits shown."
 msgstr ""
 
-#: src/Setup/SetupPage.php:813
+#: src/Setup/SetupPage.php:981
 msgid "Choose a user and a role on each row you fill in."
 msgstr ""
 
-#: src/Setup/SetupPage.php:814
+#: src/Setup/SetupPage.php:982
 msgid "Some fields were not valid. Check them and save again."
 msgstr ""
 
@@ -2514,10 +2760,6 @@ msgstr ""
 
 #: src/Slots/Admin/Screens.php:44
 msgid "Closures"
-msgstr ""
-
-#: src/Slots/Admin/Screens.php:46
-msgid "Settings"
 msgstr ""
 
 #: src/Slots/Admin/Screens.php:90

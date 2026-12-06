@@ -15,8 +15,8 @@ use LogicWeft\Dispatch\Setup\SetupPage;
 
 /**
  * A single dismissible "set up delivery and pickup" notice after activation, shown only on the Dashboard, Plugins,
- * WooCommerce and plugin screens, until dismissed or setup is finished. It links to the setup wizard. Nothing else
- * nags.
+ * WooCommerce and plugin screens, until dismissed or setup is finished. It links to the setup wizard and to the
+ * wizard's demo store step. Nothing else nags.
  */
 final class ActivationNotice {
 
@@ -42,10 +42,12 @@ final class ActivationNotice {
 		$start   = SetupPage::url();
 		wp_admin_notice(
 			sprintf(
-				'%1$s <a href="%2$s">%3$s</a> · <a href="%4$s">%5$s</a>',
-				esc_html__( 'LogicWeft Dispatch is active. Set your delivery and pickup slots to start taking orders for a time.', 'logicweft-dispatch' ),
+				'%1$s <a href="%2$s">%3$s</a> · <a href="%4$s">%5$s</a> · <a href="%6$s">%7$s</a>',
+				esc_html__( 'LogicWeft Dispatch is active, but customers cannot choose a delivery or pickup time yet. Set it up in under 10 minutes, or try it with a demo store first.', 'logicweft-dispatch' ),
 				esc_url( $start ),
 				esc_html__( 'Set up delivery and pickup', 'logicweft-dispatch' ),
+				esc_url( SetupPage::url( 'demo' ) ),
+				esc_html__( 'Try a demo store', 'logicweft-dispatch' ),
 				esc_url( $dismiss ),
 				esc_html__( 'Dismiss', 'logicweft-dispatch' )
 			),

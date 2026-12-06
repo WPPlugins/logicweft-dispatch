@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace LogicWeft\Dispatch\Setup\Steps;
 
 use LogicWeft\Dispatch\Admin\ActivationNotice;
+use LogicWeft\Dispatch\Demo\ZonePart;
 use LogicWeft\Dispatch\Install\Roles;
 use LogicWeft\Dispatch\Settings\Settings;
 use LogicWeft\Dispatch\Setup\Checks;
@@ -18,7 +19,9 @@ use LogicWeft\Dispatch\Vendor\WcOpsCore\Setup\SetupStep;
 
 /**
  * The last step: the checks again and the links to try it. Saving finishes setup (the core's SetupProgress) once
- * the required steps are done, and puts the activation notice away, since it only points here.
+ * the required steps are done, and puts the activation notice away, since it only points here. Delivery and Pickup
+ * that the demo store put in a zone become the owner's (Demo\ZonePart::keep()), so removing the demo later leaves
+ * them at checkout.
  */
 final class FinishStep implements SetupStep {
 
@@ -68,12 +71,13 @@ final class FinishStep implements SetupStep {
 	}
 
 	/**
-	 * Finishes setup.
+	 * Finishes setup, and keeps the shipping zone methods the demo added.
 	 *
 	 * @param AuditContext         $context Context.
 	 * @param array<string, mixed> $data    Sanitized data.
 	 */
 	public function save( AuditContext $context, array $data ): void {
 		delete_option( ActivationNotice::OPTION );
+		ZonePart::keep();
 	}
 }

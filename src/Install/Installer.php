@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace LogicWeft\Dispatch\Install;
 
 use LogicWeft\Dispatch\Admin\ActivationNotice;
+use LogicWeft\Dispatch\Admin\ActivationRedirect;
+use LogicWeft\Dispatch\Admin\ReviewPrompt;
 use LogicWeft\Dispatch\Settings\Settings;
 
 /**
@@ -31,13 +33,18 @@ final class Installer {
 	public const AS_GROUP = 'lwdispatch';
 
 	/**
-	 * Activation hook: tables, roles, and the one activation notice flag.
+	 * Activation hook: tables, roles, the one activation notice flag, the flag that sends the next admin screen to
+	 * the setup wizard once (Admin\ActivationRedirect), and the start of the review request's 14 days.
+	 *
+	 * @param mixed $network_wide Whether the plugin is being activated for the whole network.
 	 */
-	public static function activate(): void {
+	public static function activate( $network_wide = false ): void {
 		if ( ! self::install() ) {
 			return; // InstallNotice explains it; activation itself prints nothing.
 		}
 		add_option( ActivationNotice::OPTION, 1, '', false );
+		ActivationRedirect::flag( true === $network_wide );
+		ReviewPrompt::start_clock();
 		/**
 		 * After LogicWeft Dispatch is activated and its tables exist.
 		 *
@@ -71,6 +78,11 @@ final class Installer {
 			self::install();
 		}
 		Roles::maybe_upgrade();
+		// A site updated from 1.1.0 or earlier starts the review request's 14 days on its first admin screen after the
+		// update, unless it has a start already; checked once per version.
+		if ( is_admin() && ! wp_doing_ajax() ) {
+			ReviewPrompt::maybe_start_clock();
+		}
 	}
 
 	/**

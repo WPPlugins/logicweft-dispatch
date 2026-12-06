@@ -13,14 +13,16 @@ use LogicWeft\Dispatch\Domain\Method;
 use LogicWeft\Dispatch\Settings\Settings;
 use LogicWeft\Dispatch\Slots\SlotRuleRepository;
 use LogicWeft\Dispatch\Woo\Methods;
+use WC_Countries;
 use WC_Shipping_Zone;
 use WC_Shipping_Zones;
 
 /**
- * After the core's site checks: whether customers can choose a slot yet — weekly hours (active slot rules) for each
- * method that is on, and each such method added to a WooCommerce shipping zone (checkout offers only methods in the
- * customer's zone). Plus, for information, whether WooCommerce's own Local Pickup is on beside Dispatch pickup:
- * orders picked up through it get no slot (D-006).
+ * After the core's site checks: whether customers can choose a slot yet — WooCommerce shipping switched on, weekly
+ * hours (active slot rules) for each method that is on, and each such method added to a WooCommerce shipping zone
+ * (checkout offers only methods in the customer's zone). Plus, for information, whether WooCommerce's own Local
+ * Pickup is on beside Dispatch pickup: orders picked up through it get no slot (D-006). A method only enters a zone
+ * the owner chose (D-063): the wizard and the "Add to this zone" form suggest the zone of the store's own address.
  */
 final class Checks {
 
@@ -32,6 +34,13 @@ final class Checks {
 	public static function store(): array {
 		$checks = array();
 		$rules  = new SlotRuleRepository();
+		if ( ! self::shipping_enabled() ) {
+			$checks[] = array(
+				'id'   => 'shipping',
+				'ok'   => false,
+				'data' => array(),
+			);
+		}
 		foreach ( self::enabled() as $method ) {
 			$count    = count( $rules->active( $method ) );
 			$checks[] = array(
@@ -108,6 +117,118 @@ final class Checks {
 			}
 		}
 		return $names;
+	}
+
+	/**
+	 * Whether WooCommerce offers shipping at all: with "Disable shipping & shipping calculations" chosen under
+	 * WooCommerce → Settings → General, checkout shows no shipping method, so no delivery or pickup either.
+	 */
+	public static function shipping_enabled(): bool {
+		return ! function_exists( 'wc_shipping_enabled' ) || wc_shipping_enabled();
+	}
+
+	/**
+	 * The methods that are on but in no shipping zone.
+	 *
+	 * @return Method[]
+	 */
+	public static function without_zone(): array {
+		return array_values( array_filter( self::enabled(), static fn( Method $method ): bool => array() === self::zones_with( $method ) ) );
+	}
+
+	/**
+	 * The zone of the store's own address (0 when no zone covers it).
+	 */
+	public static function store_zone_id(): int {
+		if ( ! class_exists( WC_Shipping_Zones::class ) || ! function_exists( 'WC' ) ) {
+			return 0;
+		}
+		$countries = WC()->countries;
+		if ( ! $countries instanceof WC_Countries ) {
+			return 0; // Before WooCommerce has loaded its countries.
+		}
+		$zone = WC_Shipping_Zones::get_zone_matching_package(
+			array(
+				'destination' => array(
+					'country'  => $countries->get_base_country(),
+					'state'    => $countries->get_base_state(),
+					'postcode' => $countries->get_base_postcode(),
+				),
+			)
+		);
+		return (int) $zone->get_id();
+	}
+
+	/**
+	 * The zone to suggest for the methods: the one that covers the store's address. "Locations not covered by your
+	 * other zones" (0) is suggested only when the store has no other zone, as it then covers every address; null
+	 * when the owner has zones and none covers the store.
+	 */
+	public static function suggested_zone(): ?int {
+		$zone = self::store_zone_id();
+		if ( 0 !== $zone ) {
+			return $zone;
+		}
+		return 1 === count( self::zones() ) ? 0 : null;
+	}
+
+	/**
+	 * The link to a zone's methods under WooCommerce → Settings → Shipping.
+	 *
+	 * @param int $zone_id Zone id.
+	 */
+	public static function zone_url( int $zone_id ): string {
+		return admin_url( 'admin.php?page=wc-settings&tab=shipping&zone_id=' . $zone_id );
+	}
+
+	/**
+	 * The other shipping methods switched on in each zone: orders that use them get no slot, and checkout shows the
+	 * slot picker only once the customer chooses Delivery or Pickup.
+	 *
+	 * @param bool $with_dispatch Only the zones that hold a Dispatch method.
+	 * @return array<int, array{name: string, methods: string[], url: string}> By zone id.
+	 */
+	public static function other_methods( bool $with_dispatch ): array {
+		if ( ! class_exists( WC_Shipping_Zone::class ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( self::zones() as $id => $name ) {
+			$ours   = false;
+			$others = array();
+			foreach ( ( new WC_Shipping_Zone( $id ) )->get_shipping_methods( true ) as $instance ) {
+				if ( in_array( $instance->id, array( Methods::DELIVERY, Methods::PICKUP ), true ) ) {
+					$ours = true;
+					continue;
+				}
+				$title    = trim( wp_strip_all_tags( (string) $instance->get_title() ) );
+				$others[] = '' === $title ? (string) $instance->get_method_title() : $title;
+			}
+			if ( array() !== $others && ( $ours || ! $with_dispatch ) ) {
+				$out[ $id ] = array(
+					'name'    => $name,
+					'methods' => $others,
+					'url'     => self::zone_url( $id ),
+				);
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Adds every method that is on and in no zone yet to a zone the owner chose. Returns the methods added.
+	 *
+	 * @param int $zone_id Zone id.
+	 * @return Method[]
+	 */
+	public static function add_missing_to_zone( int $zone_id ): array {
+		$added = array();
+		foreach ( self::without_zone() as $method ) {
+			if ( null !== self::add_to_zone( $zone_id, $method ) ) {
+				$added[] = $method;
+			}
+		}
+		return $added;
 	}
 
 	/**

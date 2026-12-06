@@ -15,6 +15,7 @@ use DateTimeZone;
 use LogicWeft\Dispatch\Cli\Commands;
 use LogicWeft\Dispatch\Demo\CatalogPart;
 use LogicWeft\Dispatch\Demo\OrdersPart;
+use LogicWeft\Dispatch\Demo\ZonePart;
 use LogicWeft\Dispatch\Install\Roles;
 use LogicWeft\Dispatch\Install\Schema;
 use LogicWeft\Dispatch\Requirements;
@@ -34,8 +35,8 @@ use LogicWeft\Dispatch\Vendor\WcOpsCore\Setup\Wizard;
 
 /**
  * Builds the core's wizard and demo runner for the store (as LogicWeft Studio does): steps store, methods, hours,
- * area, staff, demo and finish (the final one), add-on steps through `lwdispatch_setup_steps`; demo parts catalog
- * and orders through `lwdispatch_demo_parts`. The slot rules, settings and capacity guard run their own
+ * area, staff, demo and finish (the final one), add-on steps through `lwdispatch_setup_steps`; demo parts zone,
+ * catalog and orders through `lwdispatch_demo_parts`. The slot rules, settings and capacity guard run their own
  * transactions and fire their hooks after their own commit, so the core's transaction callable runs the callback as
  * it is; a failed demo part is undone by the runner from what it recorded.
  */
@@ -120,7 +121,7 @@ final class Setup {
 		self::$demo ??= new DemoRunner(
 			self::PREFIX,
 			static function (): array {
-				$parts = array( new CatalogPart(), new OrdersPart() );
+				$parts = array( new ZonePart(), new CatalogPart(), new OrdersPart() );
 				/**
 				 * Demo parts (LogicWeft\Dispatch\Vendor\WcOpsCore\Demo\DemoPart) in seeding order; add-ons append theirs after these.
 				 * Parts are removed in reverse order.

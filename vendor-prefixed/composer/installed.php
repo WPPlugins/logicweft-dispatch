@@ -4,7 +4,7 @@
     'name' => 'logicweft/logicweft-dispatch',
     'pretty_version' => 'dev-main',
     'version' => 'dev-main',
-    'reference' => '359df67700d2dc9a207ecb3f149155a5f701f120',
+    'reference' => 'c37eb1ab5bcac5d241c08641443cc7591db1b2cd',
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 

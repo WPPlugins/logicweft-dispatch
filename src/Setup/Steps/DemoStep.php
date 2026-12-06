@@ -19,6 +19,11 @@ use LogicWeft\Dispatch\Vendor\WcOpsCore\Setup\SetupStep;
 final class DemoStep implements SetupStep {
 
 	/**
+	 * Loading the demo adds products and orders.
+	 */
+	public const CAPABILITY = 'publish_products';
+
+	/**
 	 * Step id.
 	 */
 	public function id(): string {
@@ -29,7 +34,7 @@ final class DemoStep implements SetupStep {
 	 * Capability on top of the setup one (the demo adds products and orders).
 	 */
 	public function capability(): string {
-		return 'publish_products';
+		return self::CAPABILITY;
 	}
 
 	/**

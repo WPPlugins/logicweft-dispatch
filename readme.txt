@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.1
 WC requires at least: 9.5
 WC tested up to: 11.3
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,13 +14,13 @@ Delivery and pickup time slots at checkout with real capacity, a packing board, 
 
 == Description ==
 
-LogicWeft Dispatch is for local stores that deliver in town or offer click and collect: grocers, bakeries, florists, butchers, meal-prep kitchens, pharmacies and gift shops, anywhere in the world. Customers choose a delivery or pickup time slot at checkout, staff pack and hand over orders by slot from a tablet, drivers see the day's deliveries on a phone, and the owner closes the day with cash on delivery that matches WooCommerce.
+LogicWeft Dispatch is for local stores that deliver in town or offer click and collect: grocers, greengrocers, farm shops, bakeries, florists, butchers, meal-prep kitchens, pharmacies and gift shops, anywhere in the world. Customers choose a delivery date and time slot, or a pickup time slot, at checkout. Staff pack and hand over orders by slot from a tablet, delivery drivers see the day's deliveries on a phone, and the owner closes the day with cash on delivery that matches WooCommerce.
 
 Every order stays a normal WooCommerce order, so your payment gateways, taxes, coupons, emails, reports and other plugins keep working. Nothing is locked, there is no monthly fee, and no data leaves your site.
 
 Try it first at [Mill Lane Bakery & Grocer](https://dispatch-demo.logicweft.com/), the live demo store: order with a pickup or delivery slot, then open the Operator App as the owner, a packer or a driver. It resets every night.
 
-= Delivery and pickup time slots at checkout =
+= Delivery time slots and pickup time slots at checkout =
 * A slot picker in the Checkout block and the classic checkout: the customer chooses delivery or pickup, then a day and a time
 * Slots that are really free: each slot takes a set number of orders, and two customers can never take the last place at the same moment
 * The chosen place is held for a few minutes while the customer pays, and given back if they don't
@@ -41,7 +41,7 @@ Try it first at [Mill Lane Bakery & Grocer](https://dispatch-demo.logicweft.com/
 = The Operator App for staff and drivers =
 * A web app at yoursite.com/dispatch-app/ that installs to a tablet or phone home screen
 * Today board: the day's slots with their orders, New → Packing → Packed → Ready or Out → Collected or Delivered in one tap, a sound for new orders, and alerts for overbooked slots, slot conflicts and orders without a slot
-* Pick lists per slot (totals per product) and packing slips, printed from the browser, with "Print again" for anything not marked printed
+* Pick lists per slot (a packing list with totals per product) and packing slips, printed from the browser, with "Print again" for anything not marked printed
 * Handover by QR code, 4-digit code or name
 * A driver view: today's deliveries in slot order, tap to call, open the address in the phone's maps app, mark delivered with the cash collected, or mark a failed delivery
 * Keeps status changes when the Wi-Fi drops and sends them when it is back; slots are never booked offline
@@ -51,7 +51,7 @@ Try it first at [Mill Lane Bakery & Grocer](https://dispatch-demo.logicweft.com/
 * Store owner, store manager, packer and driver roles, each seeing only what it needs
 * The slot on the order everywhere: the order received page, emails, My Account, the admin order screen (move an order to another slot) and the orders list, with a slot-date filter
 * "Ready for pickup" and "Out for delivery" emails as WooCommerce emails, held back during quiet hours
-* A setup wizard with starting values for a grocery, bakery, florist, butcher or meal-prep kitchen, and an optional demo store
+* A setup wizard with starting values for a grocery (greengrocers and farm shops too), bakery, florist, butcher or meal-prep kitchen, and a demo store you can load in one click to try everything first
 * WP-CLI commands for the demo store and maintenance
 * Privacy tools: personal data export and erasure, and suggested privacy policy text
 * Works with HPOS and the older order storage, the Cart and Checkout blocks and the classic checkout
@@ -64,15 +64,47 @@ A separate paid add-on, sold on logicweft.com, is for stores that want to charge
 == Installation ==
 
 1. Install and activate WooCommerce 9.5 or later.
-2. Install LogicWeft Dispatch from Plugins → Add New, or upload the zip under Plugins → Add New → Upload Plugin, and activate it.
-3. Open Dispatch → Set up and follow the steps: your store type, delivery and pickup, weekly hours and your delivery area. It takes under 10 minutes, and you can load a demo store to try everything first.
-4. Staff open the Operator App at yoursite.com/dispatch-app/ on a tablet or phone and sign in with their WordPress account.
+2. Install LogicWeft Dispatch from Plugins → Add New, or upload the zip under Plugins → Add New → Upload Plugin, and activate it. You are taken to Dispatch → Set up, which is also in the Dispatch menu.
+3. Follow the steps: your store type, delivery and pickup, weekly hours and your delivery area. In the "Delivery and pickup" step, choose the WooCommerce shipping zone that covers your customers: checkout offers delivery and pickup only in a zone that holds them. It takes under 10 minutes, and you can load a demo store to try everything first.
+4. Place a test order and choose Delivery or Pickup at checkout to see the time slots.
+5. Staff open the Operator App at yoursite.com/dispatch-app/ on a tablet or phone (Dispatch → Operator App in wp-admin) and sign in with their WordPress account. The Operator App needs any permalink setting except Plain.
 
 == Frequently Asked Questions ==
 
 = Is there a demo? =
 
 Yes. [Mill Lane Bakery & Grocer](https://dispatch-demo.logicweft.com/) is a live demo store running this plugin. Order anything and choose a pickup time, or a delivery time with a Bristol postcode such as BS8 1QU (no payment is taken and no email is sent). Then log in at /dispatch-app/ as demo-owner, demo-packer or demo-driver (the password is the same as the username) to see the Operator App. The demo also runs LogicWeft Dispatch Pro, so it shows delivery zones, slot fees, product rules, standing orders and driver runs too; everything else is in this free plugin. It resets every night.
+
+= Is it free? =
+
+Yes. LogicWeft Dispatch is free on WordPress.org, with no limits on orders, slots, staff or drivers and no monthly fee. It takes no commission or fee on your orders. Per-slot limits, the packing board (the Operator App's Today board), QR handover, the driver view and the Checkout block slot picker are all in this free plugin.
+
+= What does LogicWeft Dispatch Pro add, and do I need it? =
+
+You don't need it for anything described here. Pro is a separate, paid plugin for stores that want to charge for slots or run several drivers: paid and express slots, delivery zones with their own fees, a driver app with assigned runs and proof of delivery, and product rules.
+
+= What do I need to run it? =
+
+WordPress 6.6 or later, PHP 8.1 or later and WooCommerce 9.5 or later, with WooCommerce shipping switched on. The Operator App needs any permalink setting except Plain. No other plugin, service or account is needed.
+
+= How do customers pay? =
+
+Through your own WooCommerce payment methods, as with any other order. Dispatch does not take payments itself. For cash on delivery, drivers record the cash they collect, and day close checks it against what was expected.
+
+= Can I limit orders per time slot? =
+
+Yes. Every slot has its own limit: you set how many orders each slot takes, for delivery and for pickup, and a full slot shows as Full at checkout and can no longer be chosen. Two customers can never take the last place at the same moment.
+
+= I don't see time slots at checkout. What should I check? =
+
+1. The customer must choose Delivery or Pickup as the shipping method: the time slots show only for those. Orders using another method, such as a Flat rate, get no time slot.
+2. Delivery and Pickup must be in the WooCommerce shipping zone of the customer's address. Dispatch → Overview lists anything missing, with an "Add to this zone" button.
+3. Each method needs weekly hours (Dispatch → Slot rules).
+4. If you offer pickup only, switch off the other shipping methods in your zones: the Checkout block does not choose pickup by itself while another method is offered.
+
+= Where do I get help? =
+
+Ask in the [support forum on WordPress.org](https://wordpress.org/support/plugin/logicweft-dispatch/). The [delivery date and time slots guide](https://logicweft.com/guides/woocommerce-delivery-date-time-slots) walks through a full setup.
 
 = Does it need WooCommerce? =
 
@@ -144,6 +176,9 @@ For a delivery area by distance, the customer can tap "Use my location". The bro
 = WordPress.org review link (on an admin's click only) =
 The one-time review request on the plugin's own screens has a "Leave a review" link that opens this plugin's review form on WordPress.org (https://wordpress.org/support/plugin/logicweft-dispatch/reviews/) in a new tab only when an admin clicks it, under WordPress.org's own terms; nothing is sent from your site.
 
+= Help and guide links (on an admin's click only) =
+The plugin's row on the Plugins screen links to this plugin's support forum and review form on WordPress.org and to a setup guide on logicweft.com (https://logicweft.com/guides/woocommerce-delivery-date-time-slots); the Overview and setup screens link to the support forum. Each opens in a new tab only when an admin clicks it, under that site's own terms. Nothing is sent from your site and nothing is loaded from those sites.
+
 == Source code and build ==
 
 The JavaScript and CSS in `assets/` are compiled. Their human-readable source ships with the plugin in `apps/`: the checkout slot picker (`apps/checkout`), the Operator App and its service worker (`apps/operator`), the admin screens for slot rules, closures, the delivery area and settings (`apps/admin`), the shared stylesheets (`apps/ui`) and the shared Operator App shell, components and design tokens (`apps/wc-ops-core-ui`), written in TypeScript and React.
@@ -165,6 +200,25 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 * Workbox 7 (MIT) with idb (ISC), in the Operator App's service worker.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: after activating the plugin you are taken to Dispatch → Set up, once.
+* New: Set up (Settings once setup is done), Support, Guides and Rate this plugin links in the plugin's row on the Plugins screen.
+* New: a "Load demo store" button on the first setup step, the demo step and Dispatch → Overview, then "Open the Today board" and "Place a test order" once it is loaded.
+* New: if Delivery or Pickup is in no shipping zone, the demo store adds it to your store's zone; removing the demo takes it out again unless you finished setup first.
+* New: an "Add to this zone" button on Overview and at the end of setup while Delivery or Pickup is in no shipping zone, so checkout can offer them.
+* New: the "Delivery and pickup" step has a "Leave as is" choice and lists the other shipping methods in your zones, whose orders get no time slot.
+* New: a note for pickup-only stores that the Checkout block does not choose pickup by itself while another shipping method is offered.
+* New: the Operator App in the Dispatch menu, and a button to open it on Overview and the finished setup screen.
+* New: a link to the support forum on Overview and every setup screen.
+* New: a hint on finding your store's location for a delivery area by distance.
+* New: an "Update WooCommerce" link when WooCommerce is too old for the plugin.
+* Changed: site checks list only what needs fixing, each with a sentence and a link, including WooCommerce shipping being switched off.
+* Changed: the finished setup screen no longer says you are ready while something is still missing.
+* Changed: the activation notice says customers cannot choose a time yet and offers a demo store.
+* Changed: the review request's 14 days now count from activation (or from this update), and slot orders you mark Completed in WooCommerce count too.
+* Fix: with Plain permalinks, the Operator App links show how to fix that instead of leading to "page not found".
+* Fix: saving the "Delivery and pickup" step again no longer adds Delivery or Pickup to a second shipping zone.
 
 = 1.1.0 =
 * New: a one-time, easy-to-dismiss request for a WordPress.org review after 10 orders are delivered or collected and 14 days of use, shown only on LogicWeft Dispatch's own screens to users who manage its settings, and never while the demo store is loaded. "Maybe later" asks again in 30 days; "Leave a review" and "Don't ask again" end it. It sends nothing and loads nothing from outside your site.
@@ -191,6 +245,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 * Translation template and right-to-left support.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Easier first setup: a one-click demo store, an "Add to this zone" button when Delivery or Pickup is in no shipping zone, site checks that say what to fix, and the Operator App in the Dispatch menu. No database changes.
 
 = 1.1.0 =
 Adds a one-time, easy-to-dismiss request for a WordPress.org review after 10 delivered or collected orders, on the plugin's own screens only.

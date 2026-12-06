@@ -16,8 +16,9 @@ use LogicWeft\Dispatch\Setup\Setup;
 use LogicWeft\Dispatch\Setup\SetupPage;
 
 /**
- * Asks once for a review, after 10 orders delivered or collected and 14 days, on the Dispatch screens only, to users
- * who can manage the settings, and never while the demo store is loaded. One answer per site: "Leave a review" and
+ * Asks once for a review, after 10 orders handed over (delivered or collected in the Operator App, or with a slot and
+ * marked Completed in WooCommerce) and 14 days since activation, on the Dispatch screens only (Overview first among
+ * them), to users who can manage the settings, and never while the demo store is loaded (D-062, amended by D-065). One answer per site: "Leave a review" and
  * "Don't ask again" end it, "Maybe later" waits 30 days. A plain notice with three links to admin-post.php: no
  * JavaScript, no remote request, no tracking.
  */
@@ -26,8 +27,10 @@ final class ReviewPrompt {
 	public const OPTION     = 'lwdispatch_review_prompt';
 	public const FIRST_SEEN = 'lwdispatch_first_seen';
 	public const COUNT      = 'lwdispatch_review_count';
-	public const ACTION     = 'lwdispatch_review_prompt';
-	public const REVIEW_URL = 'https://wordpress.org/support/plugin/logicweft-dispatch/reviews/#new-post';
+	/** The plugin version whose first admin screen checked the start of the 14 days (autoloaded). */
+	public const CLOCK_CHECKED = 'lwdispatch_review_clock';
+	public const ACTION        = 'lwdispatch_review_prompt';
+	public const REVIEW_URL    = 'https://wordpress.org/support/plugin/logicweft-dispatch/reviews/#new-post';
 
 	public const MIN_ORDERS = 10;
 	public const MIN_DAYS   = 14;
@@ -66,7 +69,7 @@ final class ReviewPrompt {
 	 * @param array<string, mixed> $state      The stored answer (`state`, `until`), or empty.
 	 * @param int                  $first_seen When the plugin first ran here (Unix time).
 	 * @param int                  $now        Unix time.
-	 * @param int                  $handed     Orders delivered or collected.
+	 * @param int                  $handed     Orders handed over.
 	 */
 	public static function due( array $state, int $first_seen, int $now, int $handed ): bool {
 		$answer = (string) ( $state['state'] ?? 'pending' );
@@ -223,7 +226,28 @@ final class ReviewPrompt {
 	}
 
 	/**
-	 * When the plugin first ran here; stored the first time it's asked.
+	 * Starts the 14 days, once: on activation, and on the first admin screen after an update for a site that had no
+	 * start yet. A site that has one keeps it. Not autoloaded; read only in wp-admin.
+	 */
+	public static function start_clock(): void {
+		add_option( self::FIRST_SEEN, time(), '', false );
+	}
+
+	/**
+	 * Runs start_clock() once per plugin version, on the first wp-admin screen after an update: CLOCK_CHECKED is
+	 * autoloaded, so on every other request this costs no query (FIRST_SEEN is not autoloaded and is read only here
+	 * and on the Dispatch screens).
+	 */
+	public static function maybe_start_clock(): void {
+		if ( LWDISPATCH_VERSION === get_option( self::CLOCK_CHECKED ) ) {
+			return;
+		}
+		self::start_clock();
+		update_option( self::CLOCK_CHECKED, LWDISPATCH_VERSION, true );
+	}
+
+	/**
+	 * When the 14 days started; stored now if they never did.
 	 *
 	 * @param int $now Unix time.
 	 */
@@ -237,14 +261,14 @@ final class ReviewPrompt {
 	}
 
 	/**
-	 * Orders delivered or collected, counted no further than 500 and cached for 12 hours.
+	 * Orders handed over (Orders::count_handed_over()), counted no further than 500 and cached for 12 hours.
 	 */
 	private static function handed(): int {
 		$cached = get_transient( self::COUNT );
 		if ( false !== $cached ) {
 			return (int) $cached;
 		}
-		$count = Orders::count_delivered_or_collected( self::STEPS[0] );
+		$count = Orders::count_handed_over( self::STEPS[0] );
 		set_transient( self::COUNT, $count, 12 * HOUR_IN_SECONDS );
 		return $count;
 	}
