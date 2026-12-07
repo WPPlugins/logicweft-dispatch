@@ -65,13 +65,13 @@ final class SetupPage {
 	}
 
 	/**
-	 * The wizard's link, optionally at a step.
+	 * The wizard's link, optionally at a step: a plain URL, so save() can redirect to it; escape it for HTML (D-066).
 	 *
 	 * @param string $step Step id, or empty for the first one still to do.
 	 */
 	public static function url( string $step = '' ): string {
 		$url = admin_url( 'admin.php?page=' . self::SLUG );
-		return '' === $step ? $url : wp_nonce_url( add_query_arg( 'step', $step, $url ), self::STEP_NONCE );
+		return '' === $step ? $url : add_query_arg( '_wpnonce', wp_create_nonce( self::STEP_NONCE ), add_query_arg( 'step', $step, $url ) );
 	}
 
 	/**

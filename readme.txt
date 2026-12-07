@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.1
 WC requires at least: 9.5
 WC tested up to: 11.3
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -201,6 +201,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 
 == Changelog ==
 
+= 1.2.1 =
+* Fix: "Run the setup again" goes on to the next step each time you save one. Before, saving its first step went back to the finished setup screen.
+
 = 1.2.0 =
 * New: after activating the plugin you are taken to Dispatch → Set up, once.
 * New: Set up (Settings once setup is done), Support, Guides and Rate this plugin links in the plugin's row on the Plugins screen.
@@ -245,6 +248,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 * Translation template and right-to-left support.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+"Run the setup again" goes on to the next step after each save, instead of back to the finished screen. No database changes.
 
 = 1.2.0 =
 Easier first setup: a one-click demo store, an "Add to this zone" button when Delivery or Pickup is in no shipping zone, site checks that say what to fix, and the Operator App in the Dispatch menu. No database changes.
