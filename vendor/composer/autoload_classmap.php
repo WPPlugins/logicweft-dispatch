@@ -11,6 +11,7 @@ return array(
     'LogicWeft\\Dispatch\\Admin\\ActivationRedirect' => $baseDir . '/src/Admin/ActivationRedirect.php',
     'LogicWeft\\Dispatch\\Admin\\InstallNotice' => $baseDir . '/src/Admin/InstallNotice.php',
     'LogicWeft\\Dispatch\\Admin\\Menu' => $baseDir . '/src/Admin/Menu.php',
+    'LogicWeft\\Dispatch\\Admin\\MorePlugins' => $baseDir . '/src/Admin/MorePlugins.php',
     'LogicWeft\\Dispatch\\Admin\\OperatorAppLink' => $baseDir . '/src/Admin/OperatorAppLink.php',
     'LogicWeft\\Dispatch\\Admin\\PluginLinks' => $baseDir . '/src/Admin/PluginLinks.php',
     'LogicWeft\\Dispatch\\Admin\\ProPage' => $baseDir . '/src/Admin/ProPage.php',

@@ -56,8 +56,9 @@ final class Hooks {
 	public const DEMO_PARTS        = 'lwdispatch_demo_parts';
 
 	// Admin.
-	public const ADMIN_OVERVIEW = 'lwdispatch_admin_overview';
-	public const SHOW_PRO_PAGE  = 'lwdispatch_show_pro_page';
+	public const ADMIN_OVERVIEW    = 'lwdispatch_admin_overview';
+	public const SHOW_PRO_PAGE     = 'lwdispatch_show_pro_page';
+	public const SHOW_MORE_PLUGINS = 'lwdispatch_show_more_plugins';
 
 	// Operator App.
 	public const OPERATOR_ENQUEUE = 'lwdispatch_operator_enqueue';

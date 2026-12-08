@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.1
 WC requires at least: 9.5
 WC tested up to: 11.3
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -176,6 +176,9 @@ For a delivery area by distance, the customer can tap "Use my location". The bro
 = WordPress.org review link (on an admin's click only) =
 The one-time review request on the plugin's own screens has a "Leave a review" link that opens this plugin's review form on WordPress.org (https://wordpress.org/support/plugin/logicweft-dispatch/reviews/) in a new tab only when an admin clicks it, under WordPress.org's own terms; nothing is sent from your site.
 
+= Plugin details from WordPress.org (on an admin's click only) =
+The Overview page names a few other free LogicWeft plugins. Clicking one opens WordPress's own plugin details window, and WordPress itself then loads that plugin's details from WordPress.org (https://wordpress.org/plugins/), as the Add Plugins screen does. Nothing is requested until an admin clicks, and nothing about your store is sent. Admins can hide the box with "Hide this box".
+
 = Help and guide links (on an admin's click only) =
 The plugin's row on the Plugins screen links to this plugin's support forum and review form on WordPress.org and to a setup guide on logicweft.com (https://logicweft.com/guides/woocommerce-delivery-date-time-slots); the Overview and setup screens link to the support forum. Each opens in a new tab only when an admin clicks it, under that site's own terms. Nothing is sent from your site and nothing is loaded from those sites.
 
@@ -200,6 +203,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 * Workbox 7 (MIT) with idb (ISC), in the Operator App's service worker.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: a small "More free plugins from LogicWeft" box on Overview names other free LogicWeft plugins (LogicWeft Store Audit and LogicWeft Meals). Each name opens WordPress's own plugin details window, where you can choose Install Now. Only admins who can install plugins see it; plugins you already have are left out, and "Hide this box" removes it.
 
 = 1.2.1 =
 * Fix: "Run the setup again" goes on to the next step each time you save one. Before, saving its first step went back to the finished setup screen.
@@ -248,6 +254,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 * Translation template and right-to-left support.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Adds a small box on Overview that names other free LogicWeft plugins; you can hide it. No database changes.
 
 = 1.2.1 =
 "Run the setup again" goes on to the next step after each save, instead of back to the finished screen. No database changes.

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitecec75453165372acce681fcc9c901d7
+class ComposerStaticInit77a751e41f42a4f89a21f52e56b34c59
 {
     public static $prefixLengthsPsr4 = array (
         'L' =>
@@ -26,6 +26,7 @@ class ComposerStaticInitecec75453165372acce681fcc9c901d7
         'LogicWeft\\Dispatch\\Admin\\ActivationRedirect' => __DIR__ . '/../..' . '/src/Admin/ActivationRedirect.php',
         'LogicWeft\\Dispatch\\Admin\\InstallNotice' => __DIR__ . '/../..' . '/src/Admin/InstallNotice.php',
         'LogicWeft\\Dispatch\\Admin\\Menu' => __DIR__ . '/../..' . '/src/Admin/Menu.php',
+        'LogicWeft\\Dispatch\\Admin\\MorePlugins' => __DIR__ . '/../..' . '/src/Admin/MorePlugins.php',
         'LogicWeft\\Dispatch\\Admin\\OperatorAppLink' => __DIR__ . '/../..' . '/src/Admin/OperatorAppLink.php',
         'LogicWeft\\Dispatch\\Admin\\PluginLinks' => __DIR__ . '/../..' . '/src/Admin/PluginLinks.php',
         'LogicWeft\\Dispatch\\Admin\\ProPage' => __DIR__ . '/../..' . '/src/Admin/ProPage.php',
@@ -204,9 +205,9 @@ class ComposerStaticInitecec75453165372acce681fcc9c901d7
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitecec75453165372acce681fcc9c901d7::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitecec75453165372acce681fcc9c901d7::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitecec75453165372acce681fcc9c901d7::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit77a751e41f42a4f89a21f52e56b34c59::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit77a751e41f42a4f89a21f52e56b34c59::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit77a751e41f42a4f89a21f52e56b34c59::$classMap;
 
         }, null, ClassLoader::class);
     }

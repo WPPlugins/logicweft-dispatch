@@ -12,6 +12,7 @@ namespace LogicWeft\Dispatch;
 use LogicWeft\Dispatch\Admin\ActivationNotice;
 use LogicWeft\Dispatch\Admin\ActivationRedirect;
 use LogicWeft\Dispatch\Admin\Menu;
+use LogicWeft\Dispatch\Admin\MorePlugins;
 use LogicWeft\Dispatch\Admin\OperatorAppLink;
 use LogicWeft\Dispatch\Admin\PluginLinks;
 use LogicWeft\Dispatch\Admin\ProPage;
@@ -69,6 +70,7 @@ final class Plugin {
 			ActivationRedirect::register();
 			PluginLinks::register();
 			ReviewPrompt::register();
+			MorePlugins::register();
 		}
 
 		/**
