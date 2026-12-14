@@ -63,4 +63,6 @@ export interface CartExtension {
   needs_point: boolean;
   has_point: boolean;
   skip: boolean;
+  /** Other shipping methods' rates that take slots (`lwdispatch_method_of_rate`): rate id → method. */
+  rates?: Record<string, Method>;
 }

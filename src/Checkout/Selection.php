@@ -14,6 +14,7 @@ use LogicWeft\Dispatch\Capacity\SlotLoad;
 use LogicWeft\Dispatch\Capacity\Slots;
 use LogicWeft\Dispatch\Domain\Hold;
 use LogicWeft\Dispatch\Domain\Method;
+use LogicWeft\Dispatch\Domain\RateMethod;
 use LogicWeft\Dispatch\Domain\Slot;
 use LogicWeft\Dispatch\Domain\SlotRef;
 use LogicWeft\Dispatch\Settings\Settings;
@@ -31,8 +32,9 @@ use WP_Error;
  *
  * - selecting a slot checks the reference, the method (allowed for the cart, and the one the cart ships with when
  *   it has chosen one), that the store offers the slot now, and takes or renews the cart's hold;
- * - validating a checkout skips carts without a Dispatch shipping method (and Plattivo food carts), refuses a
- *   missing slot when `require_slot` is on, a slot of the other method, and a delivery the area does not cover;
+ * - validating a checkout skips carts whose shipping rate has no slots (and Plattivo food carts), refuses a
+ *   missing slot when `require_slot` is on, a slot of the other method, and, for this plugin's own delivery rate, an
+ *   address the area does not cover (another method mapped by `lwdispatch_method_of_rate` decides its own area);
  * - placing the order renews the hold (or takes the place again) and hands it to the order.
  */
 final class Selection {
@@ -101,16 +103,17 @@ final class Selection {
 	 *
 	 * @param WC_Cart|null         $cart        Cart.
 	 * @param string|null          $ref         Posted slot reference (null: the session's).
-	 * @param Method|null          $method      Shipping method of the order (null: the cart's chosen one).
+	 * @param RateMethod|null      $rate        Shipping rate of the order (null: the cart's chosen one).
 	 * @param array<string, mixed> $destination Shipping destination (country, postcode, …).
 	 * @return Slot|WP_Error|null
 	 */
-	public function validate( ?WC_Cart $cart, ?string $ref, ?Method $method, array $destination ) {
-		$method = $method ?? CartSession::chosen_method();
-		if ( null === $method || ! in_array( $method->value, Methods::for_cart( $cart ), true ) ) {
+	public function validate( ?WC_Cart $cart, ?string $ref, ?RateMethod $rate, array $destination ) {
+		$rate = $rate ?? CartSession::chosen_rate();
+		if ( null === $rate || ! in_array( $rate->method->value, Methods::for_cart( $cart ), true ) ) {
 			return null;
 		}
-		$ref = null === $ref || '' === $ref ? CartSession::slot()?->to_string() : $ref;
+		$method = $rate->method;
+		$ref    = null === $ref || '' === $ref ? CartSession::slot()?->to_string() : $ref;
 		if ( null === $ref ) {
 			if ( ! Settings::get( Settings::REQUIRE_SLOT ) ) {
 				return null;
@@ -128,7 +131,7 @@ final class Selection {
 		if ( $slot->ref->method !== $method ) {
 			return new WP_Error( 'lwdispatch_wrong_method', __( 'The time you chose is for another delivery method. Choose a time again.', 'logicweft-dispatch' ), array( 'status' => 400 ) );
 		}
-		if ( Method::DELIVERY === $method ) {
+		if ( $rate->checks_area() ) {
 			$covered = Areas::current()->covers( $destination, CustomerPoint::get() );
 			if ( false === $covered ) {
 				return new WP_Error( 'lwdispatch_outside_area', __( 'We do not deliver to this address. Choose pickup or another address.', 'logicweft-dispatch' ), array( 'status' => 400 ) );

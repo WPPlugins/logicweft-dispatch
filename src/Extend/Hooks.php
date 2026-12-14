@@ -44,6 +44,7 @@ final class Hooks {
 	public const METHODS_FOR_CART = 'lwdispatch_methods_for_cart';
 	public const DELIVERY_COVERS  = 'lwdispatch_delivery_covers';
 	public const DELIVERIES       = 'lwdispatch_deliveries';
+	public const METHOD_OF_RATE   = 'lwdispatch_method_of_rate';
 
 	// Registries.
 	public const SETTINGS_TABS     = 'lwdispatch_settings_tabs';

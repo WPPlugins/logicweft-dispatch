@@ -24,6 +24,7 @@ final class ClassicFields {
 
 	public const FIELD = 'lwdispatch_slot';
 	public const NONCE = 'lwdispatch_slot_nonce';
+	public const RATES = 'div.lwdispatch-rate-methods';
 
 	/**
 	 * The slot validated for this request's order.
@@ -41,6 +42,7 @@ final class ClassicFields {
 		add_action( 'woocommerce_checkout_order_created', array( self::class, 'created' ) );
 		add_action( 'woocommerce_checkout_order_processed', array( self::class, 'processed' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ) );
+		add_filter( 'woocommerce_update_order_review_fragments', array( self::class, 'fragments' ) );
 	}
 
 	/**
@@ -60,6 +62,34 @@ final class ClassicFields {
 		echo '<div class="lwdispatch-classic-picker" data-lwdispatch-mount="classic"></div>';
 		echo '<input type="hidden" name="' . esc_attr( self::FIELD ) . '" value="' . esc_attr( null === $ref ? '' : $ref->to_string() ) . '" />';
 		wp_nonce_field( 'lwdispatch_classic_checkout', self::NONCE, false );
+		echo '<div class="lwdispatch-rate-methods" hidden data-rates="' . esc_attr( self::rates_json() ) . '"></div>';
+	}
+
+	/**
+	 * Refreshes the other methods' rates that have slots whenever WooCommerce refreshes the order review.
+	 *
+	 * @param array<string, string> $fragments Selector => HTML.
+	 * @return array<string, string>
+	 */
+	public static function fragments( $fragments ): array {
+		$fragments                = (array) $fragments;
+		$fragments[ self::RATES ] = self::rates_element();
+		return $fragments;
+	}
+
+	/**
+	 * A hidden element carrying the other methods' rates that have slots (rate id => method, from
+	 * `lwdispatch_method_of_rate`), so the picker knows to show for them.
+	 */
+	public static function rates_element(): string {
+		return '<div class="lwdispatch-rate-methods" hidden data-rates="' . esc_attr( self::rates_json() ) . '"></div>';
+	}
+
+	/**
+	 * The other methods' rates that have slots, as JSON.
+	 */
+	private static function rates_json(): string {
+		return (string) wp_json_encode( (object) Methods::mapped_rates() );
 	}
 
 	/**
@@ -79,16 +109,16 @@ final class ClassicFields {
 		if ( '' !== $nonce && false !== wp_verify_nonce( $nonce, 'lwdispatch_classic_checkout' ) && isset( $_POST[ self::FIELD ] ) ) {
 			$ref = sanitize_text_field( wp_unslash( $_POST[ self::FIELD ] ) );
 		}
-		$method = null;
-		foreach ( (array) ( $data['shipping_method'] ?? array() ) as $rate ) {
-			$method = $method ?? Methods::of_rate( (string) $rate );
+		$rate = null;
+		foreach ( (array) ( $data['shipping_method'] ?? array() ) as $rate_id ) {
+			$rate = $rate ?? Methods::rate( (string) $rate_id );
 		}
 		$group     = ! empty( $data['ship_to_different_address'] ) ? 'shipping' : 'billing';
 		$selection = new Selection();
 		$slot      = $selection->validate(
 			WC()->cart,
 			$ref,
-			$method,
+			$rate,
 			array(
 				'country'  => (string) ( $data[ $group . '_country' ] ?? '' ),
 				'postcode' => (string) ( $data[ $group . '_postcode' ] ?? '' ),

@@ -64,6 +64,7 @@ return array(
     'LogicWeft\\Dispatch\\Domain\\Hold' => $baseDir . '/src/Domain/Hold.php',
     'LogicWeft\\Dispatch\\Domain\\Method' => $baseDir . '/src/Domain/Method.php',
     'LogicWeft\\Dispatch\\Domain\\OrderMeta' => $baseDir . '/src/Domain/OrderMeta.php',
+    'LogicWeft\\Dispatch\\Domain\\RateMethod' => $baseDir . '/src/Domain/RateMethod.php',
     'LogicWeft\\Dispatch\\Domain\\Slot' => $baseDir . '/src/Domain/Slot.php',
     'LogicWeft\\Dispatch\\Domain\\SlotRef' => $baseDir . '/src/Domain/SlotRef.php',
     'LogicWeft\\Dispatch\\Domain\\SlotRule' => $baseDir . '/src/Domain/SlotRule.php',

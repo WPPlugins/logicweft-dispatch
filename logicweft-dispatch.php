@@ -3,7 +3,7 @@
  * Plugin Name:          LogicWeft Dispatch – Delivery Slots, Click & Collect and Drivers for WooCommerce
  * Plugin URI:           https://logicweft.com/plugins
  * Description:          Delivery and pickup time slots at checkout with capacity, a packing board, QR pickup handover, a driver view and day close for local stores on WooCommerce.
- * Version:              1.3.0
+ * Version:              1.4.0
  * Author:               LogicWeft
  * Author URI:           https://logicweft.com
  * License:              GPL-2.0-or-later
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LWDISPATCH_VERSION', '1.3.0' );
+define( 'LWDISPATCH_VERSION', '1.4.0' );
 define( 'LWDISPATCH_FILE', __FILE__ );
 define( 'LWDISPATCH_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LWDISPATCH_URL', plugin_dir_url( __FILE__ ) );

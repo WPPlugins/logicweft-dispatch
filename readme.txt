@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.1
 WC requires at least: 9.5
 WC tested up to: 11.3
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -204,6 +204,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 
 == Changelog ==
 
+= 1.4.0 =
+* New: a shipping method from another plugin, such as a drawn-zones map plugin, can now use Dispatch's delivery or pickup time slots. Customers choose a time at checkout as they do with Dispatch's own Delivery, and the order gets its slot, its place in the slot's capacity and its place in the Operator App. That shipping method keeps its own area and price. Developers connect a method with the new `lwdispatch_method_of_rate` filter (extension API 0.4.0).
+
 = 1.3.0 =
 * New: a small "More free plugins from LogicWeft" box on Overview names other free LogicWeft plugins (LogicWeft Store Audit and LogicWeft Meals). Each name opens WordPress's own plugin details window, where you can choose Install Now. Only admins who can install plugins see it; plugins you already have are left out, and "Hide this box" removes it.
 
@@ -254,6 +257,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 * Translation template and right-to-left support.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Lets a shipping method from another plugin use Dispatch's delivery or pickup time slots, through the new `lwdispatch_method_of_rate` filter. No database changes.
 
 = 1.3.0 =
 Adds a small box on Overview that names other free LogicWeft plugins; you can hide it. No database changes.

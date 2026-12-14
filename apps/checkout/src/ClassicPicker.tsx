@@ -1,7 +1,7 @@
 import { UiPrefix } from '@logicweft/wc-ops-core-ui/components';
 import { useEffect, useState } from 'react';
 import { ApiError, currentPoint, postHold } from './api';
-import { config, methodOfRate } from './config';
+import { config, mappedRates, methodOfRate, ownMethodOfRate } from './config';
 import { __ } from './i18n';
 import { Picker } from './Picker';
 import type { Hold, Method } from './types';
@@ -21,7 +21,8 @@ export function chosenRate(root: ParentNode = document): string | null {
 /** The classic checkout's picker: choices through `POST public/hold`, the reference in the hidden field. */
 export function ClassicPicker({ field }: { field: HTMLInputElement | null }) {
   const cfg = config();
-  const [method, setMethod] = useState<Method | null>(() => methodOfRate(chosenRate()));
+  const [method, setMethod] = useState<Method | null>(() => methodOfRate(chosenRate(), mappedRates()));
+  const [own, setOwn] = useState(() => ownMethodOfRate(chosenRate()) !== null);
   const [selected, setSelected] = useState<string | null>(field?.value || null);
   const [hold, setHold] = useState<Hold | null>(null);
   const [busy, setBusy] = useState(false);
@@ -30,7 +31,11 @@ export function ClassicPicker({ field }: { field: HTMLInputElement | null }) {
   const slots = useSlots(method);
 
   useEffect(() => {
-    const refresh = () => setMethod(methodOfRate(chosenRate()));
+    const refresh = () => {
+      const rate = chosenRate();
+      setMethod(methodOfRate(rate, mappedRates()));
+      setOwn(ownMethodOfRate(rate) !== null);
+    };
     const $ = globals().jQuery;
     $?.(document.body).on('updated_checkout', refresh);
     document.addEventListener('change', refresh);
@@ -82,7 +87,7 @@ export function ClassicPicker({ field }: { field: HTMLInputElement | null }) {
         selected={current}
         hold={hold}
         busy={busy}
-        needsPoint={cfg.needsPoint}
+        needsPoint={own && cfg.needsPoint}
         hasPoint={hasPoint}
         locale={cfg.locale}
         onSelect={onSelect}

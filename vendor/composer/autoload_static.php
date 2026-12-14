@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit77a751e41f42a4f89a21f52e56b34c59
+class ComposerStaticInitbdc1de3b83d3531889c3f73e5c9f8425
 {
     public static $prefixLengthsPsr4 = array (
         'L' =>
@@ -79,6 +79,7 @@ class ComposerStaticInit77a751e41f42a4f89a21f52e56b34c59
         'LogicWeft\\Dispatch\\Domain\\Hold' => __DIR__ . '/../..' . '/src/Domain/Hold.php',
         'LogicWeft\\Dispatch\\Domain\\Method' => __DIR__ . '/../..' . '/src/Domain/Method.php',
         'LogicWeft\\Dispatch\\Domain\\OrderMeta' => __DIR__ . '/../..' . '/src/Domain/OrderMeta.php',
+        'LogicWeft\\Dispatch\\Domain\\RateMethod' => __DIR__ . '/../..' . '/src/Domain/RateMethod.php',
         'LogicWeft\\Dispatch\\Domain\\Slot' => __DIR__ . '/../..' . '/src/Domain/Slot.php',
         'LogicWeft\\Dispatch\\Domain\\SlotRef' => __DIR__ . '/../..' . '/src/Domain/SlotRef.php',
         'LogicWeft\\Dispatch\\Domain\\SlotRule' => __DIR__ . '/../..' . '/src/Domain/SlotRule.php',
@@ -205,9 +206,9 @@ class ComposerStaticInit77a751e41f42a4f89a21f52e56b34c59
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit77a751e41f42a4f89a21f52e56b34c59::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit77a751e41f42a4f89a21f52e56b34c59::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit77a751e41f42a4f89a21f52e56b34c59::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitbdc1de3b83d3531889c3f73e5c9f8425::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitbdc1de3b83d3531889c3f73e5c9f8425::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitbdc1de3b83d3531889c3f73e5c9f8425::$classMap;
 
         }, null, ClassLoader::class);
     }

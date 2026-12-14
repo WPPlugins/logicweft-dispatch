@@ -13,6 +13,7 @@ use LogicWeft\Dispatch\Domain\FulfilmentStatus;
 use LogicWeft\Dispatch\Domain\Method;
 use Automattic\WooCommerce\Utilities\OrderUtil;
 use LogicWeft\Dispatch\Domain\OrderMeta;
+use LogicWeft\Dispatch\Woo\Methods;
 use WC_Order;
 
 /**
@@ -28,7 +29,8 @@ final class Orders {
 	public const DAY_LIMIT = 500;
 
 	/**
-	 * Shipping method ids whose orders should carry a slot.
+	 * This plugin's own shipping method ids. Orders of another method carry a slot too when
+	 * `lwdispatch_method_of_rate` maps it (Woo\Methods::of_order()).
 	 */
 	public const SHIPPING_METHODS = array( 'lwdispatch_delivery', 'lwdispatch_pickup' );
 
@@ -174,8 +176,9 @@ final class Orders {
 	}
 
 	/**
-	 * Placed orders, created since a time, with a Dispatch shipping method but no slot saved on them. Checkout
-	 * drafts (a block checkout the customer has not finished), failed, cancelled and refunded orders are left out.
+	 * Placed orders, created since a time, with a shipping method that has slots (this plugin's own, or another
+	 * mapped by `lwdispatch_method_of_rate`) but no slot saved on them. Checkout drafts (a block checkout the
+	 * customer has not finished), failed, cancelled and refunded orders are left out.
 	 *
 	 * @param int $since Unix time.
 	 * @return int[] Order ids.
@@ -196,11 +199,8 @@ final class Orders {
 		);
 		$ids    = array();
 		foreach ( $orders as $order ) {
-			foreach ( $order->get_shipping_methods() as $line ) {
-				if ( in_array( $line->get_method_id(), self::SHIPPING_METHODS, true ) ) {
-					$ids[] = $order->get_id();
-					break;
-				}
+			if ( null !== Methods::of_order( $order ) ) {
+				$ids[] = $order->get_id();
 			}
 		}
 		return $ids;

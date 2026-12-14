@@ -18,11 +18,38 @@ export function config(): CheckoutConfig {
   return { ...fallback, ...(fromPage ?? {}) };
 }
 
-/** The Dispatch method of a shipping rate id ("lwdispatch_pickup:4" → pickup), or null. */
-export function methodOfRate(rateId: string | null | undefined, rateIds = config().rateIds): Method | null {
+/** This plugin's own method of a shipping rate id ("lwdispatch_pickup:4" → pickup), or null. */
+export function ownMethodOfRate(rateId: string | null | undefined, rateIds = config().rateIds): Method | null {
   if (!rateId) return null;
   const base = rateId.split(':')[0];
   if (base === rateIds.delivery) return 'delivery';
   if (base === rateIds.pickup) return 'pickup';
   return null;
+}
+
+/**
+ * The method whose slots a shipping rate takes, or null: this plugin's own rates, then the other methods' rates the
+ * server mapped with `lwdispatch_method_of_rate` (rate id → method).
+ */
+export function methodOfRate(
+  rateId: string | null | undefined,
+  mapped: Record<string, string> | null | undefined = undefined,
+  rateIds = config().rateIds,
+): Method | null {
+  const own = ownMethodOfRate(rateId, rateIds);
+  if (own || !rateId || !mapped) return own;
+  const value = mapped[rateId];
+  return value === 'delivery' || value === 'pickup' ? value : null;
+}
+
+/** The mapped rates the classic checkout carries in its hidden `div.lwdispatch-rate-methods`, refreshed with the order review. */
+export function mappedRates(root: ParentNode = document): Record<string, string> {
+  const raw = root.querySelector<HTMLElement>('.lwdispatch-rate-methods')?.dataset.rates;
+  if (!raw) return {};
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
 }

@@ -104,7 +104,8 @@ final class Checks {
 	}
 
 	/**
-	 * Names of the zones holding an enabled instance of a Dispatch method.
+	 * Names of the zones holding an enabled instance of a Dispatch method, or of another shipping method that
+	 * `lwdispatch_method_of_rate` maps to it.
 	 *
 	 * @param Method $method Method.
 	 * @return string[]
@@ -112,7 +113,7 @@ final class Checks {
 	public static function zones_with( Method $method ): array {
 		$names = array();
 		foreach ( self::zones() as $id => $name ) {
-			if ( null !== self::instance_in( $id, $method ) ) {
+			if ( null !== self::instance_in( $id, $method ) || self::mapped_in( $id, $method ) ) {
 				$names[] = $name;
 			}
 		}
@@ -183,7 +184,8 @@ final class Checks {
 
 	/**
 	 * The other shipping methods switched on in each zone: orders that use them get no slot, and checkout shows the
-	 * slot picker only once the customer chooses Delivery or Pickup.
+	 * slot picker only once the customer chooses Delivery or Pickup. A method `lwdispatch_method_of_rate` maps to
+	 * delivery or pickup gets slots, so it counts as Dispatch's here.
 	 *
 	 * @param bool $with_dispatch Only the zones that hold a Dispatch method.
 	 * @return array<int, array{name: string, methods: string[], url: string}> By zone id.
@@ -197,7 +199,7 @@ final class Checks {
 			$ours   = false;
 			$others = array();
 			foreach ( ( new WC_Shipping_Zone( $id ) )->get_shipping_methods( true ) as $instance ) {
-				if ( in_array( $instance->id, array( Methods::DELIVERY, Methods::PICKUP ), true ) ) {
+				if ( null !== Methods::of_instance( $instance ) ) {
 					$ours = true;
 					continue;
 				}
@@ -266,6 +268,26 @@ final class Checks {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * Whether a zone holds an enabled instance of another shipping method that `lwdispatch_method_of_rate` maps to
+	 * this method.
+	 *
+	 * @param int    $zone_id Zone.
+	 * @param Method $method  Method.
+	 */
+	private static function mapped_in( int $zone_id, Method $method ): bool {
+		if ( ! class_exists( WC_Shipping_Zone::class ) ) {
+			return false;
+		}
+		foreach ( ( new WC_Shipping_Zone( $zone_id ) )->get_shipping_methods( true ) as $instance ) {
+			$rate = Methods::of_instance( $instance );
+			if ( null !== $rate && ! $rate->own && $method === $rate->method ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

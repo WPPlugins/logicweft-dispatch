@@ -1,7 +1,7 @@
 import { UiPrefix } from '@logicweft/wc-ops-core-ui/components';
 import { useEffect, useRef, useState } from 'react';
 import { ApiError, currentPoint, postHold } from './api';
-import { config, methodOfRate } from './config';
+import { config, methodOfRate, ownMethodOfRate } from './config';
 import { __ } from './i18n';
 import { Picker } from './Picker';
 import type { CartExtension, Hold } from './types';
@@ -28,7 +28,10 @@ export function BlockPicker({ checkoutExtensionData }: Props) {
   const invalid = data && keys ? data.useSelect((select) => select(keys.VALIDATION_STORE_KEY).getValidationError?.(VALIDATION_ID) as ValidationError | undefined, []) : undefined;
   const ext = cart?.extensions?.[cfg.namespace] as CartExtension | undefined;
   const rate = cart?.shippingRates?.[0]?.shipping_rates?.find((r) => r.selected);
-  const method = methodOfRate(rate?.rate_id ?? rate?.method_id);
+  const rateId = rate?.rate_id ?? rate?.method_id;
+  const method = methodOfRate(rateId, ext?.rates);
+  // Another method's rate decides its own area: no "Use my location" for it.
+  const own = ownMethodOfRate(rateId) !== null;
   const active = method !== null && !!ext && !ext.skip && ext.methods.includes(method);
   const [chosen, setChosen] = useState<{ ref: string; hold: Hold | null } | null>(null);
   const current = chosen?.ref ?? ext?.slot ?? null;
@@ -108,7 +111,7 @@ export function BlockPicker({ checkoutExtensionData }: Props) {
           selected={selected}
           hold={chosen?.ref === selected ? chosen.hold : (ext.hold ?? hold)}
           busy={busy}
-          needsPoint={ext.needs_point}
+          needsPoint={own && ext.needs_point}
           hasPoint={ext.has_point}
           locale={cfg.locale}
           onSelect={onSelect}

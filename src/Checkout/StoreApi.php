@@ -27,7 +27,8 @@ use WP_REST_Request;
  * The block checkout's slot picker talks to WooCommerce's Store API (namespace `lwdispatch`), as Plattivo's
  * StoreApiExtension does:
  *
- * - cart data: the cart's methods, chosen method, chosen slot and hold, and whether a location is needed;
+ * - cart data: the cart's methods, chosen method, chosen slot and hold, whether a location is needed, and the other
+ *   methods' rates that have slots (rate id => method, from `lwdispatch_method_of_rate`);
  * - `POST cart/extensions` with `{ action: select|clear|point, ref?, point? }`: the same Selection service as the
  *   classic checkout and `POST public/hold` (a full slot answers 409 `lwdispatch_slot_full`);
  * - checkout data `{ slot }` (optional, the session's choice otherwise) and, on
@@ -104,6 +105,7 @@ final class StoreApi {
 			'needs_point' => Areas::current()->needs_point(),
 			'has_point'   => null !== CustomerPoint::get(),
 			'skip'        => Plattivo::cart( $cart ),
+			'rates'       => (object) Methods::mapped_rates(),
 		);
 	}
 
@@ -126,6 +128,7 @@ final class StoreApi {
 			'needs_point' => $readonly( array( 'boolean' ) ),
 			'has_point'   => $readonly( array( 'boolean' ) ),
 			'skip'        => $readonly( array( 'boolean' ) ),
+			'rates'       => $readonly( array( 'object' ) ) + array( 'additionalProperties' => array( 'type' => 'string' ) ),
 		);
 	}
 
@@ -188,14 +191,10 @@ final class StoreApi {
 		$extensions = (array) $request->get_param( 'extensions' );
 		$posted     = (array) ( $extensions[ self::NAMESPACE ] ?? array() );
 		$ref        = isset( $posted['slot'] ) && is_string( $posted['slot'] ) ? sanitize_text_field( $posted['slot'] ) : null;
-		$method     = null;
-		foreach ( $order->get_shipping_methods() as $line ) {
-			$method = $method ?? Methods::of_rate( (string) $line->get_method_id() );
-		}
-		$slot = ( new Selection() )->validate(
+		$slot       = ( new Selection() )->validate(
 			WC()->cart,
 			$ref,
-			$method,
+			Methods::of_order( $order ),
 			array(
 				'country'  => $order->get_shipping_country() ? $order->get_shipping_country() : $order->get_billing_country(),
 				'postcode' => $order->get_shipping_postcode() ? $order->get_shipping_postcode() : $order->get_billing_postcode(),
