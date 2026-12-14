@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: LogicWeft Dispatch – Delivery Slots, Click & Collect and Drivers for WooCommerce 1.4.0\n"
+"Project-Id-Version: LogicWeft Dispatch – Delivery Slots, Click & Collect and Drivers for WooCommerce 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/logicweft-dispatch\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T06:11:39+00:00\n"
+"POT-Creation-Date: 2026-12-14T13:19:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: logicweft-dispatch\n"
@@ -124,7 +124,7 @@ msgstr ""
 
 #: src/Admin/OperatorAppLink.php:36
 #: src/Admin/OperatorAppLink.php:73
-#: src/Settings/Settings.php:88
+#: src/Settings/Settings.php:89
 msgid "Operator App"
 msgstr ""
 
@@ -315,7 +315,7 @@ msgstr ""
 #: src/DayClose/MoneySource.php:60
 #: src/Domain/Method.php:28
 #: src/Operator/Words.php:86
-#: src/Settings/Settings.php:85
+#: src/Settings/Settings.php:86
 #: src/Slots/Admin/AdminStrings.php:32
 #: src/Woo/DeliveryMethod.php:44
 #: src/Woo/DeliveryMethod.php:47
@@ -507,7 +507,7 @@ msgstr ""
 
 #: src/Domain/Method.php:29
 #: src/Operator/Words.php:87
-#: src/Settings/Settings.php:86
+#: src/Settings/Settings.php:87
 #: src/Slots/Admin/AdminStrings.php:45
 msgid "Pickup"
 msgstr ""
@@ -586,7 +586,7 @@ msgstr ""
 
 #: src/Operator/Screens.php:52
 #: src/Operator/Words.php:171
-#: src/Settings/Settings.php:84
+#: src/Settings/Settings.php:85
 #: src/Slots/Admin/AdminStrings.php:71
 msgid "Slots"
 msgstr ""
@@ -765,7 +765,7 @@ msgid "%1$d of %2$d"
 msgstr ""
 
 #: src/Operator/Words.php:68
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Full"
 msgstr ""
 
@@ -1078,7 +1078,7 @@ msgid "Refused"
 msgstr ""
 
 #: src/Operator/Words.php:164
-#: src/Slots/Admin/SettingsLabels.php:118
+#: src/Slots/Admin/SettingsLabels.php:119
 msgid "Other"
 msgstr ""
 
@@ -1179,7 +1179,7 @@ msgstr ""
 
 #: src/Operator/Words.php:193
 #: src/Slots/Admin/AdminStrings.php:54
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Day"
 msgstr ""
 
@@ -1296,7 +1296,7 @@ msgid "Store settings"
 msgstr ""
 
 #: src/Operator/Words.php:235
-#: src/Slots/Admin/SettingsLabels.php:101
+#: src/Slots/Admin/SettingsLabels.php:102
 msgid "Sound on new orders"
 msgstr ""
 
@@ -1623,11 +1623,11 @@ msgstr ""
 msgid "Too many attempts. Wait a few minutes and try again."
 msgstr ""
 
-#: src/Settings/Settings.php:83
+#: src/Settings/Settings.php:84
 msgid "General"
 msgstr ""
 
-#: src/Settings/Settings.php:87
+#: src/Settings/Settings.php:88
 msgid "Emails"
 msgstr ""
 
@@ -1788,7 +1788,7 @@ msgstr ""
 #: src/Setup/SetupPage.php:125
 #: src/Slots/Admin/AdminStrings.php:103
 #: src/Slots/Admin/Screens.php:45
-#: src/Slots/Admin/SettingsLabels.php:88
+#: src/Slots/Admin/SettingsLabels.php:89
 msgid "Delivery area"
 msgstr ""
 
@@ -1805,7 +1805,7 @@ msgid "Finish"
 msgstr ""
 
 #: src/Setup/SetupPage.php:151
-#: src/Slots/Admin/SettingsLabels.php:113
+#: src/Slots/Admin/SettingsLabels.php:114
 msgid "Grocery"
 msgstr ""
 
@@ -1814,7 +1814,7 @@ msgid "Delivery Monday to Saturday 10:00–20:00 in hour slots, pickup every day
 msgstr ""
 
 #: src/Setup/SetupPage.php:152
-#: src/Slots/Admin/SettingsLabels.php:114
+#: src/Slots/Admin/SettingsLabels.php:115
 msgid "Bakery"
 msgstr ""
 
@@ -1823,7 +1823,7 @@ msgid "Pre-orders: pickup Tuesday to Sunday 7:30–13:30 in half-hour slots, mor
 msgstr ""
 
 #: src/Setup/SetupPage.php:153
-#: src/Slots/Admin/SettingsLabels.php:115
+#: src/Slots/Admin/SettingsLabels.php:116
 msgid "Florist"
 msgstr ""
 
@@ -1832,7 +1832,7 @@ msgid "Delivery Monday to Saturday 9:00–17:00 in two-hour slots, same-day unti
 msgstr ""
 
 #: src/Setup/SetupPage.php:154
-#: src/Slots/Admin/SettingsLabels.php:116
+#: src/Slots/Admin/SettingsLabels.php:117
 msgid "Butcher"
 msgstr ""
 
@@ -2012,17 +2012,17 @@ msgid "Lead time is how long you need between an order and its slot. A same-day 
 msgstr ""
 
 #: src/Setup/SetupPage.php:487
-#: src/Slots/Admin/SettingsLabels.php:85
+#: src/Slots/Admin/SettingsLabels.php:86
 msgid "Offer delivery"
 msgstr ""
 
 #: src/Setup/SetupPage.php:488
-#: src/Slots/Admin/SettingsLabels.php:86
+#: src/Slots/Admin/SettingsLabels.php:87
 msgid "Delivery lead time (minutes)"
 msgstr ""
 
 #: src/Setup/SetupPage.php:489
-#: src/Slots/Admin/SettingsLabels.php:87
+#: src/Slots/Admin/SettingsLabels.php:88
 msgid "Same-day delivery cut-off"
 msgstr ""
 
@@ -2031,17 +2031,17 @@ msgid "Offer pickup at the store"
 msgstr ""
 
 #: src/Setup/SetupPage.php:491
-#: src/Slots/Admin/SettingsLabels.php:95
+#: src/Slots/Admin/SettingsLabels.php:96
 msgid "Pickup lead time (minutes)"
 msgstr ""
 
 #: src/Setup/SetupPage.php:492
-#: src/Slots/Admin/SettingsLabels.php:96
+#: src/Slots/Admin/SettingsLabels.php:97
 msgid "Same-day pickup cut-off"
 msgstr ""
 
 #: src/Setup/SetupPage.php:495
-#: src/Slots/Admin/SettingsLabels.php:97
+#: src/Slots/Admin/SettingsLabels.php:98
 msgid "Pickup instructions"
 msgstr ""
 
@@ -2165,13 +2165,13 @@ msgstr ""
 #: src/Setup/SetupPage.php:594
 #: src/Setup/SetupPage.php:599
 #: src/Slots/Admin/AdminStrings.php:113
-#: src/Slots/Admin/SettingsLabels.php:89
+#: src/Slots/Admin/SettingsLabels.php:90
 msgid "Postcodes"
 msgstr ""
 
 #: src/Setup/SetupPage.php:595
 #: src/Slots/Admin/AdminStrings.php:107
-#: src/Slots/Admin/SettingsLabels.php:120
+#: src/Slots/Admin/SettingsLabels.php:121
 msgid "Distance from the store"
 msgstr ""
 
@@ -2214,7 +2214,7 @@ msgstr ""
 
 #: src/Setup/SetupPage.php:618
 #: src/Slots/Admin/AdminStrings.php:111
-#: src/Slots/Admin/SettingsLabels.php:93
+#: src/Slots/Admin/SettingsLabels.php:94
 msgid "0 means no minimum."
 msgstr ""
 
@@ -2701,7 +2701,7 @@ msgid "These are not postcodes: %s"
 msgstr ""
 
 #: src/Slots/Admin/AdminStrings.php:106
-#: src/Slots/Admin/SettingsLabels.php:92
+#: src/Slots/Admin/SettingsLabels.php:93
 msgid "Delivery fee"
 msgstr ""
 
@@ -2714,12 +2714,12 @@ msgid "This browser could not share its location. Type the latitude and longitud
 msgstr ""
 
 #: src/Slots/Admin/AdminStrings.php:110
-#: src/Slots/Admin/SettingsLabels.php:93
+#: src/Slots/Admin/SettingsLabels.php:94
 msgid "Minimum order for delivery"
 msgstr ""
 
 #: src/Slots/Admin/AdminStrings.php:112
-#: src/Slots/Admin/SettingsLabels.php:119
+#: src/Slots/Admin/SettingsLabels.php:120
 msgid "Postcode list"
 msgstr ""
 
@@ -2736,12 +2736,12 @@ msgid "Save delivery area"
 msgstr ""
 
 #: src/Slots/Admin/AdminStrings.php:118
-#: src/Slots/Admin/SettingsLabels.php:91
+#: src/Slots/Admin/SettingsLabels.php:92
 msgid "Store location"
 msgstr ""
 
 #: src/Slots/Admin/AdminStrings.php:119
-#: src/Slots/Admin/SettingsLabels.php:91
+#: src/Slots/Admin/SettingsLabels.php:92
 msgid "Latitude and longitude, for example 51.5007,-0.1246."
 msgstr ""
 
@@ -2840,103 +2840,111 @@ msgid "Customers cannot place a delivery or pickup order without choosing a slot
 msgstr ""
 
 #: src/Slots/Admin/SettingsLabels.php:82
-msgid "Order statuses that keep their slot"
+msgid "Pre-select the earliest available time"
 msgstr ""
 
 #: src/Slots/Admin/SettingsLabels.php:82
+msgid "At checkout, the earliest time that fits the basket is chosen and held for the customer, who can still choose another. A time the customer chose is never changed."
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:83
+msgid "Order statuses that keep their slot"
+msgstr ""
+
+#: src/Slots/Admin/SettingsLabels.php:83
 msgid "An order in one of these statuses holds its place in the slot."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:83
+#: src/Slots/Admin/SettingsLabels.php:84
 msgid "Slot length for new windows (minutes)"
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:83
 #: src/Slots/Admin/SettingsLabels.php:84
+#: src/Slots/Admin/SettingsLabels.php:85
 msgid "The starting value when you add an opening window."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:84
+#: src/Slots/Admin/SettingsLabels.php:85
 msgid "Orders per slot for new windows"
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:85
+#: src/Slots/Admin/SettingsLabels.php:86
 msgid "Add the Dispatch delivery method to a WooCommerce shipping zone too."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:86
+#: src/Slots/Admin/SettingsLabels.php:87
 msgid "The earliest delivery slot starts at least this long after the order."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:87
+#: src/Slots/Admin/SettingsLabels.php:88
 msgid "After this time no delivery slots are offered for today. Leave empty for no cut-off."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:88
+#: src/Slots/Admin/SettingsLabels.php:89
 msgid "A list of postcodes or a distance from the store."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:89
+#: src/Slots/Admin/SettingsLabels.php:90
 msgid "One per line. Use SW1* for every postcode starting SW1 and 90210...90299 for a range."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:90
+#: src/Slots/Admin/SettingsLabels.php:91
 msgid "Distance from the store (km)"
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:94
+#: src/Slots/Admin/SettingsLabels.php:95
 msgid "Offer pickup"
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:94
+#: src/Slots/Admin/SettingsLabels.php:95
 msgid "Customers collect at the store address in WooCommerce settings."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:95
+#: src/Slots/Admin/SettingsLabels.php:96
 msgid "The earliest pickup slot starts at least this long after the order."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:96
+#: src/Slots/Admin/SettingsLabels.php:97
 msgid "After this time no pickup slots are offered for today. Leave empty for no cut-off."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:97
+#: src/Slots/Admin/SettingsLabels.php:98
 msgid "Shown at checkout and in the ready-for-pickup email."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:98
+#: src/Slots/Admin/SettingsLabels.php:99
 msgid "Quiet hours start"
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:98
+#: src/Slots/Admin/SettingsLabels.php:99
 msgid "Customer emails wait until quiet hours end. Leave both empty to send at any time."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:99
+#: src/Slots/Admin/SettingsLabels.php:100
 msgid "Quiet hours end"
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:100
+#: src/Slots/Admin/SettingsLabels.php:101
 msgid "Operator App address"
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:100
+#: src/Slots/Admin/SettingsLabels.php:101
 msgid "The part after your site address, for example dispatch-app."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:101
+#: src/Slots/Admin/SettingsLabels.php:102
 msgid "The Today board plays a sound when an order arrives."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:102
+#: src/Slots/Admin/SettingsLabels.php:103
 msgid "Complete the order on handover"
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:102
+#: src/Slots/Admin/SettingsLabels.php:103
 msgid "Sets the WooCommerce order to Completed when it is delivered or collected."
 msgstr ""
 
-#: src/Slots/Admin/SettingsLabels.php:117
+#: src/Slots/Admin/SettingsLabels.php:118
 msgid "Meal prep"
 msgstr ""
 
@@ -3181,72 +3189,77 @@ msgstr ""
 msgid "Customer note:"
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "We deliver within a set distance of the store."
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Share your location so we can check that we deliver to you. It is only used for this check."
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Use my location"
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Loading times…"
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "No times are available right now. Please try again later or choose another method."
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Times"
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "No times on this day."
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 #, js-format
 msgid "%d left"
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Unavailable"
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 #, js-format
 msgid "We are holding this time for you for %s."
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Your hold on this time has ended. Choose the time again to keep it."
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
-msgid "Times could not be loaded. Check your connection and try again."
+#: assets/checkout/checkout-Bka4ruQn.js:1
+#, js-format
+msgid "We chose the earliest available time for you: %1$s, %2$s. You can choose another time."
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "That did not work. Please try again."
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
+msgid "Times could not be loaded. Check your connection and try again."
+msgstr ""
+
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Your location could not be read. Allow location access, or choose pickup."
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Delivery and pickup time"
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Lets customers choose a delivery or pickup time slot."
 msgstr ""
 
-#: assets/checkout/checkout-v33iNZqU.js:1
+#: assets/checkout/checkout-Bka4ruQn.js:1
 msgid "Customers choose a delivery or pickup time here."
 msgstr ""

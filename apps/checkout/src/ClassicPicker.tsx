@@ -1,9 +1,10 @@
 import { UiPrefix } from '@logicweft/wc-ops-core-ui/components';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ApiError, currentPoint, postHold } from './api';
 import { config, mappedRates, methodOfRate, ownMethodOfRate } from './config';
 import { __ } from './i18n';
 import { Picker } from './Picker';
+import { recall, usePreselect } from './preselect';
 import type { Hold, Method } from './types';
 import { useSlots } from './useSlots';
 import { globals } from './wc';
@@ -29,6 +30,30 @@ export function ClassicPicker({ field }: { field: HTMLInputElement | null }) {
   const [error, setError] = useState<string | null>(null);
   const [hasPoint, setHasPoint] = useState(false);
   const slots = useSlots(method);
+  const current = method && selected?.startsWith(`${method}:`) ? selected : null;
+
+  // The normal selection path, for a tap and for the pre-selection alike.
+  const take = useCallback(
+    async (ref: string) => {
+      const response = await postHold({ ref });
+      setSelected(ref);
+      setHold(response.hold);
+      if (field) field.value = ref;
+    },
+    [field],
+  );
+  const preselect = usePreselect({
+    enabled: cfg.preselect,
+    method,
+    days: slots.days,
+    cartRef: selected,
+    selected: current,
+    held: slots.hold?.ref ?? null,
+    locale: cfg.locale,
+    take,
+    reload: slots.reload,
+  });
+  const recheck = slots.refresh;
 
   useEffect(() => {
     const refresh = () => {
@@ -36,28 +61,33 @@ export function ClassicPicker({ field }: { field: HTMLInputElement | null }) {
       setMethod(methodOfRate(rate, mappedRates()));
       setOwn(ownMethodOfRate(rate) !== null);
     };
+    const updated = () => {
+      refresh();
+      // The order review was refreshed (basket, coupon): the pre-selected time may no longer fit the basket.
+      const auto = recall().auto;
+      if (config().preselect && auto && auto === field?.value) recheck();
+    };
     const $ = globals().jQuery;
-    $?.(document.body).on('updated_checkout', refresh);
+    $?.(document.body).on('updated_checkout', updated);
     document.addEventListener('change', refresh);
-    return () => document.removeEventListener('change', refresh);
-  }, []);
+    return () => {
+      $?.(document.body).off?.('updated_checkout', updated);
+      document.removeEventListener('change', refresh);
+    };
+  }, [field, recheck]);
 
   useEffect(() => {
     if (slots.hold) setHold(slots.hold);
   }, [slots.hold]);
 
   if (!method) return null;
-  const current = selected?.startsWith(`${method}:`) ? selected : null;
 
   const onSelect = (ref: string) => {
+    preselect.picked(ref);
     setBusy(true);
     setError(null);
-    postHold({ ref })
-      .then((response) => {
-        setSelected(ref);
-        setHold(response.hold);
-        if (field) field.value = ref;
-      })
+    take(ref)
+      .then(() => preselect.kept(ref))
       .catch((e: unknown) => setError(e instanceof ApiError ? e.message : __('That did not work. Please try again.', 'logicweft-dispatch')))
       .finally(() => {
         setBusy(false);
@@ -83,10 +113,11 @@ export function ClassicPicker({ field }: { field: HTMLInputElement | null }) {
       <Picker
         method={method}
         days={slots.days}
-        error={error ?? slots.error}
+        error={error ?? preselect.error ?? slots.error}
         selected={current}
         hold={hold}
-        busy={busy}
+        busy={busy || preselect.busy}
+        notice={cfg.preselect ? preselect.notice : undefined}
         needsPoint={own && cfg.needsPoint}
         hasPoint={hasPoint}
         locale={cfg.locale}

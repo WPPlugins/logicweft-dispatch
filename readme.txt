@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 8.1
 WC requires at least: 9.5
 WC tested up to: 11.3
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -204,6 +204,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 
 == Changelog ==
 
+= 1.5.0 =
+* New: "Pre-select the earliest available time" (Settings → Slots, off by default). At checkout the earliest time that fits the customer's basket is chosen and held for them, and announced; the customer can still choose another time. A time the customer chose is never changed. When a basket or method change means the pre-selected time no longer fits, the next one that fits is chosen. Works in the block and classic checkout.
+
 = 1.4.0 =
 * New: a shipping method from another plugin, such as a drawn-zones map plugin, can now use Dispatch's delivery or pickup time slots. Customers choose a time at checkout as they do with Dispatch's own Delivery, and the order gets its slot, its place in the slot's capacity and its place in the Operator App. That shipping method keeps its own area and price. Developers connect a method with the new `lwdispatch_method_of_rate` filter (extension API 0.4.0).
 
@@ -257,6 +260,9 @@ Everything bundled is GPL-compatible. The licence texts are in the plugin's `lic
 * Translation template and right-to-left support.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Adds an optional setting to pre-select the earliest available time at checkout; it is off until you turn it on. No database changes.
 
 = 1.4.0 =
 Lets a shipping method from another plugin use Dispatch's delivery or pickup time slots, through the new `lwdispatch_method_of_rate` filter. No database changes.

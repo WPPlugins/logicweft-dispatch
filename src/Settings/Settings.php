@@ -30,6 +30,7 @@ final class Settings {
 	public const DAYS_AHEAD           = 'days_ahead';
 	public const HOLD_MINUTES         = 'hold_minutes';
 	public const REQUIRE_SLOT         = 'require_slot';
+	public const PRESELECT_SLOT       = 'preselect_slot';
 	public const BOOKED_STATUSES      = 'booked_statuses';
 	public const DEFAULT_SLOT_MINUTES = 'default_slot_minutes';
 	public const DEFAULT_CAPACITY     = 'default_capacity';
@@ -139,6 +140,11 @@ final class Settings {
 			self::REQUIRE_SLOT             => array(
 				'type'    => 'bool',
 				'default' => true,
+				'tab'     => 'slots',
+			),
+			self::PRESELECT_SLOT           => array(
+				'type'    => 'bool',
+				'default' => false,
 				'tab'     => 'slots',
 			),
 			self::BOOKED_STATUSES          => array(

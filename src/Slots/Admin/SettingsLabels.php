@@ -79,6 +79,7 @@ final class SettingsLabels {
 			Settings::DAYS_AHEAD               => array( __( 'Days ahead customers can choose', 'logicweft-dispatch' ), __( 'Days after today. 0 offers today only.', 'logicweft-dispatch' ) ),
 			Settings::HOLD_MINUTES             => array( __( 'Hold a slot during checkout (minutes)', 'logicweft-dispatch' ), __( 'How long a chosen slot stays reserved while the customer pays.', 'logicweft-dispatch' ) ),
 			Settings::REQUIRE_SLOT             => array( __( 'Require a slot at checkout', 'logicweft-dispatch' ), __( 'Customers cannot place a delivery or pickup order without choosing a slot.', 'logicweft-dispatch' ) ),
+			Settings::PRESELECT_SLOT           => array( __( 'Pre-select the earliest available time', 'logicweft-dispatch' ), __( 'At checkout, the earliest time that fits the basket is chosen and held for the customer, who can still choose another. A time the customer chose is never changed.', 'logicweft-dispatch' ) ),
 			Settings::BOOKED_STATUSES          => array( __( 'Order statuses that keep their slot', 'logicweft-dispatch' ), __( 'An order in one of these statuses holds its place in the slot.', 'logicweft-dispatch' ) ),
 			Settings::DEFAULT_SLOT_MINUTES     => array( __( 'Slot length for new windows (minutes)', 'logicweft-dispatch' ), __( 'The starting value when you add an opening window.', 'logicweft-dispatch' ) ),
 			Settings::DEFAULT_CAPACITY         => array( __( 'Orders per slot for new windows', 'logicweft-dispatch' ), __( 'The starting value when you add an opening window.', 'logicweft-dispatch' ) ),

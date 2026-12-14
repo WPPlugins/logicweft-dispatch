@@ -12,10 +12,10 @@ export function __(text: string, domain: 'logicweft-dispatch'): string {
   return i18n()?.__(text, domain) ?? text;
 }
 
-/** `%s` / `%d` replacement in order, like WordPress's sprintf. */
+/** `%s` / `%d` replacement in order, or `%1$s` by position, like WordPress's sprintf. */
 export function sprintf(format: string, ...args: Array<string | number>): string {
   const wp = i18n();
   if (wp) return wp.sprintf(format, ...args);
   let i = 0;
-  return format.replace(/%[sd]/g, () => String(args[i++] ?? ''));
+  return format.replace(/%(?:(\d+)\$)?[sd]/g, (_match, position?: string) => String(args[position ? Number(position) - 1 : i++] ?? ''));
 }

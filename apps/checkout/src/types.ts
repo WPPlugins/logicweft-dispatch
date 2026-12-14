@@ -51,6 +51,8 @@ export interface CheckoutConfig {
   weekStart: number;
   needsPoint: boolean;
   requireSlot: boolean;
+  /** Pre-select the earliest bookable time (setting `preselect_slot`). */
+  preselect: boolean;
   rateIds: Record<Method, string>;
 }
 

@@ -1,6 +1,7 @@
 /** The WordPress and WooCommerce Blocks globals the block checkout provides (typed loosely: only what is used). */
 export interface CartData {
   extensions?: Record<string, unknown>;
+  items?: Array<{ key: string; quantity: number }>;
   shippingRates?: Array<{ shipping_rates?: Array<{ rate_id: string; method_id: string; selected: boolean }> }>;
 }
 
@@ -30,7 +31,7 @@ export interface WpGlobals {
     };
     wcBlocksData?: { CART_STORE_KEY: string; VALIDATION_STORE_KEY: string };
   };
-  jQuery?: (target: unknown) => { on: (event: string, handler: () => void) => void; trigger: (event: string) => void };
+  jQuery?: (target: unknown) => { on: (event: string, handler: () => void) => void; off?: (event: string, handler: () => void) => void; trigger: (event: string) => void };
 }
 
 export const globals = (): WpGlobals => window as unknown as WpGlobals;

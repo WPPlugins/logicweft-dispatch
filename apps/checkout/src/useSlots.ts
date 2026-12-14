@@ -8,6 +8,8 @@ export interface SlotsState {
   hold: Hold | null;
   error: string | null;
   reload: () => void;
+  /** Loads again, keeping the current times on screen meanwhile (after a basket change). */
+  refresh: () => void;
 }
 
 /** Loads `GET public/slots` for a method (again when it changes or reload() is called). */
@@ -17,11 +19,16 @@ export function useSlots(method: Method | null, fetcher: typeof fetchSlots = fet
   const [error, setError] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
   const latest = useRef(0);
+  const quiet = useRef(false);
 
   useEffect(() => {
-    if (!method) return;
+    if (!method) {
+      quiet.current = false;
+      return;
+    }
     const call = ++latest.current;
-    setDays(null);
+    if (!quiet.current) setDays(null);
+    quiet.current = false;
     fetcher(method)
       .then((response) => {
         if (call !== latest.current) return;
@@ -37,5 +44,9 @@ export function useSlots(method: Method | null, fetcher: typeof fetchSlots = fet
   }, [method, version, fetcher]);
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
-  return { days, hold, error, reload };
+  const refresh = useCallback(() => {
+    quiet.current = true;
+    setVersion((v) => v + 1);
+  }, []);
+  return { days, hold, error, reload, refresh };
 }

@@ -10,6 +10,7 @@ const fallback: CheckoutConfig = {
   weekStart: 1,
   needsPoint: false,
   requireSlot: true,
+  preselect: false,
   rateIds: { delivery: 'lwdispatch_delivery', pickup: 'lwdispatch_pickup' },
 };
 

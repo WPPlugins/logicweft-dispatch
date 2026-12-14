@@ -1,5 +1,5 @@
 import { Alert, Button, Chip, useClasses } from '@logicweft/wc-ops-core-ui/components';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { clock, dayLabel, secondsUntil } from './format';
 import { __, sprintf } from './i18n';
 import type { Day, Hold, Method, SlotCard } from './types';
@@ -17,6 +17,8 @@ export interface PickerProps {
   locale: string;
   onSelect: (ref: string) => void;
   onUsePoint?: () => void;
+  /** Announced in a polite live region, e.g. the time pre-selected for the customer; the region exists when set (null included). */
+  notice?: string | null;
   /** Clock for tests. */
   now?: () => number;
 }
@@ -29,7 +31,7 @@ function bookable(slot: SlotCard): boolean {
 
 /** The method, a date strip, then the times of that day; full ones visibly unavailable, never hidden. */
 export function Picker(props: PickerProps) {
-  const { method, days, error, selected, hold, busy, needsPoint, hasPoint, locale, onSelect, onUsePoint } = props;
+  const { method, days, error, selected, hold, busy, needsPoint, hasPoint, locale, onSelect, onUsePoint, notice } = props;
   const now = props.now ?? Date.now;
   const cx = useClasses();
   const initialDay = useMemo(() => {
@@ -41,6 +43,14 @@ export function Picker(props: PickerProps) {
   useEffect(() => {
     if (!days?.some((d) => d.date === day)) setDay(initialDay);
   }, [days, day, initialDay]);
+  // A time selected from outside (pre-selected for the customer): show its day.
+  const shown = useRef(selected);
+  useEffect(() => {
+    if (shown.current === selected) return;
+    shown.current = selected;
+    const withSelected = selected ? days?.find((d) => d.slots.some((s) => s.ref === selected)) : undefined;
+    if (withSelected) setDay(withSelected.date);
+  }, [selected, days]);
 
   const [, tick] = useState(0);
   const left = hold && hold.ref === selected ? secondsUntil(hold.expires_at, now()) : null;
@@ -75,6 +85,12 @@ export function Picker(props: PickerProps) {
       )}
 
       {error && <Alert tone="danger" title={error} />}
+
+      {notice !== undefined && (
+        <div className="lwdispatch-picker__notice" role="status" aria-live="polite">
+          {notice && <p className={cx('caption')}>{notice}</p>}
+        </div>
+      )}
 
       {days === null && <p className={cx('caption')}>{__('Loading times…', 'logicweft-dispatch')}</p>}
 

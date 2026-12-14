@@ -1,9 +1,10 @@
 import { UiPrefix } from '@logicweft/wc-ops-core-ui/components';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError, currentPoint, postHold } from './api';
 import { config, methodOfRate, ownMethodOfRate } from './config';
 import { __ } from './i18n';
 import { Picker } from './Picker';
+import { usePreselect } from './preselect';
 import type { CartExtension, Hold } from './types';
 import { useSlots } from './useSlots';
 import { globals, type CartData, type ValidationError } from './wc';
@@ -36,13 +37,41 @@ export function BlockPicker({ checkoutExtensionData }: Props) {
   const [chosen, setChosen] = useState<{ ref: string; hold: Hold | null } | null>(null);
   const current = chosen?.ref ?? ext?.slot ?? null;
   const selected = active && current?.startsWith(`${method}:`) ? current : null;
-  const { days, hold, error: loadError, reload } = useSlots(active ? method : null);
+  const { days, hold, error: loadError, reload, refresh } = useSlots(active ? method : null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // WooCommerce passes a new object on every render: keep the latest without making it an effect dependency.
   const extension = useRef(checkoutExtensionData);
   extension.current = checkoutExtensionData;
   const sent = useRef<string | null>(null);
+
+  // The normal selection path, for a tap and for the pre-selection alike.
+  const take = useCallback(async (ref: string) => {
+    const response = await postHold({ ref });
+    setChosen({ ref, hold: response.hold });
+    sent.current = ref;
+    extension.current?.setExtensionData(cfg.namespace, 'slot', ref);
+  }, [cfg.namespace]);
+  const preselect = usePreselect({
+    enabled: cfg.preselect,
+    method: active ? method : null,
+    days,
+    cartRef: current,
+    selected,
+    held: hold?.ref ?? null,
+    locale: cfg.locale,
+    take,
+    reload,
+  });
+
+  // A basket change can make a time unbookable (a limit per slot through the slot filters): check the times again.
+  const basket = (cart?.items ?? []).map((item) => `${item.key}:${item.quantity}`).join(',');
+  const lastBasket = useRef(basket);
+  useEffect(() => {
+    if (lastBasket.current === basket) return;
+    lastBasket.current = basket;
+    if (cfg.preselect && active) refresh();
+  }, [basket, cfg.preselect, active, refresh]);
 
   useEffect(() => {
     if (!data || !keys) return;
@@ -77,14 +106,11 @@ export function BlockPicker({ checkoutExtensionData }: Props) {
   // The choice goes to `POST public/hold` (same cart session), not `cart/extensions`: a cart update would answer
   // with the saved address and overwrite what the customer is still typing. The slot also travels with checkout.
   const onSelect = (ref: string) => {
+    preselect.picked(ref);
     setBusy(true);
     setError(null);
-    postHold({ ref })
-      .then((response) => {
-        setChosen({ ref, hold: response.hold });
-        sent.current = ref;
-        extension.current?.setExtensionData(cfg.namespace, 'slot', ref);
-      })
+    take(ref)
+      .then(() => preselect.kept(ref))
       .catch((e: unknown) => setError(e instanceof ApiError ? e.message : message(e)))
       .finally(() => {
         setBusy(false);
@@ -107,10 +133,11 @@ export function BlockPicker({ checkoutExtensionData }: Props) {
         <Picker
           method={method}
           days={days}
-          error={error ?? loadError ?? (invalid && !invalid.hidden ? invalid.message : null)}
+          error={error ?? preselect.error ?? loadError ?? (invalid && !invalid.hidden ? invalid.message : null)}
           selected={selected}
           hold={chosen?.ref === selected ? chosen.hold : (ext.hold ?? hold)}
-          busy={busy}
+          busy={busy || preselect.busy}
+          notice={cfg.preselect ? preselect.notice : undefined}
           needsPoint={own && ext.needs_point}
           hasPoint={ext.has_point}
           locale={cfg.locale}

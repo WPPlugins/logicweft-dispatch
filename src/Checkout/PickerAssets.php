@@ -113,6 +113,7 @@ final class PickerAssets {
 			'weekStart'   => (int) get_option( 'start_of_week', 1 ),
 			'needsPoint'  => Areas::current()->needs_point(),
 			'requireSlot' => (bool) \LogicWeft\Dispatch\Settings\Settings::get( \LogicWeft\Dispatch\Settings\Settings::REQUIRE_SLOT ),
+			'preselect'   => (bool) \LogicWeft\Dispatch\Settings\Settings::get( \LogicWeft\Dispatch\Settings\Settings::PRESELECT_SLOT ),
 			'rateIds'     => array(
 				'delivery' => \LogicWeft\Dispatch\Woo\Methods::DELIVERY,
 				'pickup'   => \LogicWeft\Dispatch\Woo\Methods::PICKUP,
